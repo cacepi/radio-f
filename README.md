@@ -182,11 +182,9 @@ The default is `t`.
 
 The default is `t`.
 
-<!-- 
 <a id="radio-f-show-station-name"></a>**`radio-f-show-station-name`**: Show station name among the track info in the presentation views.  A value of `t` shows the station name, `nil` disables it."
 
-The default is `t`.
--->
+The default is `nil`.
 
 <a id="radio-f-show-track-timeline"></a>**`radio-f-show-track-timeline`**: Display a timer showing the playing time of the current track. A value of `t` shows the timer, `nil` shows no timer.
 

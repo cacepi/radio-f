@@ -24,7 +24,7 @@
 
 ;;; Commentary:
 ;;
-;; Norddeutscher Rundfunk plugin for Radio F: 5 Stations.
+;; Norddeutscher Rundfunk plugin for Radio F: 29 Stations.
 ;;
 ;; Uses the ARD Audiothek API for JSON metadata.
 
@@ -386,3 +386,5 @@ the ARD Audiothek API.")
                      (cdr (assoc "song_now_cover" now)))))))
 
 (provide 'radio-f-ndr)
+
+;;; radio-f-ndr.el ends here

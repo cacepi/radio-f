@@ -124,7 +124,7 @@ track info; nil disables track info."
           (const :tag "Don't Show Track Info" nil))
   :group 'radio-f-appearance)
 
-(defcustom radio-f-show-station-name t
+(defcustom radio-f-show-station-name nil
   "Show station name among the track info in the presentation views.
 A non-nil value shows the station name; nil disables station name."
   :type '(choice
@@ -611,7 +611,9 @@ does not have, the stream returned is the highest level stream."
   (let* ((station (radio-f--get-current-station-data))
          (carrier (plist-get station :carrier))
          (template (radio-f--get-api-template carrier))
-         (url (radio-f--expand-url template station)))
+         (url (radio-f--expand-url template station))
+         (url-request-extra-headers
+          '(("Accept" . "application/json"))))
     ;; Testing.  Move along.
     ;; (message "Radio F metadata URL: %s" url)
     (url-retrieve
@@ -1241,10 +1243,13 @@ BUFFER name is generated dynamically by `radio-f--generate-buffer-name'."
 ;; == Inserts ===========
 
 (defun radio-f--insert-track-info ()
-  "Insert current track metadata into the Radio F buffer."
+  "Insert current station track metadata into the Radio F buffer."
   (let-alist radio-f--current-track-info
     (when .artist
-          (insert (propertize .artist 'face 'radio-f-bold) "\n"))
+      (if (eq radio-f-show-station-name nil)
+          (insert (propertize .artist 'face 'radio-f-bold) "\n")
+        (insert (propertize .name 'face 'radio-f-bold) "\n")
+        (insert (propertize .artist 'face 'radio-f-regular) "\n")))
     (when .title
       (insert (propertize .title 'face 'radio-f-regular)))))
 

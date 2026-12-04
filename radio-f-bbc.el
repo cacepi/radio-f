@@ -46,38 +46,38 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--bbc-stations
-  '((radio-one
-     :name "BBC Radio One" :id "bbc_radio_one"
+  '((radio-1
+     :name "BBC Radio 1" :id "bbc_radio_one"
      :carrier bbc :processor radio-f--bbc-processor)
-    (radio-one-anthems
-     :name "BBC Radio One Anthems" :id "bbc_radio_one_anthems"
+    (radio-1-anthems
+     :name "BBC Radio 1 Anthems" :id "bbc_radio_one_anthems"
      :carrier bbc :processor radio-f--bbc-processor)
-    (radio-one-dance
-     :name "BBC Radio One Dance" :id "bbc_radio_one_dance"
+    (radio-1-dance
+     :name "BBC Radio 1 Dance" :id "bbc_radio_one_dance"
      :carrier bbc :processor radio-f--bbc-processor)
-    (radio-one-extra
-     :name "BBC Radio One Extra" :id "bbc_1xtra"
+    (radio-1-extra
+     :name "BBC Radio 1 Extra" :id "bbc_1xtra"
      :carrier bbc :processor radio-f--bbc-processor)
-    (radio-two
-     :name "BBC Radio Two" :id "bbc_radio_two"
+    (radio-2
+     :name "BBC Radio 2" :id "bbc_radio_two"
      :carrier bbc :processor radio-f--bbc-processor)
-    (radio-three
-     :name "BBC Radio Three" :id "bbc_radio_three"
+    (radio-3
+     :name "BBC Radio 3" :id "bbc_radio_three"
      :carrier bbc :processor radio-f--bbc-processor)
-    (three-unwind
-     :name "BBC Radio Three Unwind" :id "bbc_radio_three_unwind"
+    (radio-3-unwind
+     :name "BBC Radio 3 Unwind" :id "bbc_radio_three_unwind"
      :carrier bbc :processor radio-f--bbc-processor)
-    (four-fm
-     :name "BBC Radio Four FM" :id "bbc_radio_fourfm"
+    (radio-4-fm
+     :name "BBC Radio 4 FM" :id "bbc_radio_fourfm"
      :carrier bbc :processor radio-f--bbc-processor)
-    (four-extra
-     :name "BBC Radio Four Extra" :id "bbc_radio_four_extra"
+    (radio-4-extra
+     :name "BBC Radio 4 Extra" :id "bbc_radio_four_extra"
      :carrier bbc :processor radio-f--bbc-processor)
-    (five-live
-     :name "BBC Radio Five Live" :id "bbc_radio_five_live"
+    (radio-5-live
+     :name "BBC Radio 5 Live" :id "bbc_radio_five_live"
      :carrier bbc :processor radio-f--bbc-processor)
-    (six-music
-     :name "BBC Radio Six Music" :id "bbc_6music"
+    (radio-6-music
+     :name "BBC Radio 6 Music" :id "bbc_6music"
      :carrier bbc :processor radio-f--bbc-processor)
     (asian-network
      :name "BBC Asian Network" :id "bbc_asian_network"
@@ -344,3 +344,5 @@ links for the presentation views.")
                 "{recipe}" "400x400" image-url t t))))))
 
 (provide 'radio-f-bbc)
+
+;;; radio-f-bbc.el ends here
