@@ -2,7 +2,7 @@
 
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
-;; Version: 0.3.11.1
+;; Version: 3.11.2
 ;; Package-Requires: ((emacs "30.1"))
 ;; Created: Thu 30 Jul 26
 ;; Keywords: hypermedia, network, streaming, radio
@@ -28,7 +28,7 @@
 ;;
 ;; Radio F is a streaming library to access radio stations through Emacs.
 ;;
-;; * Supports 400+ stations and live streams from Radio France, BBC, RTÉ,
+;; * Supports 500+ stations and live streams from Radio France, BBC, RTÉ,
 ;;   Radio Deutschland, Radio Bremen, SWR, WDR, RTBF, ORF, and many more.
 ;; * Customizable information display, with artwork, track/program data,
 ;;   and selectable view style.
