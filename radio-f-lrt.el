@@ -54,17 +54,19 @@ and web links for the presentation views.")
   "https://www.lrt.lt/rest-api/live/lrt-<<id>>"
   "Template to retrieve metadata for LRT Radio.")
 
+
 ;; == WEB URLS ==========
 
 (defconst radio-f--lrt-www-url
   "https://www.lrt.lt/mediateka/tiesiogiai/lrt-<<id>>"
   "URL Template for LRT station home pages.")
 
+
 ;; == STREAM URLS =======
 
 (defconst radio-f--lrt-level-one
-  ";; https://stream-live.lrt.lt/radio_<<id>>/lrt_<<id>>.m3u8"
-  "Template used to return a Level One audio stream for playback.")
+  "https://stream-live.lrt.lt/radio_<<id>>/lrt_<<id>>.m3u8"
+  "Template for LRT Level One audio stream playback.")
 
 
 ;; == STREAM LEVELS =====

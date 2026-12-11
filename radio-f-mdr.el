@@ -29,6 +29,7 @@
 ;;
 ;; Uses the ARD Audiothek API for JSON metadata.
 
+
 ;;; Code:
 
 ;; == STATION PLIST =====
@@ -245,6 +246,7 @@
   "Input data used by the URL templates to retrieve metadata, stream types, and web
 links for the presentation views.")
 
+
 ;; == API URLS ==========
 
 (defconst radio-f--mdr-radio-api-url
@@ -264,11 +266,12 @@ the ARD Audiothek API.")
 
 (defconst radio-f--mdr-radio-level-one ;; AAC, 192kbps
   "https://mdr-radio.ard-mcdn.de/mdr/radio/<<id>>/hls/master.m3u8"
-  "Template used to return a Level One audio stream for playback.")
+  "Template for MDR Level One audio stream playback.")
 
 (defconst radio-f--mdr-radio-level-two ;; MP3
   "https://mdr-<<l2-id>>-<<station>>.sslcast.mdr.de/mdr/<<l2-id>>/<<station>>/mp3/<<bitrate>>/stream.mp3"
-  "Template used to return a Level Two audio stream for playback.")
+  "Template for MDR Level Two audio stream playback.")
+
 
 ;; == HELPER FUNCTIONS ==========================
 
@@ -289,6 +292,7 @@ the ARD Audiothek API.")
          (l2-stream (plist-get station :l2-stream)))
     (setq radio-f--mdr-level-two
           (symbol-value l2-stream))))
+
 
 ;; == STREAM LEVELS =====
 
@@ -361,6 +365,7 @@ the ARD Audiothek API.")
       (start      . ,start)
       (end        . ,end)
       (visual-url . ,visual-url))))
+
 
 (provide 'radio-f-mdr)
 

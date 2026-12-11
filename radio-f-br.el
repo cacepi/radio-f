@@ -125,12 +125,12 @@ development purposes.")
 ;; == STREAM URLS =======
 
 (defconst radio-f--br-level-one ;; AAC, 192kbps
-"https://br-radio.ard-mcdn.de/br/radio/<<br-level-1-stream-id>>/hls/master.m3u8"
-"Template used to return a level one audio stream for playback.")
+  "https://br-radio.ard-mcdn.de/br/radio/<<br-level-1-stream-id>>/hls/master.m3u8"
+  "Template for Bremen Radio Level One stream playback.")
 
 (defconst radio-f--br-level-two ;; MP3, 128/256kbps
   "https://dispatcher.rndfnk.com/br/<<l2-stream-id>>/live/mp3/<<l2-bitrate>>/stream.mp3"
-"Template used to return a level one audio stream for playback.")
+  "Template for Bremen Radio Level Two stream playback.")
 
 ;; == STREAM LEVELS =====
 

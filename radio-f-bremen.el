@@ -150,18 +150,19 @@ through the ARD Audiothek API.")
 
 ;; == STREAM URLS =======
 
-(defconst radio-f--bremen-radio-level-one ;; AAC, 192kbps
+(defconst radio-f--radio-bremen-level-one ;; AAC, 192kbps
   "https://rb-radio.ard-mcdn.de/rb/radio/<<id>>/hls/master.m3u8"
- "Template to return a level One radio stream for Radio Bremen.")
+  "Template for Radio Bremen Level One stream playback.")
 
-(defconst radio-f--bremen-radio-level-two ;; MP3, 128kbps
+(defconst radio-f--radio-bremen-level-two ;; MP3, 128kbps
   "https://dispatcher.rndfnk.com/ard/rb/<<id>>/live/mp3/128/stream.mp3"
-"Template to return a level Two radio stream for Radio Bremen.")
+  "Template for Radio Bremen Level Two stream playback.")
 
-;; Web streams have only a level Two stream: no HLS.
+;; Web streams have only a level Two stream; no HLS.
 (defconst radio-f--bremen-web-level-two ;; MP3, 128kbps
   "https://icecast.radiobremen.de/rb/<<id>>/mp3/128/stream.mp3"
-  "Template to return a web-only level Two stream for Radion Bremen.")
+  "Template for Radio Bremen Level Two Web stream playback.")
+
 
 
 ;; == HELPER FUNCTIONS ==========================

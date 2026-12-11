@@ -2,7 +2,7 @@
 
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
-;; Version: 3.11.2
+;; Version: 3.12
 ;; Package-Requires: ((emacs "30.1"))
 ;; Created: Thu 30 Jul 26
 ;; Keywords: hypermedia, network, streaming, radio
@@ -279,7 +279,7 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 ;; == Variables for station/stream control ======
 
 (defconst radio-f-carriers
-  '(radio-france bbc rte sbfm br bremen dlr wdr rtbf hr mdr swr sr ndr rbb cbc err orf ruv rai yle lrt abc)
+  '(radio-france bbc rte sbfm br bremen dlr wdr rtbf hr mdr swr sr ndr rbb cbc err orf ruv rai yle lrt tvmi abc)
   "List of carriers that provide stations to Radio F.")
 
 (defvar radio-f--current-station nil
@@ -335,6 +335,7 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
               ('rai radio-f--rai-stations)
               ('yle radio-f--yle-stations)
               ('lrt radio-f--lrt-stations)
+              ('tvmi radio-f--tvmi-stations)
               ('abc radio-f--abc-stations)
               (_ nil)))
           radio-f-carriers)))
@@ -365,6 +366,7 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
           radio-f--rai-stations
           radio-f--yle-stations
           radio-f--lrt-stations
+          radio-f--tvmi-stations
           radio-f--abc-stations))
 
 (defun radio-f--set-initial-station ()
@@ -424,6 +426,8 @@ from the first carrier defined in `radio-f-carriers'."
        (require 'radio-f-yle))
       ('lrt
        (require 'radio-f-lrt))
+      ('tvmi
+       (require 'radio-f-tvmi))
       ('abc
        (require 'radio-f-abc)))))
 
@@ -489,6 +493,8 @@ from the first carrier defined in `radio-f-carriers'."
      radio-f--yle-www-url)
     ('lrt
      radio-f--lrt-www-url)
+    ('tvmi
+     radio-f--tvmi-www-url)
     ('abc
      radio-f--abc-www-url)
     (_
@@ -520,6 +526,7 @@ from the first carrier defined in `radio-f-carriers'."
             ('rai radio-f--rai-streams)
             ('yle radio-f--yle-streams)
             ('lrt radio-f--lrt-streams)
+            ('tvmi radio-f--tvmi-streams)
             ('abc radio-f--abc-streams)))
          (level
           (or radio-f--session-stream-level
@@ -598,6 +605,7 @@ does not have, the stream returned is the highest level stream."
     ('ruv radio-f--ruv-api-url)
     ('rai radio-f--rai-api-url)
     ('lrt radio-f--lrt-api-url)
+    ('tvmi radio-f--tvmi-api-url)
     ('abc radio-f--abc-api-url)
     (_
      (error "Radio F: No metadata template for carrier %S"
@@ -1635,6 +1643,7 @@ user has requested it.")
             ('rai radio-f--rai-streams)
             ('yle radio-f--yle-streams)
             ('lrt radio-f--lrt-streams)
+            ('tvmi radio-f--tvmi-streams)
             ('abc radio-f--abc-streams)))
          (levels
           (seq-filter

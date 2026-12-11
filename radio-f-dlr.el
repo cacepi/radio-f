@@ -7,7 +7,6 @@
 
 ;; This file is NOT part of Emacs.
 
-
 ;; Copyright (C) 2026 Jason Martens.
 ;;
 ;; This program is free software: you can redistribute it and/or modify
@@ -22,6 +21,7 @@
 ;; You should have received a copy of the GNU General Public License
 ;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+
 ;;; Commentary:
 ;;
 ;; Deutschlandradio plugin for Radio F: 3 stations.
@@ -33,8 +33,8 @@
 ;; punctilious than the BBC.
 ;;
 ;; All's not love and roses, as Deutschlandradio refuses to play ball
-;; with the other carriers, so little to no proper artwork for their
-;; regular programming.  Radio F has to supply its own, instead.
+;; with the other carriers, there's little to no proper artwork for their
+;; regular programming.  Radio F has to supply its own instead.
 
 ;;; Code:
 
@@ -96,19 +96,19 @@ development purposes.")
 
 (defconst radio-f--dlr-level-one ;; AAC, 192kbps
   "https://st<<id>>.sslstream.dlf.de/dlf/<<id>>/high/aac/stream.aac"
-  "Template used to return a level one audio stream for playback.")
+  "Template for DLR Level One stream playback.")
 
 (defconst radio-f--dlr-level-two ;; AAC, 96kbps
   "https://st<<id>>.sslstream.dlf.de/dlf/<<id>>/mid/aac/stream.aac"
-  "Template used to return a level two stream for playback.")
+  "Template for DLR Level Two stream playback.")
 
 (defconst radio-f--dlr-level-three ;; Opus, 64kbps
   "https://st<<id>>.sslstream.dlf.de/dlf/<<id>>/high/opus/stream.opus"
-  "Template used to return a level three audio stream for playback.")
+  "Template for DLR Level Three stream playback.")
 
 (defconst radio-f--dlr-level-four ;; Opus, 24kbps
   "https://st<<id>>.sslstream.dlf.de/dlf/<<id>>/low/opus/stream.opus"
-  "Template used to return a level four audio stream for playback.")
+  "Template for DLR Level Four stream playback.")
 
 
 ;; == STREAM LEVELS =====

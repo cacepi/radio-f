@@ -27,22 +27,8 @@
 ;; TVMI (Malta) plugin for Radio F: 3 Stations.
 ;;
 
+
 ;;; Code:
-
-;; API
-;; HLS
-
-;; HLS
-;; https://s46.myradiostream.com/6076/listen.mp3
-;; API
-;; https://s46.myradiostream.com/6076/stats?sid=1&json=1
-
-;; STREAM
-;; https://s38.myradiostream.com/6982/listen.mp3
-;; https://s38.myradiostream.com/6982/stats?sid=1&json=1
-
-;; https://s11.myradiostream.com/4954/listen.mp3
-;; https://s11.myradiostream.com/4954/stats?sid=1&json=1
 
 ;; == STATION PLIST =====
 
@@ -50,15 +36,15 @@
   '((tvmi-magic
      :name "TVMI Magic" :carrier tvmi :id "6076" :server "s46"
      :api radio-f--tvmi-api-url :l1-stream radio-f--tvmi-ras1-stream-level-one
-     :processor radio-f--tvmi-processor :visual "assets/tvmi/tvmi.png")
+     :processor radio-f--tvmi-processor :visual "assets/tvmi/malta-magic.jpg")
     (tvmi-radju
      :name "TVMI Radju Malta" :carrier tvmi :id "6982" :server "s38"
      :api nil :l1-stream radio-f--tvmi-ras2-stream-level-one
-     :processor radio-f--tvmi-processor :visual "assets/tvmi/tvmi.jpg")
+     :processor radio-f--tvmi-processor :visual "assets/tvmi/radju-malta-1.jpg")
     (tvmi-radju-2
      :name "TVMI Radju Malta 2" :carrier tvmi :id "4954" :server "s11"
      :api nil :l1-stream radio-f--tvmi-ras-rondo-stream-level-one
-     :processor radio-f--tvmi-processor :visual "assets/tvmi/tvmi.png"))
+     :processor radio-f--tvmi-processor :visual "assets/tvmi/radju-malta-2.jpg"))
   "Input data used by the URL templates to retrieve metadata, stream types,
 and web links for the presentation views.")
 
@@ -77,16 +63,18 @@ and web links for the presentation views.")
 ;; == STREAM URL ========
 
 (defconst radio-f--tvmi-ras1-stream-level-one
-  "https://tvmi-radio-live.akamaized.net/streymi/ras1/ras1.m3u8"
-  "Template used to return a Level One audio stream for playback.")
+  "https://s38.myradiostream.com/6982/listen.mp3"
+  ;; https://tvmi-radio-live.akamaized.net/streymi/ras1/ras1.m3u8"
+  "Template for TVMI RAS1 Level One audio stream playback.")
 
 (defconst radio-f--tvmi-ras2-stream-level-one
-  "https://tvmi-radio-live.akamaized.net/streymi/ras2/ras2.m3u8"
-  "Template used to return a Level One audio stream for playback.")
+  "https://s11.myradiostream.com/4954/listen.mp3"
+  "Template for TVMI RAS1 Level One audio stream playback.")
 
 (defconst radio-f--tvmi-ras-rondo-stream-level-one
-  "https://tvmi-radio-live.akamaized.net/streymi/rondo/rondo/rondo.m3u8"
-  "Template used to return a Level One audio stream for playback.")
+  "https://s46.myradiostream.com/6076/listen.mp3"
+;;  "https://tvmi-radio-live.akamaized.net/streymi/rondo/rondo/rondo.m3u8"
+  "Template for TVMI RONDO Level One audio stream playback.")
 
 
 ;; HELPERS

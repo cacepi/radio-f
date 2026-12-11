@@ -38,6 +38,7 @@
 ;;
 ;; Three stations, three days.
 
+
 ;;; Code:
 
 ;; == STATION PLIST =====
@@ -122,7 +123,7 @@ and web links for the presentation views.")
 
 (defconst radio-f--err-stream-level-one ;; AAC, 192kbps
   "https://live.err.ee/live/<<id>>.m3u8"
-  "Template used to return a Level One audio stream for playback.")
+  "Template for ERR Level One stream playback.")
 
 
 ;; == STREAM LEVELS =====

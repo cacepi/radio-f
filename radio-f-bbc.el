@@ -299,10 +299,10 @@ links for the presentation views.")
 ;; == STREAM URLS =======
 
 (defconst radio-f--bbc-level-one "https://lsn.lv/bbcradio.m3u8?station=<<id>>&bitrate=320000"
-  "Template used to return a level one stream for playback.")
+  "Template for BBC Level One stream playback.")
 
 (defconst radio-f--bbc-level-two "https://lsn.lv/bbcradio.m3u8?station=<<id>>&bitrate=96000"
-  "Template used to return a level two stream for playback.")
+    "Template for BBC Level Two stream playback.")
 
 
 ;; == STREAM LEVELS =====

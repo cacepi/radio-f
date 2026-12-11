@@ -539,12 +539,11 @@ and web links for the presentation views.")
 
 (defconst radio-f--cbc-level-one
   "https://cbcradiolive.akamaized.net/hls/live/<<id>>/<<l1-stream>>/master.m3u8"
-  "Template used to return a Level One audio stream for playback.")
-;;g https://cbcradiolive.akamaized.net/hls/live/2041059/ES_R2PVC/master.m3u8
+  "Template for CBC Level One stream playback.")
 
 (defconst radio-f--cbc-level-two
   "https://playerservices.streamtheworld.com/api/livestream-redirect/<<l2-stream>>.mp3"
-  "Template used to return a Level Two audio stream for playback.")
+  "Template for CBC Level Two stream playback.")
 
 
 ;; == STREAM LEVELS =====

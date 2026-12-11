@@ -288,20 +288,22 @@ the ARD Audiothek API.")
   "https://www1.ndr.de/radio/<<ndr-id>>/index.html"
   "URL template for NDR station home pages.")
 
+
 ;; == STREAM URLS =======
+;;  "http://streaming01.ndr-online.de/<<id>>_2.m3u"
 
 (defconst radio-f--ndr-radio-stream-level-one ;; MP3, 128kbps
   "https://ndr-radio.ard-mcdn.de/ndr/radio/<<id>>/hls/master.m3u8"
-;;  "http://streaming01.ndr-online.de/<<id>>_2.m3u"
-  "Template used to return a Level One audio stream for playback.")
+  "Template for NDR Level One audio stream playback.")
 
 (defconst radio-f--ndr-icecast-stream-level-two ;; MP3, 128
   "https://icecast.ndr.de/ndr/<<station>>/<<l2-id>>/mp3/<<bitrate>>/stream.mp3"
-  "Template used to return a Level Two audio stream for playback.")
+  "Template for NDR Level Two audio stream playback.")
 
 (defconst radio-f--ndr-dasding-radio-stream-level-one
-  "https://ndr-radio.ard-mcdn.de/ndr/radio/<<station>><<id>>/hls/master.m3u8"
-  "Template used to return a Level One audio stream for playback.")
+"https://ndr-radio.ard-mcdn.de/ndr/radio/<<station>><<id>>/hls/master.m3u8"
+  "Template for NDR DASDING Level Two audio stream playback.")
+
 
 ;; == HELPER FUNCTIONS ==========================
 
@@ -384,6 +386,7 @@ the ARD Audiothek API.")
       (visual-url . ,(format
                      "https://www.ndr.de/public/radioplaylists/coverimages/%s_600x600.jpg"
                      (cdr (assoc "song_now_cover" now)))))))
+
 
 (provide 'radio-f-ndr)
 

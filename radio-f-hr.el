@@ -212,15 +212,15 @@ the ARD Audiothek API.")
 
 (defconst radio-f--hr-radio-level-one ;; AAC, 192kbps
   "https://hr-radio.ard-mcdn.de/hr/radio/<<id>>/hls/master.m3u8"
-  "Template used to return a Level One audio stream for playback.")
+  "Template for HR Level One audio stream playback.")
 
 (defconst radio-f--hr-radio-level-two ;; MP3
   "https://dispatcher.rndfnk.com/hr/<<station>>/<<l2-id>>/<<bitrate>>"
-  "Template used to return a Level Two audio stream for playback.")
+  "Template for HR Level Two audio stream playback.")
 
 (defconst radio-f--dasding-level-two
-  "https://dispatcher.rndfnk.com/hr/<<station>>/<<l2-id>>/mp3/<<bitrate>>/stream.mp3"
-  "Stream template for level Two stream on HR2.")
+"https://dispatcher.rndfnk.com/hr/<<station>>/<<l2-id>>/mp3/<<bitrate>>/stream.mp3"
+  "Template for HR DASDING Level Two audio stream playback.")
 
 ;; == HELPER FUNCTIONS ==========================
 

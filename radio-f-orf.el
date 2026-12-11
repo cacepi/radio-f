@@ -98,17 +98,19 @@ and web links for the presentation views.")
   "https://audioapi.orf.at/<<id>>/api/json/5.0/broadcast/onair"
   "Template to retrieve metadata for ORF Radio.")
 
+
 ;; == WEB URLS ==========
 
 (defconst radio-f--orf-www-url
   "https://sound.orf.at/radio/<<id>>"
   "URL Template for ORF station home pages.")
 
+
 ;; == STREAM URLS =======
 
 (defconst radio-f--orf-level-one
   "https://orf-live.ors-shoutcast.at/<<id>>-q2a"
-  "Template used to return a Level One audio stream for playback.")
+  "Template for ORF Level One audio stream playback.")
 
 
 ;; == STREAM LEVELS =====
@@ -127,9 +129,6 @@ and web links for the presentation views.")
          (payload (cdr (assoc "payload" data)))
          (now (cdr (assoc "item" payload)))
          (images (cdr (assoc "images" now)))
-         ;; (zero (cdr (assoc "0" images)))
-         ;; (img-versions (cdr (assoc "versions" zero)))
-         ;; (img (aref img-versions 0))
          (artist (cdr (assoc "interpreter" now)))
          (title (cdr (assoc "title" now)))
          (start (time-convert
@@ -140,7 +139,6 @@ and web links for the presentation views.")
                (date-to-time
                 (cdr (assoc "end" now)))
                'integer))
-  ;;       (visual-url (cdr (assoc "path" img)))
          (item-id (cdr (assoc "id" now))))
     `((name       . ,name)
       (item-id    . ,item-id)
@@ -148,7 +146,6 @@ and web links for the presentation views.")
       (title      . ,title)
       (start      . ,start)
       (end        . ,end))))
-;;      (visual-url . ,visual-url))))
 
 
 (provide 'radio-f-orf)
