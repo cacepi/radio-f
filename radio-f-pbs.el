@@ -35,15 +35,15 @@
 (defconst radio-f--pbs-stations
   '((pbs-magic
      :name "Malta Magic" :carrier pbs :id "6076" :server "s46"
-     :api radio-f--pbs-api-url :l1-stream radio-f--pbs-ras1-stream-level-one
+     :api radio-f--pbs-api-url :l1-stream radio-f--pbs-malta-magic-stream-level-one
      :processor radio-f--pbs-processor :visual "assets/pbs/malta-magic.jpg")
     (pbs-radju
      :name "Radju Malta" :carrier pbs :id "6982" :server "s38"
-     :api nil :l1-stream radio-f--pbs-ras2-stream-level-one
+     :api radio-f--pbs-api-url :l1-stream radio-f--pbs-radju-malta-stream-level-one
      :processor radio-f--pbs-processor :visual "assets/pbs/radju-malta-1.jpg")
     (pbs-radju-2
      :name "Radju Malta 2" :carrier pbs :id "4954" :server "s11"
-     :api nil :l1-stream radio-f--pbs-ras-rondo-stream-level-one
+     :api radio-f--pbs-api-url :l1-stream radio-f--radju-malta-two-stream-level-one
      :processor radio-f--pbs-processor :visual "assets/pbs/radju-malta-2.jpg"))
   "Input data used by the URL templates to retrieve metadata, stream types,
 and web links for the presentation views.")
@@ -103,7 +103,7 @@ and web links for the presentation views.")
          (visual-id (plist-get station :visual))
          (item-id (secure-hash
                    'sha3-224
-                   (format "%s|%s" artist visual-id))))
+                   (format "%s|%s|%s" name artist visual-id))))
     `((name       . ,name)
       (artist     . ,artist)
       (visual-id  . ,visual-id)
