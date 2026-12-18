@@ -24,60 +24,15 @@
 
 ;;; Commentary:
 ;;
-;; ABC (Australia) Plugin for Radio F. 64 stations ATM.
+;; ABC (Australia) Plugin for Radio F. 79 stations.
+;;
+;; The JSON for ABC includes the key `isAustralian,' which is true if the artist
+;; is from Australia.  As an American, I can admire the patriotism.
+;;
+;; The sports streams return a 403 error in the US and Canada... maybe geolocked?
 
 
 ;;; Code:
-;;
-;; The JSON for ABC includes a key `isAustralian'.  As an American, I can
-;; appreciate the patriotism.
-
-;; https://www.abc.net.au/core-next/api/musicNowPlaying/H100
-
-;; ABC NewsRadio
-;; ABC Sport
-;; ABC Kids listen
-;; ABC Radio Australia
-;; Radio Australia
-;; ABC Classic FM
-;; https://abc.streamguys1.com/live/classicfmnsw/icecast.audio
-;; ABC triple j
-;; Double J
-;; ABC Country
-;; ABC Jazz
-;; triple j Unearthed
-;; ABC WBBL
-;; ABC AFLW
-;; ABC SPORT EXTRA
-;; ABC Classic 2
-;; triple j Hottest
-
-
-
-;; National New South Wales
-;; https://streaming.abc-cdn.net.au/audio/hls/rnnsw.m3u8?source=web
-;; https://www.abc.net.au/core-next/api/epgNowPlaying/RN_NSW/now?imageRatio=1x1
-;; https://mediaserviceslive.akamaized.net/hls/live/2109448/rnnsw/master.m3u8
-;; Northern Territories
-;; https://streaming.abc-cdn.net.au/audio/hls/rnnt.m3u8?source=web
-;; https://www.abc.net.au/core-next/api/epgNowPlaying/RN_NT/now?imageRatio=1x1
-;; https://mediaserviceslive.akamaized.net/hls/live/2109449/rnnt/master.m3u8
-;; Queensland
-;; https://streaming.abc-cdn.net.au/audio/hls/rnqld.m3u8?source=web
-;; https://www.abc.net.au/core-next/api/epgNowPlaying/RN_QLD/now?imageRatio=1x1
-;; South Australia
-;; https://streaming.abc-cdn.net.au/audio/hls/rnsa.m3u8?source=web
-;; https://www.abc.net.au/core-next/api/epgNowPlaying/RN_SA/now?imageRatio=1x1
-;; Western Australia
-;; https://streaming.abc-cdn.net.au/audio/hls/rnwa.m3u8?source=web
-;; https://www.abc.net.au/core-next/api/epgNowPlaying/RN_WA/now?imageRatio=1x1
-;; Sport (403 Error - Australia Only?)
-;; https://streaming.abc-cdn.net.au/audio/hls/sport.m3u8?source=web
-;; https://www.abc.net.au/core-next/api/tracklist?station=CLASSIC&offset=0&size=7&from=2026-12-09T05%3A33%3A00%2B00%3A00&to=2026-12-16T05%3A33%3A00%2B00%3A00&tz=Australia%2FPerth
-
-;; https://www.abc.net.au/core-next/api/epgNowPlaying/JAZZ/now?imageRatio=1x1
-;; https://streaming.abc-cdn.net.au/audio/hls/abcjazz.m3u8?source=web
-;; https://mediaserviceslive.akamaized.net/hls/live/2108543/abcjazz/v0-221.m3u8
 
 ;; == STATION PLIST =====
 
@@ -309,9 +264,9 @@
      :name "ABC Radio National SA" :carrier abc :id "rnsa"
      :key "RN_SA" :l2 "2109451/rnnsw/master.m3u8"
      :processor radio-f--abc-news-processor)
-    ;; Tasmania and Victoria are probably at the following URIs, but
+    ;; Tasmania and Victoria are presumably at the following URIs, but
     ;; as both point to the New South Wales stream, they're commented
-    ;; out. Will continue to test if they show up again.
+    ;; out.  Will leave these here if they do show up in the future.
     ;; (abc-national-tas
     ;;  :name "ABC Radio National Tasmania" :carrier abc :id "rntas"
     ;;  :key "RN_TAS" :l2 "2109452/rntas/master.m3u8"
@@ -324,6 +279,7 @@
      :name "ABC Radio National WA" :carrier abc :id "rnnsw"
      :key "RN_NSW" :l2 "2109454/rnnsw/master.m3u8"
      :processor radio-f--abc-processor)
+    ;; Same as Radio National, but no L2 stream numbering gap.
     (abc-classic-nsw
      :name "ABC Classic" :carrier abc :id "classicnsw"
      :key "CLASSIC" :l2 "2108547/classicfmnsw/master.m3u8"
@@ -344,19 +300,75 @@
      :name "ABC Classic WA" :carrier abc :id "classicwa"
      :key "CLASSIC_PERTH" :l2 "2108551/classicfmwa/master.m3u8"
      :processor radio-f--abc-processor)
+    ;; Single Classic 2 and Jazz streams for all Australia.
+    (abc-classic-2
+     :name "ABC Classic 2" :carrier abc :id "classic2"
+     :key "CLASSIC2" :l2 "2038317/classic2/index.m3u8?source=web"
+     :processor radio-f--abc-processor)
     (abc-jazz
      :name "ABC Jazz" :carrier abc :id "abcjazz"
      :key "JAZZ" :l2 "2108543/abcjazz/master.m3u8"
      :processor radio-f--abc-processor)
+    ;; Same as Classic.
+    (abc-triplej
+     :name "ABC Triple J" :carrier abc :id "triplejnsw"
+     :key "TRIPLEJ" :l2 "2109456/triplejnsw/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-triplej-nt
+     :name "ABC Triple J NT" :carrier abc :id "triplejnt"
+     :key "TRIPLEJ_DARWIN" :l2 "2109457/triplejnt/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-triplej-qld
+     :name "ABC Triple J QLD" :carrier abc :id "triplejqld"
+     :key "TRIPLEJ_BRISBANE" :l2 "2109458/triplejqld/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-triplej-sa
+     :name "ABC Triple J SA" :carrier abc :id "triplejsa"
+     :key "TRIPLEJ_ADELAIDE" :l2 "2109459/triplejsa/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-triplej-wa
+     :name "ABC Triple J WA" :carrier abc :id "triplejwa"
+     :key "TRIPLEJ_PERTH" :l2 "2109461/triplejwa/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-triplej-hottest
+     :name "ABC Triple J Hottest" :carrier abc :id "triplejhottest"
+     :key "H100" :l2 "2109455/triplejhottest/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-unearthed
+     :name "ABC Unearthed" :carrier abc :id "triplejunearthed"
+     :key "UNEARTHED" :l2 "2109460/triplejunearthed/master.m3u8"
+     :processor radio-f--abc-processor)
+    ;; Same as Triple J.
+    (abc-doublej
+     :name "ABC Double J" :carrier abc :id "doublejnsw"
+     :key "DOUBLEJ" :l2 "2108567/doublejnsw/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-doublej-nt
+     :name "ABC Double J NT" :carrier abc :id "doublejnt"
+     :key "DOUBLEJ_DARWIN" :l2 "2108580/doublejnt/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-doublej-qld
+     :name "ABC Double J QLD" :carrier abc :id "doublejqld"
+     :key "DOUBLEJ_BRISBANE" :l2 "2108586/doubleqld/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-doublej-sa
+     :name "ABC Double J SA" :carrier abc :id "doublejsa"
+     :key "DOUBLEJ_ADELAIDE" :l2 "2108587/doublejsa/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-doublej-wa
+     :name "ABC Double J WA" :carrier abc :id "doublejwa"
+     :key "DOUBLEJ_PERTH" :l2 "2108592/doublejwa/master.m3u8"
+     :processor radio-f--abc-processor)
+    (abc-radio-australia
+     :name "ABC Radio Australia" :carrier abc :id "ramulti"
+     :key "RA_ML" :l2 "2109446/ramulti/master.m3u8"
+     :processor radio-f--abc-processor)
     (abc-kids
      :name "ABC Kids" :carrier abc :id "abckids"
      :key "KIDSLISTEN" :l2 "20001634/abckidsnsw/master.m3u8"
-     :processor radio-f--abc-processor)
-    )
+     :processor radio-f--abc-processor))
     "Input data used by the URL templates to retrieve metadata, stream types, and web
 links for the presentation views.")
-
-
 
 
 ;; == API URLS ==========
@@ -385,7 +397,7 @@ links for the presentation views.")
   "Template for ABC Level One audio stream playback.")
 
 ;; This is the actual URL for the Level One stream.
-;; Listed here for redundancy if the server for the Level One stream
+;; Listed here for redundancy if the URL for the Level One stream
 ;; is down.
 (defconst radio-f--abc-stream-level-two
   "https://mediaserviceslive.akamaized.net/hls/live/<<l2>>"

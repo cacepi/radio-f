@@ -3,7 +3,7 @@
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
 ;; Created: Tue 10 Nov 26
-;; Keywords: hypermedia, network, streaming, radio, Estonia
+;; Keywords: hypermedia, network, streaming, radio, Iceland
 
 ;; This file is NOT part of Emacs.
 

@@ -2,7 +2,7 @@
 
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
-;; Version: 3.12.3
+;; Version: 3.12.4
 ;; Package-Requires: ((emacs "30.1"))
 ;; Created: Thu 30 Jul 26
 ;; Keywords: hypermedia, network, streaming, radio
@@ -28,8 +28,9 @@
 ;;
 ;; Radio F is a streaming library to access radio stations through Emacs.
 ;;
-;; * Supports 500+ stations and live streams from Radio France, BBC, RTÉ,
-;;   Radio Deutschland, Radio Bremen, SWR, WDR, RTBF, ORF, and many more.
+;; * Supports 600+ stations and live streams from France, Germany, Belgium,
+;;   Austria, Estonia, Lithuania, Italy, Finland, Ireland, the United Kingdom,
+;;   Australia, Finland, and more.
 ;; * Customizable information display, with artwork, track/program data,
 ;;   and selectable view style.
 ;; * Uses your choice of mpv, VLC, and EMMS as audio backends, with
@@ -44,7 +45,6 @@
 (require 'json)
 (require 'url)
 (require 'seq)
-;; (require 'image-converter)
 (require 'emms nil t)
 (require 'svg nil t)
 
@@ -279,7 +279,7 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 ;; == Variables for station/stream control ======
 
 (defconst radio-f-carriers
-  '(radio-france bbc rte sbfm br bremen dlr wdr rtbf hr mdr swr sr ndr rbb cbc err orf ruv rai yle lrt pbs abc)
+  '(radio-france bbc rte sbfm br bremen dlr wdr rtbf hr mdr swr sr ndr rbb cbc err orf ruv rai yle lrt pbs abc rnz)
   "List of carriers that provide stations to Radio F.")
 
 (defvar radio-f--current-station nil
@@ -337,6 +337,7 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
               ('lrt radio-f--lrt-stations)
               ('pbs radio-f--pbs-stations)
               ('abc radio-f--abc-stations)
+              ('rnz radio-f--rnz-stations)
               (_ nil)))
           radio-f-carriers)))
 
@@ -367,7 +368,8 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
           radio-f--yle-stations
           radio-f--lrt-stations
           radio-f--pbs-stations
-          radio-f--abc-stations))
+          radio-f--abc-stations
+          radio-f--rnz-stations))
 
 (defun radio-f--set-initial-station ()
   "Return the preferred station, or the first available station
@@ -429,7 +431,9 @@ from the first carrier defined in `radio-f-carriers'."
       ('pbs
        (require 'radio-f-pbs))
       ('abc
-       (require 'radio-f-abc)))))
+       (require 'radio-f-abc))
+      ('rnz
+       (require 'radio-f-rnz)))))
 
 (defun radio-f--favorite-stations ()
   "Return the effective list of favorite stations."
@@ -497,6 +501,8 @@ from the first carrier defined in `radio-f-carriers'."
      radio-f--pbs-www-url)
     ('abc
      radio-f--abc-www-url)
+    ('rnz
+     radio-f--rnz-www-url)
     (_
      nil)))
 
@@ -527,7 +533,8 @@ from the first carrier defined in `radio-f-carriers'."
             ('yle radio-f--yle-streams)
             ('lrt radio-f--lrt-streams)
             ('pbs radio-f--pbs-streams)
-            ('abc radio-f--abc-streams)))
+            ('abc radio-f--abc-streams)
+            ('rnz radio-f--rnz-streams)))
          (level
           (or radio-f--session-stream-level
               radio-f-stream-level))
@@ -572,11 +579,6 @@ does not have, the stream returned is the highest level stream."
 (defun radio-f--get-api-template (carrier)
   "Return the metadata URL template for CARRIER."
   (pcase carrier
-    ('bbc radio-f--bbc-api-url)
-    ('radio-france radio-f--radio-france-api-url)
-    ('rte radio-f--rte-api-url)
-    ('sbfm radio-f--sbfm-api-url)
-    ('br radio-f--br-api-url)
     ('bremen
      (radio-f--set-bremen-api-url))
     ('dlr
@@ -599,6 +601,11 @@ does not have, the stream returned is the highest level stream."
      (radio-f--set-rtbf-api-url))
     ('yle
      (radio-f--set-yle-api-url))
+    ('bbc radio-f--bbc-api-url)
+    ('radio-france radio-f--radio-france-api-url)
+    ('rte radio-f--rte-api-url)
+    ('sbfm radio-f--sbfm-api-url)
+    ('br radio-f--br-api-url)
     ('cbc radio-f--cbc-api-url)
     ('err radio-f--err-api-url)
     ('orf radio-f--orf-api-url)
@@ -607,6 +614,7 @@ does not have, the stream returned is the highest level stream."
     ('lrt radio-f--lrt-api-url)
     ('pbs radio-f--pbs-api-url)
     ('abc radio-f--abc-api-url)
+    ('rnz radio-f--rnz-api-url)
     (_
      (error "Radio F: No metadata template for carrier %S"
             carrier))))
@@ -1647,7 +1655,8 @@ user has requested it.")
             ('yle radio-f--yle-streams)
             ('lrt radio-f--lrt-streams)
             ('pbs radio-f--pbs-streams)
-            ('abc radio-f--abc-streams)))
+            ('abc radio-f--abc-streams)
+            ('rnz radio-f--rnz-streams)))
          (levels
           (seq-filter
            (lambda (level)

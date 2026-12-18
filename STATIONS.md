@@ -12,7 +12,7 @@ How to make a favorites list again:  copy the stations you want from the station
     "Deutschlandfunk Nova" "Bayern 3" "Bremen Vier Tanzt! Web")
 ```
 
-will only show those 22 stations when you run `radio-f-change-station` instead of all 620.
+will only show those 22 stations when you run `radio-f-change-station` instead of all 658.
 
 The list:
 
@@ -609,7 +609,7 @@ The list:
 "ABC Gippsland"
 "ABC Goulburn Murray"
 "ABC Mildura-Swan Hill"
-"ABC Shepparton"ia
+"ABC Shepparton"
 "ABC South-West Victoria"
 "ABC Wimmera"
 "ABC Adelaide"
@@ -634,10 +634,47 @@ The list:
 "ABC Esperance"
 "ABC Goldfields"
 "ABC Great Southern"
-"ABC Kimberly"
+"ABC Kimberley"
 "ABC Midwest & Wheatbelt"
 "ABC Pilbara"
 "ABC South West"
+"ABC News Radio"
+"ABC Radio National"
+"ABC Radio National NT"
+"ABC Radio National QLD"
+"ABC Radio National SA"
+"ABC Radio National WA"
+"ABC Classic"
+"ABC Classic NT"
+"ABC Classic QLD"
+"ABC Classic SA"
+"ABC Classic WA"
+"ABC Classic 2"
+"ABC Jazz"
+"ABC Triple J"
+"ABC Triple J NT"
+"ABC Triple J QLD"
+"ABC Triple J SA"
+"ABC Triple J WA"
+"ABC Triple J Hottest"
+"ABC Unearthed"
+"ABC Double J"
+"ABC Double J NT"
+"ABC Double J QLD"
+"ABC Double J SA"
+"ABC Double J WA"
+"ABC Radio Australia"
+"ABC Kids"
+"LRT Radijas"
+"LRT Klasika"
+"LRT Opus"
+"LRT 100"
+"Malta Magic"
+"Radju Malta"
+"Radju Malta 2"
+"RNZ National"
+"RNZ Concert"
+"RNZ Pacific"
 </pre>
 
 † = These stations are geolocation locked to the UK only.
