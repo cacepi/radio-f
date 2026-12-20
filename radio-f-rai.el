@@ -68,7 +68,7 @@
     (rai-noname
      :name "No Name Radio" :carrier rai :id "15"
      :www "nonameradio" :api radio-f--rai-api-url
-     :l1 "radiodueindie" :key "20312593"
+     :l1 "radiodueindie" :key "2032593"
      :l1-stream radio-f--rai-stream-level-one
      :l2-stream radio-f--rai-stream-level-two
      :processor radio-f--rai-processor
