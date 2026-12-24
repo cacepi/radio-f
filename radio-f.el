@@ -66,7 +66,7 @@ those carriers, the first station listed by the first carrier named in
   :type 'string
   :group 'radio-f)
 
-(defcustom radio-f-view-style 'frame
+(defcustom radio-f-view-style 'window
   "View style for Radio F.
 
 Window view displays the track information in a standard Emacs window.
@@ -132,7 +132,7 @@ A non-nil value shows the station name; nil disables station name."
           (const :tag "Don't Show Station Name" nil))
   :group 'radio-f-appearance)
 
-(defcustom radio-f-show-artwork t
+(defcustom radio-f-show-artwork nil
   "Display artwork in the presentation views.  A non-nil value displays
 the artwork; nil disables artwork."
   :type '(choice
@@ -152,7 +152,7 @@ zero disables the artwork radius."
   :type 'integer
   :group 'radio-f-appearance)
 
-(defcustom radio-f-show-track-timeline nil
+(defcustom radio-f-show-track-timeline t
   "Display a track timeline in both presentation views, showing time
 played and length for each track.  Non-nil values show the timeline;
 nil disables it."
@@ -166,7 +166,7 @@ nil disables it."
   "Audio settings for Radio F."
   :group 'radio-f)
 
-(defcustom radio-f-default-volume 80
+(defcustom radio-f-default-volume 70
   "Set the default volume level for station playback.  The same volume
 level is used for mpv and VLC.  This setting is not available in EMMS."
   :type 'integer
@@ -248,6 +248,7 @@ in both frame and window view."
   "C-c f v"   #'radio-f-toggle-view
   "C-c f w"   #'radio-f-browse-station-page
   "C-c f ?"   #'radio-f-surprise-me
+  "C-c f /"   #'radio-f-resize-window-view
   "<f7>"      #'radio-f-play-default-station
   "<f8>"      #'radio-f-pause-audio    ;; hit again to unpause
   "<f9>"      #'radio-f-change-station
@@ -579,26 +580,28 @@ does not have, the stream returned is the highest level stream."
 (defun radio-f--get-api-template (carrier)
   "Return the metadata URL template for CARRIER."
   (pcase carrier
+    ('abc
+     (radio-f--set-abc-api-url))
     ('bremen
      (radio-f--set-bremen-api-url))
     ('dlr
      (radio-f--set-dlr-api-url))
+    ('hr
+     (radio-f--set-hr-api-url))
     ('mdr
      (radio-f--set-mdr-api-url))
     ('ndr
      (radio-f--set-ndr-api-url))
-    ('wdr
-     (radio-f--set-wdr-api-url))
-    ('hr
-     (radio-f--set-hr-api-url))
-    ('sr
-     (radio-f--set-sr-api-url))
-    ('swr
-     (radio-f--set-swr-api-url))
     ('rbb
      (radio-f--set-rbb-api-url))
     ('rtbf
      (radio-f--set-rtbf-api-url))
+    ('sr
+     (radio-f--set-sr-api-url))
+    ('swr
+     (radio-f--set-swr-api-url))
+    ('wdr
+     (radio-f--set-wdr-api-url))
     ('yle
      (radio-f--set-yle-api-url))
     ('bbc radio-f--bbc-api-url)
@@ -613,7 +616,6 @@ does not have, the stream returned is the highest level stream."
     ('rai radio-f--rai-api-url)
     ('lrt radio-f--lrt-api-url)
     ('pbs radio-f--pbs-api-url)
-    ('abc radio-f--abc-api-url)
     ('rnz radio-f--rnz-api-url)
     (_
      (error "Radio F: No metadata template for carrier %S"
@@ -1228,26 +1230,28 @@ BUFFER name is generated dynamically by `radio-f--generate-buffer-name'."
         (let ((inhibit-read-only t))
           (erase-buffer)
           (radio-f-mode)
-          (unless (eq radio-f-show-artwork nil)
-            (insert "\n")
-            (when image
-              (let* ((artwork-marker
-                      (copy-marker (point) nil))
-                     (after-artwork
-                      (radio-f--insert-frame-artwork
-                       buffer artwork-marker image)))
-                (when after-artwork
-                  (goto-char after-artwork))))
-            (insert "\n"))
-          (when (display-graphic-p)
-            (insert "\n"))
+          ;; (unless (eq radio-f-show-artwork nil)
+          ;;   (insert "\n")
+          ;;   (when image
+          ;;     (let* ((artwork-marker
+          ;;             (copy-marker (point) nil))
+          ;;            (after-artwork
+          ;;             (radio-f--insert-frame-artwork
+          ;;              buffer artwork-marker image)))
+          ;;       (when after-artwork
+          ;;         (goto-char after-artwork))))
+          ;;   (insert "\n"))
+          ;; (when (display-graphic-p)
+          ;;   (insert "\n"))
           (when radio-f-show-track-info
             (radio-f--insert-track-info))
           (insert "\n\n")
           (when radio-f-show-track-timeline
             (radio-f--insert-track-timeline))
           (setq buffer-read-only t)
-          (goto-char (point-min)))))
+          (goto-char (point-min))
+          ;; force window resize
+          (radio-f-resize-window-view))))
     buffer))
 
 (defun radio-f--restore-window-buffer ()
