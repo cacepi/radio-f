@@ -40,7 +40,7 @@
      :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (franceinter
      :name "France Inter" :id "1"
      :endpoint "new_apprf_inter" :tag "franceinter"
@@ -48,7 +48,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata info
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-inter.png")
+     :visual "assets/radio-france/france-inter.webp")
     (franceinfo
      :name "France Info" :id "2"
      :endpoint "new_apprf_info" :tag "franceinfo"
@@ -56,7 +56,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata info
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-info.png")
+     :visual "assets/radio-france/france-info.webp")
     (francemusique
      :name "France Musique" :id "4"
      :endpoint "new_apprf_musique" :tag "francemusique"
@@ -64,7 +64,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (franceculture
      :name "France Culture" :id "5"
      :endpoint "new_apprf_culture" :tag "franceculture"
@@ -72,7 +72,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-culture.png")
+     :visual "assets/radio-france/france-culture.webp")
     (mouv
      :name "Mouv'" :id "6"
      :endpoint "new_apprf_mouv" :tag "mouv"
@@ -80,7 +80,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/mouv.png")
+     :visual "assets/radio-france/mouv.webp")
     (fiprock
      :name "FIP Rock" :id "64"
      :endpoint "new_apprf_fip" :tag "fiprock"
@@ -88,7 +88,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fipjazz
      :name "FIP Jazz" :id "65"
      :endpoint "new_apprf_fip" :tag "fipjazz"
@@ -96,7 +96,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fipgroove
      :name "FIP Groove" :id "66"
      :endpoint "new_apprf_fip" :tag "fipgroove"
@@ -104,7 +104,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fipmonde
      :name "FIP Monde" :id "69"
      :endpoint "new_apprf_fip" :tag "fipworld"
@@ -112,7 +112,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fipnouveautes
      :name "FIP Nouveautés" :id "70"
      :endpoint "new_apprf_fip" :tag "fipnouveautes"
@@ -120,7 +120,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fipreggae
      :name "FIP Reggae" :id "71"
      :endpoint "new_apprf_fip" :tag "fipreggae"
@@ -128,7 +128,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fipelectro
      :name "FIP Electro" :id "74"
      :endpoint "new_apprf_fip" :tag "fipelectro"
@@ -136,7 +136,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fipmetal
      :name "FIP Metal" :id "77"
      :endpoint "new_apprf_fip" :tag "fipmetal"
@@ -144,7 +144,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fippop
      :name "FIP Pop" :id "78"
      :endpoint "new_apprf_fip" :tag "fippop"
@@ -152,7 +152,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fiphiphop
      :name "FIP Hip-Hop" :id "95"
      :endpoint "new_apprf_fip" :tag "fiphiphop"
@@ -160,7 +160,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fipsacre
      :name "FIP Sacré Français!" :id "96"
      :endpoint "new_apprf_fip" :tag "fipsacrefrancais"
@@ -168,7 +168,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     (fipcultes
      :name "FIP Cultes" :id "709"
      :endpoint "new_apprf_fip" :tag "fipcultes"
@@ -176,7 +176,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/fip.png")
+     :visual "assets/radio-france/fip.webp")
     ;; The ici stations have their home page set by a cookie,
     ;; so it's not possible to browse to them directly.  Send
     ;; the user to /francebleu so they may select their
@@ -188,7 +188,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-rcfm.png")
+     :visual "assets/radio-france/ici-rcfm.webp")
     (alsace
      :name "ici Alsace" :id "12"
      :endpoint "new_apprf_bleu" :tag "fbalsace"
@@ -196,7 +196,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-alsace.png")
+     :visual "assets/radio-france/ici-alsace.webp")
     (armorique
      :name "ici Armorique" :id "13"
      :endpoint "new_apprf_bleu" :tag "fbarmorique"
@@ -204,7 +204,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-amorique.png")
+     :visual "assets/radio-france/ici-amorique.webp")
     (auxerre
      :name "ici Auxerre" :id "14"
      :endpoint "new_apprf_bleu" :tag "fbauxerre"
@@ -212,7 +212,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-auxerre.png")
+     :visual "assets/radio-france/ici-auxerre.webp")
     (bearn
      :name "ici Bearn" :id "15"
      :endpoint "new_apprf_bleu" :tag "fbbearn"
@@ -220,7 +220,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-bearn.png")
+     :visual "assets/radio-france/ici-bearn.webp")
     (belfort
      :name "ici Belfort-Montbéliard" :id "16"
      :endpoint "new_apprf_bleu" :tag "fbbelfort"
@@ -228,7 +228,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-belfort-montbeliard.png")
+     :visual "assets/radio-france/ici-belfort-montbeliard.webp")
     (berry
      :name "ici Berry" :id "17"
      :endpoint "new_apprf_bleu" :tag "fbberry"
@@ -236,7 +236,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-berry.png")
+     :visual "assets/radio-france/ici-berry.webp")
     (besancon
      :name "ici Besançon" :id "18"
      :endpoint "new_apprf_bleu" :tag "fbbesancon"
@@ -244,7 +244,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-besancon.png")
+     :visual "assets/radio-france/ici-besancon.webp")
     (bourgogne
      :name "ici Bourgogne" :id "19"
      :endpoint "new_apprf_bleu" :tag "fbbourgogne"
@@ -252,7 +252,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-bourgogne.png")
+     :visual "assets/radio-france/ici-bourgogne.webp")
     (breizh
      :name "ici Breizh Izel" :id "20"
      :endpoint "new_apprf_bleu" :tag "fbbreizizel"
@@ -260,7 +260,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-breizh-izel.png")
+     :visual "assets/radio-france/ici-breizh-izel.webp")
     (champagne
      :name "ici Champagne-Ardenne" :id "21"
      :endpoint "new_apprf_bleu" :tag "fbchampagne"
@@ -268,7 +268,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-champagne.png")
+     :visual "assets/radio-france/ici-champagne.webp")
     (cotentin
      :name "ici Cotentin" :id "22"
      :endpoint "new_apprf_bleu" :tag "fbcotentin"
@@ -276,7 +276,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-cotentin.png")
+     :visual "assets/radio-france/ici-cotentin.webp")
     (creuse
      :name "ici Creuse" :id "23"
      :endpoint "new_apprf_bleu" :tag "fbcreuse"
@@ -284,7 +284,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-creuse.png")
+     :visual "assets/radio-france/ici-creuse.webp")
     (drome
      :name "ici Drôme Ardèche" :id "24"
      :endpoint "new_apprf_bleu" :tag "fbdromeardeche"
@@ -292,7 +292,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-drome.png")
+     :visual "assets/radio-france/ici-drome.webp")
     (gardlozere
      :name "ici Gard Lozère" :id "25"
      :endpoint "new_apprf_bleu" :tag "fbgardlozere"
@@ -300,7 +300,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-gard-lozere.png")
+     :visual "assets/radio-france/ici-gard-lozere.webp")
     (gascogne
      :name "ici Gascogne" :id "26"
      :endpoint "new_apprf_bleu" :tag "fbgascogne"
@@ -308,7 +308,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-gascogne.png")
+     :visual "assets/radio-france/ici-gascogne.webp")
     (gironde
      :name "ici Gironde" :id "27"
      :endpoint "new_apprf_bleu" :tag "fbgironde"
@@ -316,7 +316,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-gironde.png")
+     :visual "assets/radio-france/ici-gironde.webp")
     (herault
      :name "ici Hérault" :id "28"
      :endpoint "new_apprf_bleu" :tag "fbherault"
@@ -324,7 +324,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-herault.png")
+     :visual "assets/radio-france/ici-herault.webp")
     (isere
      :name "ici Isère" :id "29"
      :endpoint "new_apprf_bleu" :tag "fbisere"
@@ -332,7 +332,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-isere.png")
+     :visual "assets/radio-france/ici-isere.webp")
     (larochelle
      :name "ici La Rochelle" :id "30"
      :endpoint "new_apprf_bleu" :tag "fblarochelle"
@@ -340,7 +340,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-la-rochelle.png")
+     :visual "assets/radio-france/ici-la-rochelle.webp")
     (limousin
      :name "ici Limousin" :id "31"
      :endpoint "new_apprf_bleu" :tag "fblimousin"
@@ -348,7 +348,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-limousin.png")
+     :visual "assets/radio-france/ici-limousin.webp")
     (loireocean
      :name "ici Loire Océan" :id "32"
      :endpoint "new_apprf_bleu" :tag "fbloireocean"
@@ -356,7 +356,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-loire-ocean.png")
+     :visual "assets/radio-france/ici-loire-ocean.webp")
     (southlorraine
      :name "ici Lorraine \(Meurthe-et-Moselle et Vosges\)" :id "33"
      :endpoint "new_apprf_bleu" :tag "fbsudlorraine"
@@ -364,7 +364,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-sud-lorraine.png")
+     :visual "assets/radio-france/ici-sud-lorraine.webp")
     (mayenne
      :name "ici Mayenne" :id "34"
      :endpoint "new_apprf_bleu" :tag "fbmayenne"
@@ -372,7 +372,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-mayenne.png")
+     :visual "assets/radio-france/ici-mayenne.webp")
     (north
      :name "ici Nord" :id "36"
      :endpoint "new_apprf_bleu" :tag "fbnord"
@@ -380,7 +380,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-nord.png")
+     :visual "assets/radio-france/ici-nord.webp")
     (lowernormandy
      :name "ici Normandie (Calvados - Orne)" :id "37"
      :endpoint "new_apprf_bleu" :tag "fbbassenormandie"
@@ -388,7 +388,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-normandie.png")
+     :visual "assets/radio-france/ici-normandie.webp")
     (uppernormandy
      :name "ici Normandie \(Seine-Maritime - Eure\)" :id "38"
      :endpoint "new_apprf_bleu" :tag "fbhautenormandie"
@@ -396,7 +396,7 @@
      :metadata ici :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-normandie.png")
+     :visual "assets/radio-france/ici-normandie.webp")
     (orleans
      :name "ici Orléans" :id "39"
      :endpoint "new_apprf_bleu" :tag "fborleans"
@@ -404,7 +404,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-orleans.png")
+     :visual "assets/radio-france/ici-orleans.webp")
     (regionauvergne
      :name "ici Pays d'Auvergne" :id "40"
      :endpoint "new_apprf_bleu" :tag "fbpaysdauvergne"
@@ -412,7 +412,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-pays-dauvergne.png")
+     :visual "assets/radio-france/ici-pays-dauvergne.webp")
     (regionbasque
      :name "ici Pays Basque" :id "41"
      :endpoint "new_apprf_bleu" :tag "fbpaysbasque"
@@ -420,7 +420,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-pays-basque.png")
+     :visual "assets/radio-france/ici-pays-basque.webp")
     (regiondesavoie
      :name "ici Pays de Savoie" :id "42"
      :endpoint "new_apprf_bleu" :tag "fbpaysdesavoie"
@@ -428,7 +428,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-pays-de-savoie.png")
+     :visual "assets/radio-france/ici-pays-de-savoie.webp")
     (perigord
      :name "ici Périgord" :id "43"
      :endpoint "new_apprf_bleu" :tag "fbperigord"
@@ -436,7 +436,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-perigord.png")
+     :visual "assets/radio-france/ici-perigord.webp")
     (picardie
      :name "ici Picardie" :id "44"
      :endpoint "new_apprf_bleu" :tag "fbpicardie"
@@ -444,7 +444,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-picardie.png")
+     :visual "assets/radio-france/ici-picardie.webp")
     (provence
      :name "ici Provence" :id "45"
      :endpoint "new_apprf_bleu" :tag "fbprovence"
@@ -452,7 +452,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-provence.png")
+     :visual "assets/radio-france/ici-provence.webp")
     (roussillon
      :name "ici Roussillon" :id "46"
      :endpoint "new_apprf_bleu" :tag "fbroussillon"
@@ -460,7 +460,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-roussillon.png")
+     :visual "assets/radio-france/ici-roussillon.webp")
     (touraine
      :name "ici Touraine" :id "47"
      :endpoint "new_apprf_bleu" :tag "fbtouraine"
@@ -468,7 +468,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-touraine.png")
+     :visual "assets/radio-france/ici-touraine.webp")
     (vaucluse
      :name "ici Vaucluse" :id "48"
      :endpoint "new_apprf_bleu" :tag "fbvaucluse"
@@ -476,7 +476,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-vaucluse.png")
+     :visual "assets/radio-france/ici-vaucluse.webp")
     (azur
      :name "ici Azur" :id "49"
      :endpoint "new_apprf_bleu" :tag "fbazur"
@@ -484,7 +484,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-azur.png")
+     :visual "assets/radio-france/ici-azur.webp")
     (northlorraine
      :name "ici Lorraine \(Moselle et Pays Haut\)" :id "50"
      :endpoint "new_apprf_bleu" :tag "fblorrainenord"
@@ -492,7 +492,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-lorraine.png")
+     :visual "assets/radio-france/ici-lorraine.webp")
     (poitou
      :name "ici Poitou" :id "54"
      :endpoint "new_apprf_bleu" :tag "fbpoitou"
@@ -500,7 +500,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-poitou.png")
+     :visual "assets/radio-france/ici-poitou.webp")
     (paris
      :name "ici Paris Île-de-France" :id "68"
      :endpoint "new_apprf_bleu" :tag "fb1071"
@@ -508,7 +508,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-paris-ile-de-france.png")
+     :visual "assets/radio-france/ici-paris-ile-de-france.webp")
     (elsass ;; Elsass is a web-only version of Alsace.
      :name "ici Elsass" :id "90"
      :endpoint "new_apprf_bleu" :tag "fbelsass"
@@ -516,7 +516,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-elsass.png")
+     :visual "assets/radio-france/ici-elsass.webp")
     (maine
      :name "ici Maine" :id "91"
      :endpoint "new_apprf_bleu" :tag "fbmaine"
@@ -524,7 +524,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-maine.png")
+     :visual "assets/radio-france/ici-maine.webp")
     (toulouse
      :name "ici Occitanie" :id "92"
      :endpoint "new_apprf_bleu" :tag "fbtoulouse"
@@ -532,7 +532,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-occitanie.png")
+     :visual "assets/radio-france/ici-occitanie.webp")
     (saintetienne
      :name "ici Saint-Étienne Loire" :id "93"
      :endpoint "new_apprf_bleu" :tag "fbstetienne"
@@ -540,7 +540,7 @@
      :mp3-prefix "direct" :mp3-domain "francebleu"
      :carrier radio-france :metadata ici
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/ici-saint-etienne-loire.png")
+     :visual "assets/radio-france/ici-saint-etienne-loire.webp")
     (fmceasy
      :name "France Musique Classique Easy" :id "401"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiqueeasyclassique"
@@ -548,7 +548,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (fmcplus
      :name "France Classique Plus" :id "402"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiqueclassiqueplus"
@@ -556,7 +556,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (fmconcerts
      :name "France Musique Concerts" :id "403"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiqueconcertsradiofrance"
@@ -564,7 +564,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (fmworld
      :name "Ocora Musiques du Monde" :id "404"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiqueocoramonde"
@@ -572,7 +572,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (fmlajazz
      :name "France Musique La Jazz" :id "405"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiquelajazz"
@@ -580,7 +580,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (fmcontemporary
      :name "France Musique La Contemporaine" :id "406"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiquelacontemporaine"
@@ -588,7 +588,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (fmfilm
      :name "Musique de Films" :id "407"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiquelabo"
@@ -596,7 +596,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (fmbaroque
      :name "France Musique La Baroque" :id "408"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiquebaroque"
@@ -604,7 +604,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (fmopera
      :name "France Musique Opéra" :id "409"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiqueopera"
@@ -612,7 +612,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (fmpianozen
      :name "France Musique Piano Zen" :id "410"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiquepianozen"
@@ -620,7 +620,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (fmclove
      :name "France Musique Classique Love" :carrier radio-france :id "411"
      :endpoint "new_apprf_webradio_common_layout" :tag "francemusiqueclassiquelove"
@@ -628,7 +628,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-musique.png")
+     :visual "assets/radio-france/france-musique.webp")
     (intermusic
      :name "La musique d\'Inter" :id "1101"
      :endpoint "new_apprf_webradio_common_layout" :tag "franceinterlamusiqueinter"
@@ -636,7 +636,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-inter.png")
+     :visual "assets/radio-france/france-inter.webp")
     (interkids
      :name "Mon petit France Inter" :carrier radio-france :id "1102"
      :endpoint "new_apprf_webradio_common_layout" :tag "monpetitfranceinter"
@@ -644,7 +644,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-inter.png")
+     :visual "assets/radio-france/france-inter.webp")
     (intertoddlers
      :name "Mon tout petit France Inter" :id "1103"
      :endpoint "new_apprf_webradio_common_layout" :tag "montoutpetitfranceinter"
@@ -652,7 +652,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-inter.png")
+     :visual "assets/radio-france/france-inter.webp")
     (inter100french
      :name "100% Chanson Française" :id "5601"
      :endpoint "transistor_musical_player" :tag "fbchansonfrancaise"
@@ -660,7 +660,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-inter.png")
+     :visual "assets/radio-france/france-inter.webp")
     (intereighties
      :name "100% années 80" :id "5602"
      :endpoint "transistor_musical_player" :tag "fb100pour100annees80"
@@ -668,7 +668,7 @@
      :mp3-prefix "icecast" :mp3-domain "radiofrance"
      :carrier radio-france :metadata inter
      :processor radio-f--radio-france-processor
-     :visual "assets/radio-france/france-inter.png"))
+     :visual "assets/radio-france/france-inter.webp"))
   "Input data used by the URL templates to retrieve metadata, stream types, and web
 links for the presentation views.")
 

@@ -42,7 +42,7 @@
      :l1-stream radio-f--sr-radio-stream-level-one
      :l2-stream radio-f--sr-radio-stream-level-one)
     (sr2-kultur
-     :name "SR Kultur" :carrier sr :id "sr2" :bitrate "256"
+     :name "SR2 Kultur" :carrier sr :id "sr2" :bitrate "256"
      :publisher "6447d270014fa18c" :livestream "52bf2bc463ac2d9e"
      :api radio-f--sr-ard-radio-api-url
      :processor radio-f--sr-ard-radio-processor

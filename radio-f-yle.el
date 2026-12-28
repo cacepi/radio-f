@@ -29,7 +29,7 @@
 ;;
 ;; Also includes a stream for the Ålands Radio Live. As this station is in
 ;; the Ålands semiautonomous region it legally it is not part of Yle. But
-;; since 1) it is a public station "within" Finland, and 2) I don't want
+;; since 1) it is a public station "within" Finland, and 2) I don't wish
 ;; to add another single station carrier, it goes here.
 ;;
 

@@ -2,7 +2,7 @@
 
 Radio F is a streaming library to access radio stations in Emacs.
 
-<img src="https://raw.githubusercontent.com/cacepi/radio-f/refs/heads/main/img/dark-mode.jpg" width="635" height="529" alt="Image of Radio F interface.">
+<img src="https://raw.githubusercontent.com/cacepi/radio-f/refs/heads/main/assets/dark-mode.jpg" width="635" height="529" alt="Image of Radio F interface.">
 
 ## Features
 * Supports 500+ stations and live streams from Radio France, BBC, CBC, RTÉ, Radio Deutschland, Radio Bremen, SWR, WDR, RTBF, ORF, and many more.
@@ -100,7 +100,7 @@ Radio F has two different views for displaying track metadata: `'window`, and `'
 
 * Window view shows the same information as frame view by default, except the display is in a normal window at the bottom the Emacs frame.  This view is intended for TUI Emacs users, and tries to provide the most compact view possible to preserve precious screen space.  In TUI Emacs sessions, artwork display and the track timeline are disabled.
 
-<img src="https://raw.githubusercontent.com/cacepi/radio-f/refs/heads/main/img/radio-f-tui.png" width="656" height="646" alt="Image of Radio F in window view style.">
+<img src="https://raw.githubusercontent.com/cacepi/radio-f/refs/heads/main/assets/radio-f-tui.png" width="656" height="646" alt="Image of Radio F in window view style.">
 
 * A third, pseudo "no view" mode can be enabled by starting Radio F with `radio-f-dark-mode`.  JSON fetch still occurs as normal, artwork is still downloaded and inserted into both views, but the view is not displayed until you call `radio-f-toggle-view` (bound to `C-c f v` by default).
 

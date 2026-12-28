@@ -2,7 +2,7 @@
 
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
-;; Version: 3.12.4
+;; Version: 3.12.7
 ;; Package-Requires: ((emacs "30.1"))
 ;; Created: Thu 30 Jul 26
 ;; Keywords: hypermedia, network, streaming, radio
@@ -66,7 +66,7 @@ those carriers, the first station listed by the first carrier named in
   :type 'string
   :group 'radio-f)
 
-(defcustom radio-f-view-style 'window
+(defcustom radio-f-view-style 'frame
   "View style for Radio F.
 
 Window view displays the track information in a standard Emacs window.
@@ -132,7 +132,7 @@ A non-nil value shows the station name; nil disables station name."
           (const :tag "Don't Show Station Name" nil))
   :group 'radio-f-appearance)
 
-(defcustom radio-f-show-artwork nil
+(defcustom radio-f-show-artwork t
   "Display artwork in the presentation views.  A non-nil value displays
 the artwork; nil disables artwork."
   :type '(choice
@@ -152,7 +152,7 @@ zero disables the artwork radius."
   :type 'integer
   :group 'radio-f-appearance)
 
-(defcustom radio-f-show-track-timeline t
+(defcustom radio-f-show-track-timeline nil
   "Display a track timeline in both presentation views, showing time
 played and length for each track.  Non-nil values show the timeline;
 nil disables it."
@@ -286,6 +286,9 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 (defvar radio-f--current-station nil
   "Saves the identity of the currently playing station.")
 
+(defvar radio-f--current-carrier nil
+  "Saves the identity of the current station's carrier.")
+
 (defvar radio-f--directory
   (if (null load-file-name)
       (expand-file-name default-directory)
@@ -301,6 +304,9 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 
 (defvar radio-f--timer nil
   "Timer for the polling interval.")
+
+(defvar radio-f--current-station-info nil
+  "Accepted metadata for the current station.")
 
 (defvar radio-f--current-track-info nil
   "Accepted metadata for the currently playing track.")
@@ -2012,6 +2018,13 @@ in `radio-f--alist-buffer-name'."
         (goto-char (point-max))
         (prin1 stations (current-buffer))
         (insert "\n")))))
+
+(defun radio-f--dump-station-json ()
+  "Dump a station's JSON feed to the buffer `JSON-Output'."
+  (interactive "sInput URL: ")
+  (with-current-buffer
+      (get-buffer-create "JSON-Output")
+    (url-insert-file-contents %s)))
 
 (defmacro radio-f--set-vars (value &rest vars)
   "Assign the same VALUE to a list of VARS."

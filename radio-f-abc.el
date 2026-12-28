@@ -31,6 +31,13 @@
 ;;
 ;; The sports streams return a 403 error in the US and Canada... maybe geolocked?
 
+;; UTC +8 AWST  Australian Western Standard Time  Perth Fri, 12:40:16 pm
+;; UTC +8:45  ACWST Australian Central Western Standard Time  Eucla Fri, 1:25:16 pm
+;; UTC +9:30  ACST  Australian Central Standard Time  Darwin  Fri, 2:10:16 pm
+;; UTC +10  AEST  Australian Eastern Standard Time  Brisbane  Fri, 2:40:16 pm
+;; UTC +10:30 ACDT  Australian Central Daylight Time  Adelaide  Fri, 3:10:16 pm
+;; UTC +11  AEDT  Australian Eastern Daylight Time  Sydney  Fri, 3:40:16 pm
+;; UTC +11LHDT  Lord Howe Daylight Time Lord Howe Island  Fri, 3:40:16 pm
 
 ;;; Code:
 
