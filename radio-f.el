@@ -2,7 +2,7 @@
 
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
-;; Version: 3.12.7
+;; Version: 3.13
 ;; Package-Requires: ((emacs "30.1"))
 ;; Created: Thu 30 Jul 26
 ;; Keywords: hypermedia, network, streaming, radio
@@ -166,7 +166,7 @@ nil disables it."
   "Audio settings for Radio F."
   :group 'radio-f)
 
-(defcustom radio-f-default-volume 80
+(defcustom radio-f-default-volume 70
   "Set the default volume level for station playback.  The same volume
 level is used for mpv and VLC.  This setting is not available in EMMS."
   :type 'integer
@@ -248,6 +248,7 @@ in both frame and window view."
   "C-c f v"   #'radio-f-toggle-view
   "C-c f w"   #'radio-f-browse-station-page
   "C-c f ?"   #'radio-f-surprise-me
+  "C-c f /"   #'radio-f-resize-window-view
   "<f7>"      #'radio-f-play-default-station
   "<f8>"      #'radio-f-pause-audio    ;; hit again to unpause
   "<f9>"      #'radio-f-change-station
@@ -480,49 +481,6 @@ does not have, the stream returned is the highest level stream."
      (t
       (error "Radio F: No metadata template for carrier %S"
              carrier)))))
-
-;; (defun radio-f--get-api-template (carrier)
-;;   "Return the metadata URL template for CARRIER."
-;;   (pcase carrier
-;;     ('bremen
-;;      (radio-f--set-bremen-api-url))
-;;     ('dlr
-;;      (radio-f--set-dlr-api-url))
-;;     ('mdr
-;;      (radio-f--set-mdr-api-url))
-;;     ('ndr
-;;      (radio-f--set-ndr-api-url))
-;;     ('wdr
-;;      (radio-f--set-wdr-api-url))
-;;     ('hr
-;;      (radio-f--set-hr-api-url))
-;;     ('sr
-;;      (radio-f--set-sr-api-url))
-;;     ('swr
-;;      (radio-f--set-swr-api-url))
-;;     ('rbb
-;;      (radio-f--set-rbb-api-url))
-;;     ('rtbf
-;;      (radio-f--set-rtbf-api-url))
-;;     ('yle
-;;      (radio-f--set-yle-api-url))
-;;     ('bbc radio-f--bbc-api-url)
-;;     ('radio-france radio-f--radio-france-api-url)
-;;     ('rte radio-f--rte-api-url)
-;;     ('sbfm radio-f--sbfm-api-url)
-;;     ('br radio-f--br-api-url)
-;;     ('cbc radio-f--cbc-api-url)
-;;     ('err radio-f--err-api-url)
-;;     ('orf radio-f--orf-api-url)
-;;     ('ruv radio-f--ruv-api-url)
-;;     ('rai radio-f--rai-api-url)
-;;     ('lrt radio-f--lrt-api-url)
-;;     ('pbs radio-f--pbs-api-url)
-;;     ('abc radio-f--abc-api-url)
-;;     ('rnz radio-f--rnz-api-url)
-;;     (_
-;;      (error "Radio F: No metadata template for carrier %S"
-;;             carrier))))
 
 
 ;; == Networking functions ======================
