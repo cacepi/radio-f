@@ -166,7 +166,7 @@ nil disables it."
   "Audio settings for Radio F."
   :group 'radio-f)
 
-(defcustom radio-f-default-volume 70
+(defcustom radio-f-default-volume 80
   "Set the default volume level for station playback.  The same volume
 level is used for mpv and VLC.  This setting is not available in EMMS."
   :type 'integer
@@ -248,7 +248,6 @@ in both frame and window view."
   "C-c f v"   #'radio-f-toggle-view
   "C-c f w"   #'radio-f-browse-station-page
   "C-c f ?"   #'radio-f-surprise-me
-  "C-c f /"   #'radio-f-resize-window-view
   "<f7>"      #'radio-f-play-default-station
   "<f8>"      #'radio-f-pause-audio    ;; hit again to unpause
   "<f9>"      #'radio-f-change-station
@@ -280,14 +279,11 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 ;; == Variables for station/stream control ======
 
 (defconst radio-f-carriers
-  '(radio-france bbc rte sbfm br bremen dlr wdr rtbf hr mdr swr sr ndr rbb cbc err orf ruv rai yle lrt pbs abc rnz)
+  '(radio-france bbc ruv)
   "List of carriers that provide stations to Radio F.")
 
 (defvar radio-f--current-station nil
   "Saves the identity of the currently playing station.")
-
-(defvar radio-f--current-carrier nil
-  "Saves the identity of the current station's carrier.")
 
 (defvar radio-f--directory
   (if (null load-file-name)
@@ -305,9 +301,6 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 (defvar radio-f--timer nil
   "Timer for the polling interval.")
 
-(defvar radio-f--current-station-info nil
-  "Accepted metadata for the current station.")
-
 (defvar radio-f--current-track-info nil
   "Accepted metadata for the currently playing track.")
 
@@ -315,68 +308,13 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
   "Identifier for the currently accepted program or track.")
 
 (defun radio-f--stations ()
-  "Return stations supplied by enabled carriers."
+  "Return stations supplied by carriers listed in `radio-f-carriers'."
   (apply #'append
          (mapcar
           (lambda (carrier)
-            (pcase carrier
-              ('bbc radio-f--bbc-stations)
-              ('radio-france radio-f--radio-france-stations)
-              ('rte radio-f--rte-stations)
-              ('sbfm radio-f--sbfm-stations)
-              ('br radio-f--br-stations)
-              ('bremen radio-f--bremen-stations)
-              ('dlr radio-f--dlr-stations)
-              ('mdr radio-f--mdr-stations)
-              ('ndr radio-f--ndr-stations)
-              ('wdr radio-f--wdr-stations)
-              ('hr radio-f--hr-stations)
-              ('sr radio-f--sr-stations)
-              ('swr radio-f--swr-stations)
-              ('rbb radio-f--rbb-stations)
-              ('rtbf radio-f--rtbf-stations)
-              ('cbc radio-f--cbc-stations)
-              ('err radio-f--err-stations)
-              ('orf radio-f--orf-stations)
-              ('ruv radio-f--ruv-stations)
-              ('rai radio-f--rai-stations)
-              ('yle radio-f--yle-stations)
-              ('lrt radio-f--lrt-stations)
-              ('pbs radio-f--pbs-stations)
-              ('abc radio-f--abc-stations)
-              ('rnz radio-f--rnz-stations)
-              (_ nil)))
+            (symbol-value
+             (intern (format "radio-f--%s-stations" carrier))))
           radio-f-carriers)))
-
-;; It's a surprise!
-(defun radio-f--load-all-stations ()
-  "Return all stations supported by Radio F."
-  (radio-f--load-carriers)
-  (append radio-f--bbc-stations
-          radio-f--radio-france-stations
-          radio-f--rte-stations
-          radio-f--sbfm-stations
-          radio-f--br-stations
-          radio-f--bremen-stations
-          radio-f--dlr-stations
-          radio-f--wdr-stations
-          radio-f--mdr-stations
-          radio-f--ndr-stations
-          radio-f--hr-stations
-          radio-f--sr-stations
-          radio-f--swr-stations
-          radio-f--rbb-stations
-          radio-f--rtbf-stations
-          radio-f--cbc-stations
-          radio-f--err-stations
-          radio-f--orf-stations
-          radio-f--ruv-stations
-          radio-f--rai-stations
-          radio-f--yle-stations
-          radio-f--lrt-stations
-          radio-f--pbs-stations
-          radio-f--abc-stations
-          radio-f--rnz-stations))
 
 (defun radio-f--set-initial-station ()
   "Return the preferred station, or the first available station
@@ -386,61 +324,6 @@ from the first carrier defined in `radio-f-carriers'."
     (if (member radio-f-default-station stations)
         radio-f-default-station
       (car stations))))
-
-(defun radio-f--load-carriers ()
-  "Load carrier modules, as defined in `radio-f-carriers'."
-  (dolist (carrier radio-f-carriers)
-    (pcase carrier
-      ('bbc
-       (require 'radio-f-bbc))
-      ('radio-france
-       (require 'radio-f-radio-france))
-      ('rte
-       (require 'radio-f-rte))
-      ('sbfm
-       (require 'radio-f-sbfm))
-      ('br
-       (require 'radio-f-br))
-      ('bremen
-       (require 'radio-f-bremen))
-      ('dlr
-       (require 'radio-f-dlr))
-      ('mdr
-       (require 'radio-f-mdr))
-      ('ndr
-       (require 'radio-f-ndr))
-      ('wdr
-       (require 'radio-f-wdr))
-      ('hr
-       (require 'radio-f-hr))
-      ('sr
-       (require 'radio-f-sr))
-      ('swr
-       (require 'radio-f-swr))
-      ('rbb
-       (require 'radio-f-rbb))
-      ('rtbf
-       (require 'radio-f-rtbf))
-      ('cbc
-       (require 'radio-f-cbc))
-      ('err
-       (require 'radio-f-err))
-      ('orf
-       (require 'radio-f-orf))
-      ('ruv
-       (require 'radio-f-ruv))
-      ('rai
-       (require 'radio-f-rai))
-      ('yle
-       (require 'radio-f-yle))
-      ('lrt
-       (require 'radio-f-lrt))
-      ('pbs
-       (require 'radio-f-pbs))
-      ('abc
-       (require 'radio-f-abc))
-      ('rnz
-       (require 'radio-f-rnz)))))
 
 (defun radio-f--favorite-stations ()
   "Return the effective list of favorite stations."
@@ -585,47 +468,61 @@ does not have, the stream returned is the highest level stream."
 
 (defun radio-f--get-api-template (carrier)
   "Return the metadata URL template for CARRIER."
-  (pcase carrier
-    ('abc
-     (radio-f--set-abc-api-url))
-    ('bremen
-     (radio-f--set-bremen-api-url))
-    ('dlr
-     (radio-f--set-dlr-api-url))
-    ('hr
-     (radio-f--set-hr-api-url))
-    ('mdr
-     (radio-f--set-mdr-api-url))
-    ('ndr
-     (radio-f--set-ndr-api-url))
-    ('rbb
-     (radio-f--set-rbb-api-url))
-    ('rtbf
-     (radio-f--set-rtbf-api-url))
-    ('sr
-     (radio-f--set-sr-api-url))
-    ('swr
-     (radio-f--set-swr-api-url))
-    ('wdr
-     (radio-f--set-wdr-api-url))
-    ('yle
-     (radio-f--set-yle-api-url))
-    ('bbc radio-f--bbc-api-url)
-    ('radio-france radio-f--radio-france-api-url)
-    ('rte radio-f--rte-api-url)
-    ('sbfm radio-f--sbfm-api-url)
-    ('br radio-f--br-api-url)
-    ('cbc radio-f--cbc-api-url)
-    ('err radio-f--err-api-url)
-    ('orf radio-f--orf-api-url)
-    ('ruv radio-f--ruv-api-url)
-    ('rai radio-f--rai-api-url)
-    ('lrt radio-f--lrt-api-url)
-    ('pbs radio-f--pbs-api-url)
-    ('rnz radio-f--rnz-api-url)
-    (_
-     (error "Radio F: No metadata template for carrier %S"
-            carrier))))
+  (let ((function
+         (intern (format "radio-f--set-%s-api-url" carrier)))
+        (variable
+         (intern (format "radio-f--%s-api-url" carrier))))
+    (cond
+     ((fboundp function)
+      (funcall function))
+     ((boundp variable)
+      (symbol-value variable))
+     (t
+      (error "Radio F: No metadata template for carrier %S"
+             carrier)))))
+
+;; (defun radio-f--get-api-template (carrier)
+;;   "Return the metadata URL template for CARRIER."
+;;   (pcase carrier
+;;     ('bremen
+;;      (radio-f--set-bremen-api-url))
+;;     ('dlr
+;;      (radio-f--set-dlr-api-url))
+;;     ('mdr
+;;      (radio-f--set-mdr-api-url))
+;;     ('ndr
+;;      (radio-f--set-ndr-api-url))
+;;     ('wdr
+;;      (radio-f--set-wdr-api-url))
+;;     ('hr
+;;      (radio-f--set-hr-api-url))
+;;     ('sr
+;;      (radio-f--set-sr-api-url))
+;;     ('swr
+;;      (radio-f--set-swr-api-url))
+;;     ('rbb
+;;      (radio-f--set-rbb-api-url))
+;;     ('rtbf
+;;      (radio-f--set-rtbf-api-url))
+;;     ('yle
+;;      (radio-f--set-yle-api-url))
+;;     ('bbc radio-f--bbc-api-url)
+;;     ('radio-france radio-f--radio-france-api-url)
+;;     ('rte radio-f--rte-api-url)
+;;     ('sbfm radio-f--sbfm-api-url)
+;;     ('br radio-f--br-api-url)
+;;     ('cbc radio-f--cbc-api-url)
+;;     ('err radio-f--err-api-url)
+;;     ('orf radio-f--orf-api-url)
+;;     ('ruv radio-f--ruv-api-url)
+;;     ('rai radio-f--rai-api-url)
+;;     ('lrt radio-f--lrt-api-url)
+;;     ('pbs radio-f--pbs-api-url)
+;;     ('abc radio-f--abc-api-url)
+;;     ('rnz radio-f--rnz-api-url)
+;;     (_
+;;      (error "Radio F: No metadata template for carrier %S"
+;;             carrier))))
 
 
 ;; == Networking functions ======================
@@ -679,9 +576,10 @@ does not have, the stream returned is the highest level stream."
          ;;    (car station)
          ;;    (plist-get station :raw)))
          (data
-          (if (plist-get station :raw)
-              raw-json-string
-            (json-read-from-string raw-json-string)))
+          (cond
+           ((null raw-json-string) nil)
+           ((plist-get station :raw) raw-json-string)
+           (t (json-read-from-string raw-json-string))))
          (processor (plist-get station :processor))
          (track-info (funcall processor data station))
          (name (alist-get 'name track-info))
@@ -1192,11 +1090,10 @@ BUFFER name is generated dynamically by `radio-f--generate-buffer-name'."
           (unless (eq radio-f-show-artwork nil)
             (insert "\n")
             (when image
-              (let* ((artwork-marker
-                      (copy-marker (point) nil))
-                     (after-artwork
-                      (radio-f--insert-frame-artwork
-                       buffer artwork-marker image)))
+              (let* ((artwork-marker (copy-marker
+                                      (point) nil))
+                     (after-artwork (radio-f--insert-frame-artwork
+                                     buffer artwork-marker image)))
                 (when after-artwork
                   (goto-char after-artwork))))
             (insert "\n"))
@@ -1236,28 +1133,26 @@ BUFFER name is generated dynamically by `radio-f--generate-buffer-name'."
         (let ((inhibit-read-only t))
           (erase-buffer)
           (radio-f-mode)
-          ;; (unless (eq radio-f-show-artwork nil)
-          ;;   (insert "\n")
-          ;;   (when image
-          ;;     (let* ((artwork-marker
-          ;;             (copy-marker (point) nil))
-          ;;            (after-artwork
-          ;;             (radio-f--insert-frame-artwork
-          ;;              buffer artwork-marker image)))
-          ;;       (when after-artwork
-          ;;         (goto-char after-artwork))))
-          ;;   (insert "\n"))
-          ;; (when (display-graphic-p)
-          ;;   (insert "\n"))
+          (unless (eq radio-f-show-artwork nil)
+            (insert "\n")
+            (when image
+              (let* ((artwork-marker
+                      (copy-marker (point) nil))
+                     (after-artwork
+                      (radio-f--insert-frame-artwork
+                       buffer artwork-marker image)))
+                (when after-artwork
+                  (goto-char after-artwork))))
+            (insert "\n"))
+          (when (display-graphic-p)
+            (insert "\n"))
           (when radio-f-show-track-info
             (radio-f--insert-track-info))
           (insert "\n\n")
           (when radio-f-show-track-timeline
             (radio-f--insert-track-timeline))
           (setq buffer-read-only t)
-          (goto-char (point-min))
-          ;; force window resize
-          (radio-f-resize-window-view))))
+          (goto-char (point-min)))))
     buffer))
 
 (defun radio-f--restore-window-buffer ()
@@ -2019,13 +1914,6 @@ in `radio-f--alist-buffer-name'."
         (prin1 stations (current-buffer))
         (insert "\n")))))
 
-(defun radio-f--dump-station-json ()
-  "Dump a station's JSON feed to the buffer `JSON-Output'."
-  (interactive "sInput URL: ")
-  (with-current-buffer
-      (get-buffer-create "JSON-Output")
-    (url-insert-file-contents %s)))
-
 (defmacro radio-f--set-vars (value &rest vars)
   "Assign the same VALUE to a list of VARS."
   `(progn ,@(mapcar
@@ -2045,7 +1933,7 @@ the station played is governed by the custom variable
 `radio-f-default-station'."
   (interactive)
   ;; Load the preferred carriers before doing anything else.
-  (radio-f--load-carriers)
+  ;; (radio-f--load-carriers)
   ;; Provide a good view setting for TUI Emacs.
   (unless (display-graphic-p)
     (setq radio-f-view-style 'window
@@ -2169,7 +2057,7 @@ remain hidden until the command `radio-f-toggle-view' displays the view."
   "Tune to a random station."
   (interactive)
   (let* ((stations
-          (radio-f--load-all-stations))
+          (radio-f--stations))
          (station
           (nth (random (length stations))
                stations))
@@ -2191,6 +2079,10 @@ remain hidden until the command `radio-f-toggle-view' displays the view."
 
 
 ;; == Housekeeping ======
+
+;; Load all carriers.
+(dolist (carrier radio-f-carriers)
+  (require (intern (format "radio-f-%s" carrier))))
 
 (radio-f--prune-error-log)
 
