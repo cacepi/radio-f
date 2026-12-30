@@ -32,7 +32,11 @@
 ;;; Code:
 
 (defconst radio-f--radio-france-stations
-  '((fip ;; Fip runs programs that aren't recognized in the new_apprf_fip endpoint.
+  '((radio-france ;; Fip runs programs that aren't recognized in the new_apprf_fip endpoint.
+     :carrier radio-france
+     :processor radio-f--radio-france-processor
+     :www radio-f--radio-france-www-url)
+    (fip ;; Fip runs programs that aren't recognized in the new_apprf_fip endpoint.
      :name "FIP" :id "7"
      :endpoint "new_apprf_fip" :tag "fip"
      :www "fip" :www-suffix "titres-diffuses"

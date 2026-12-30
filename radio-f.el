@@ -56,7 +56,7 @@
 the Radio France banner."
   :group 'multimedia)
 
-(defcustom radio-f-default-station "FIP"
+(defcustom radio-f-default-station "RUV RÁS 1"
   "The station to preferably play when launching Radio F.
 
 Radio F determines available stations by examining the providers included
@@ -280,7 +280,7 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 ;; == Variables for station/stream control ======
 
 (defconst radio-f-carriers
-  '(radio-france bbc ruv)
+  '(bbc ruv)
   "List of carriers that provide stations to Radio F.")
 
 (defvar radio-f--current-station nil
@@ -308,13 +308,37 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 (defvar radio-f--current-item-id nil
   "Identifier for the currently accepted program or track.")
 
+(defun radio-f--carrier-properties (carrier)
+  "Return the property list for CARRIER."
+  (symbol-value
+   (intern (format "radio-f--%s-carrier" carrier))))
+
+(defun radio-f--merge-plists (carrier station)
+  "Merge CARRIER and STATION plists, favoring STATION properties."
+  (let ((result (copy-sequence carrier)))
+    (while station
+      (setq result (plist-put result
+                              (pop station)
+                              (pop station))))
+    result))
+
 (defun radio-f--stations ()
-  "Return stations supplied by carriers listed in `radio-f-carriers'."
+  "Return all stations with inherited carrier properties."
   (apply #'append
          (mapcar
           (lambda (carrier)
-            (symbol-value
-             (intern (format "radio-f--%s-stations" carrier))))
+            (let ((properties
+                   (radio-f--carrier-properties carrier))
+                  (stations
+                   (symbol-value
+                    (intern
+                     (format "radio-f--%s-stations" carrier)))))
+              (mapcar
+               (lambda (station)
+                 (cons (car station)
+                       (radio-f--merge-plists
+                        properties (cdr station))))
+               stations)))
           radio-f-carriers)))
 
 (defun radio-f--set-initial-station ()
@@ -341,107 +365,56 @@ from the first carrier defined in `radio-f-carriers'."
        radio-f--current-station))
     (radio-f--stations))))
 
-(defun radio-f--get-station-page-template (carrier)
-  "Return the station page URL template for CARRIER."
-  (pcase carrier
-    ('bbc
-     radio-f--bbc-www-url)
-    ('radio-france
-     radio-f--radio-france-www-url)
-    ('rte
-     radio-f--rte-www-url)
-    ('sbfm
-     radio-f--sbfm-www-url)
-    ('br
-     radio-f--br-www-url)
-    ('bremen
-     radio-f--bremen-www-url)
-    ('dlr
-     radio-f--dlr-www-url)
-    ('mdr
-     radio-f--mdr-www-url)
-    ('ndr
-     radio-f--ndr-www-url)
-    ('wdr
-     radio-f--wdr-www-url)
-    ('hr
-     radio-f--hr-www-url)
-    ('sr
-     radio-f--sr-www-url)
-    ('swr
-     radio-f--swr-www-url)
-    ('rbb
-     radio-f--rbb-www-url)
-    ('rtbf
-     radio-f--rtbf-www-url)
-    ('cbc
-     radio-f--cbc-www-url)
-    ('err
-     radio-f--err-www-url)
-    ('orf
-     radio-f--orf-www-url)
-    ('ruv
-     radio-f--ruv-www-url)
-    ('rai
-     radio-f--rai-www-url)
-    ('yle
-     radio-f--yle-www-url)
-    ('lrt
-     radio-f--lrt-www-url)
-    ('pbs
-     radio-f--pbs-www-url)
-    ('abc
-     radio-f--abc-www-url)
-    ('rnz
-     radio-f--rnz-www-url)
-    (_
-     nil)))
+(defun radio-f--get-station-page-template (station)
+  "Return the web page template for STATION."
+  (let ((function
+         (intern (format "radio-f--set-%s-www-url" station)))
+        (variable
+         (intern (format "radio-f--%s-www-url" station))))
+    (cond
+     ((fboundp function)
+      (funcall function))
+     ((boundp variable)
+      (symbol-value variable))
+     (t
+      (error "Radio F: No web page template for station %S"
+             station)))))
 
-(defun radio-f--get-stream-template (carrier)
-  "Return the stream template for CARRIER."
-  (let* ((streams
-          (pcase carrier
-            ('bbc radio-f--bbc-streams)
-            ('radio-france radio-f--radio-france-streams)
-            ('rte radio-f--rte-streams)
-            ('sbfm radio-f--sbfm-streams)
-            ('br radio-f--br-streams)
-            ('bremen radio-f--bremen-streams)
-            ('dlr radio-f--dlr-streams)
-            ('mdr radio-f--mdr-streams)
-            ('ndr radio-f--ndr-streams)
-            ('wdr radio-f--wdr-streams)
-            ('hr radio-f--hr-streams)
-            ('sr radio-f--sr-streams)
-            ('swr radio-f--swr-streams)
-            ('rbb radio-f--rbb-streams)
-            ('rtbf radio-f--rtbf-streams)
-            ('cbc radio-f--cbc-streams)
-            ('err radio-f--err-streams)
-            ('orf radio-f--orf-streams)
-            ('ruv radio-f--ruv-streams)
-            ('rai radio-f--rai-streams)
-            ('yle radio-f--yle-streams)
-            ('lrt radio-f--lrt-streams)
-            ('pbs radio-f--pbs-streams)
-            ('abc radio-f--abc-streams)
-            ('rnz radio-f--rnz-streams)))
-         (level
+(defun radio-f--get-stream-template (station)
+  "Return the stream template for STATION."
+  (let* ((level
           (or radio-f--session-stream-level
               radio-f-stream-level))
-         (template (cdr (assq level streams)))
+         (key (intern (format ":%s-stream" level)))
          (template
-          (if (functionp template)
-              (funcall template)
-            template))
-         (default (cdr (assq 'default streams))))
-    (or template
-        (if (functionp default)
-            (funcall default)
-          default))))
+          (or (plist-get station key)
+              (plist-get station :l1-stream)))
+         (template
+          (if (symbolp template)
+              (symbol-value template)
+            template)))
+    (unless (stringp template)
+      (error "Radio F: Invalid stream template %S for station %S"
+             template (plist-get station :name)))
+    template))
+
+(defun radio-f--resolve-value (value)
+  "Resolve VALUE to a function result, variable value or literal."
+  (cond
+   ((null value) nil)
+   ((functionp value)
+    (funcall value))
+   ((and (symbolp value) (boundp value))
+    (symbol-value value))
+   ((symbolp value)
+    (error "Radio F: Undefined property value %S" value))
+   (t value)))
 
 (defun radio-f--expand-url (template station)
   "Expand URL TEMPLATE using values from STATION."
+  (unless (stringp template)
+    (error "Radio F: Invalid URL template %S for station %S"
+           template (plist-get station :name)))
   (let ((url template))
     (while (string-match "<<\\([^>]+\\)>>" url)
       (let* ((name (match-string 1 url))
@@ -454,75 +427,80 @@ from the first carrier defined in `radio-f-carriers'."
     url))
 
 (defun radio-f--get-stream-url ()
-  "Return the streaming URL for the current station.
-
-The URl is determined by examining the streams that a carrier has
-available. If the user has specificed a stream type that the carrier
-does not have, the stream returned is the highest level stream."
-  (let* ((station
-          (radio-f--get-current-station-data))
-         (carrier
-          (plist-get station :carrier))
-         (template
-          (radio-f--get-stream-template carrier)))
+  "Return the expanded stream URL for the current station."
+  (let* ((station (radio-f--get-current-station-data))
+         (template (radio-f--get-stream-template station)))
     (radio-f--expand-url template station)))
 
-(defun radio-f--get-api-template (carrier)
-  "Return the metadata URL template for CARRIER."
-  (let ((function
-         (intern (format "radio-f--set-%s-api-url" carrier)))
-        (variable
-         (intern (format "radio-f--%s-api-url" carrier))))
+(defun radio-f--get-api-template (station)
+  "Return the metadata URL template for STATION."
+  (let ((api (plist-get station :api)))
     (cond
-     ((fboundp function)
-      (funcall function))
-     ((boundp variable)
-      (symbol-value variable))
+     ((null api) nil)
+     ((functionp api) (funcall api))
+     ((symbolp api) (symbol-value api))
+     ((stringp api) api)
      (t
-      (error "Radio F: No metadata template for carrier %S"
-             carrier)))))
+      (error "Radio F: Invalid API template %S for station %S"
+             api (plist-get station :name))))))
 
+(defun radio-f--start-metadata-timer ()
+  "Initialize metadata retrieval for the current station."
+  (let* ((station (radio-f--get-current-station-data))
+         (interval (plist-get station :timer)))
+    (unless (or (null interval)
+                (and (numberp interval) (> interval 0)))
+      (error "Radio F: Invalid timer interval %S for station %S"
+             interval (plist-get station :name)))
+    (when (timerp radio-f--timer)
+      (cancel-timer radio-f--timer))
+    (setq radio-f--timer nil)
+    (if interval
+        (setq radio-f--timer
+              (run-at-time 0 interval #'radio-f--fetch-json))
+      (radio-f--fetch-json))))
 
 ;; == Networking functions ======================
 
 (defun radio-f--fetch-json ()
-  "Fetch metadata JSON for the current station."
+  "Fetch metadata JSON for the current station.
+If no metadata URL template exists, call the postmaster
+with nil."
   (let* ((station (radio-f--get-current-station-data))
-         (carrier (plist-get station :carrier))
-         (template (radio-f--get-api-template carrier))
-         (url (radio-f--expand-url template station))
-         (url-request-extra-headers
-          '(("Accept" . "application/json"))))
-    ;; Testing.  Move along.
-    ;; (message "Radio F metadata URL: %s" url)
-    (url-retrieve
-     url
-     (lambda (status)
-       (let ((retrieval-buffer (current-buffer))
-             (error-data (plist-get status :error)))
-         (unwind-protect
-             (cond
-              (error-data
-               (message
-                "Radio F: Metadata retrieval error: %S."
-                error-data))
-              ((not (progn
-                      (goto-char (point-min))
-                      (re-search-forward "\r?\n\r?\n" nil t)))
-               (let ((message-log-max nil))
-                 (message
-                  "Radio F: Could not find end of HTTP headers.")))
-              (t
-               (let* ((raw-json
-                       (buffer-substring-no-properties
-                        (point)
-                        (point-max)))
-                      (decoded-json
-                       (decode-coding-string raw-json 'utf-8)))
-                 (radio-f--json-postmaster decoded-json))))
-           (when (buffer-live-p retrieval-buffer)
-             (kill-buffer retrieval-buffer)))))
-     nil t t)))
+         (template (radio-f--get-api-template station)))
+    (if (null template)
+        (radio-f--json-postmaster nil)
+      (let ((url (radio-f--expand-url template station))
+            (url-request-extra-headers
+             '(("Accept" . "application/json"))))
+        (url-retrieve
+         url
+         (lambda (status)
+           (let ((retrieval-buffer (current-buffer))
+                 (error-data (plist-get status :error)))
+             (unwind-protect
+                 (cond
+                  (error-data
+                   (message
+                    "Radio F: Metadata retrieval error: %S."
+                    error-data))
+                  ((not (progn
+                          (goto-char (point-min))
+                          (re-search-forward "\r?\n\r?\n" nil t)))
+                   (let ((message-log-max nil))
+                     (message
+                      "Radio F: Could not find end of HTTP headers.")))
+                  (t
+                   (let* ((raw-json
+                           (buffer-substring-no-properties
+                            (point)
+                            (point-max)))
+                          (decoded-json
+                           (decode-coding-string raw-json 'utf-8)))
+                     (radio-f--json-postmaster decoded-json))))
+               (when (buffer-live-p retrieval-buffer)
+                 (kill-buffer retrieval-buffer)))))
+         nil t t)))))
 
 (defun radio-f--json-postmaster (raw-json-string)
   "Parse RAW-JSON-STRING and process changed station metadata."
@@ -530,9 +508,6 @@ does not have, the stream returned is the highest level stream."
          (json-array-type 'vector)
          (json-key-type 'string)
          (station (radio-f--get-current-station-data))
-         ;; (_ (message "Radio F: station=%S content-type=%S"
-         ;;    (car station)
-         ;;    (plist-get station :raw)))
          (data
           (cond
            ((null raw-json-string) nil)
@@ -1475,8 +1450,38 @@ remote control interface."
         (sleep-for 0.25)))
     ready))
 
+(defun radio-f-change-stream-level ()
+  "Change the stream level for the current Radio F session."
+  (interactive)
+  (let* ((station (radio-f--get-current-station-data))
+         (levels
+          (seq-filter
+           (lambda (level)
+             (plist-get station (cdr level)))
+           radio-f--stream-levels))
+         (level
+          (intern
+           (completing-read
+            "Select stream level: "
+            (mapcar
+             (lambda (level)
+               (symbol-name (car level)))
+             levels)
+            nil t nil t nil nil))))
+    ;; Set session stream level and restart stream.
+    (setq radio-f--session-stream-level level)
+    (radio-f-audio-stop)
+    (radio-f-audio-start)))
+
 
 ;; == Playback controls =========================
+
+(defconst radio-f--stream-levels
+  '((One   . :l1-stream)
+    (Two   . :l2-stream)
+    (Three . :l3-stream)
+    (Four  . :l4-stream))
+  "Mapping of stream levels to station property keys.")
 
 (defvar radio-f--current-volume nil
   "Current volume level of the player process.")
@@ -1487,54 +1492,6 @@ remote control interface."
 (defvar radio-f--session-stream-level nil
   "Record a different stream level for `radio-f-audio-start` to use if the
 user has requested it.")
-
-(defun radio-f-change-stream-level ()
-  "Change the stream level for the current Radio F session."
-  (interactive)
-  (let* ((station (radio-f--get-current-station-data))
-         (carrier (plist-get station :carrier))
-         (streams
-          (pcase carrier
-            ('bbc radio-f--bbc-streams)
-            ('radio-france radio-f--radio-france-streams)
-            ('rte radio-f--rte-streams)
-            ('sbfm radio-f--sbfm-streams)
-            ('br radio-f--br-streams)
-            ('bremen radio-f-bremen-streams)
-            ('dlr radio-f--dlr-streams)
-            ('mdr radio-f--mdr-streams)
-            ('ndr radio-f--ndr-streams)
-            ('wdr radio-f--wdr-streams)
-            ('hr radio-f--hr-streams)
-            ('sr radio-f--sr-streams)
-            ('swr radio-f--swr-streams)
-            ('rbb radio-f--rbb-streams)
-            ('rtbf radio-f--rtbf-streams)
-            ('cbc radio-f--cbc-streams)
-            ('err radio-f--err-streams)
-            ('orf radio-f--orf-streams)
-            ('ruv radio-f--ruv-streams)
-            ('rai radio-f--rai-streams)
-            ('yle radio-f--yle-streams)
-            ('lrt radio-f--lrt-streams)
-            ('pbs radio-f--pbs-streams)
-            ('abc radio-f--abc-streams)
-            ('rnz radio-f--rnz-streams)))
-         (levels
-          (seq-filter
-           (lambda (level)
-             (memq level '(One Two Three Four)))
-           (mapcar #'car streams)))
-         (level
-          (intern
-           (completing-read
-            "Select stream level: "
-            (mapcar #'symbol-name levels)
-            nil t nil t nil nil))))
-         ;; Set session stream level and restart stream.
-         (setq radio-f--session-stream-level level)
-         (radio-f-audio-stop)
-         (radio-f-audio-start)))
 
 (defun radio-f-volume-up ()
   "Increase playback volume by two points."
@@ -1916,8 +1873,7 @@ the station played is governed by the custom variable
       (setq radio-f--timeline-timer
             (run-at-time 1 1 #'radio-f--update-track-timeline)))
     ;; Hold on to your lily-white butts.
-    (setq radio-f--timer
-          (run-at-time 0 20 #'radio-f--fetch-json))))
+    (radio-f--start-metadata-timer)))
 
 ;;;###autoload
 (defun radio-f-down ()
@@ -1961,8 +1917,7 @@ the station played is governed by the custom variable
     (when radio-f-show-track-timeline
       (radio-f--reinitialize-timeline))
     ;; Keep holding onto those lily-white butts.
-    (setq radio-f--timer
-          (run-at-time 0 20 #'radio-f--fetch-json))
+    (radio-f--start-metadata-timer)
     (let ((message-log-max nil))
       (message "Radio F: You are listening to %s." favorite-picked))
     (radio-f-audio-start)))
@@ -1989,8 +1944,7 @@ STATION is any station from all carriers."
    (when radio-f-show-track-timeline
     (radio-f--reinitialize-timeline))
   ;; Keep holding onto those lily-white butts.
-  (setq radio-f--timer
-        (run-at-time 0 20 #'radio-f--fetch-json))
+   (radio-f--start-metadata-timer)
   (let ((message-log-max nil))
     (message "Radio F: Now listening to %s." station))
   (radio-f-audio-start))

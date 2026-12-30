@@ -31,28 +31,31 @@
 
 ;; == STATION PLIST =====
 
+(defconst radio-f--ruv-carrier
+  '(:carrier ruv
+    :api nil
+    :www radio-f--ruv-www-url
+    :processor radio-f--ruv-processor
+    :timer nil)
+  "Carrier metadata for RUV.")
+
 (defconst radio-f--ruv-stations
   '((ruv-ras1
-     :name "RUV RÁS 1" :carrier ruv :id "ras1"
-     :api nil :l1-stream radio-f--ruv-ras1-stream-level-one
-     :processor radio-f--ruv-processor :visual "assets/ruv/ras1.png")
+     :name "RUV RÁS 1" :id "ras1"
+     :l1-stream radio-f--ruv-ras1-l1-stream
+     :visual "assets/ruv/ras1.png")
     (ruv-ras2
-     :name "RUV RÁS 2" :carrier ruv :id "ras2"
-     :api nil :l1-stream radio-f--ruv-ras2-stream-level-one
-     :processor radio-f--ruv-processor :visual "assets/ruv/ras2.jpg")
+     :name "RUV RÁS 2" :id "ras2"
+     :l1-stream radio-f--ruv-ras2-l1-stream
+     :visual "assets/ruv/ras2.jpg")
     (ruv-rondo
-     :name "RUV RÁS RONDÓ" :carrier ruv :id "rondo"
-     :api nil :l1-stream radio-f--ruv-ras-rondo-stream-level-one
-     :processor radio-f--ruv-processor :visual "assets/ruv/rondo.png"))
-  "Input data used by the URL templates to retrieve metadata, stream types,
-and web links for the presentation views.")
+     :name "RUV RÁS RONDÓ" :id "rondo"
+     :l1-stream radio-f--ruv-ras-rondo-l1-stream
+     :visual "assets/ruv/rondo.png"))
+  "Station specific metadata for the RUV carrier.")
 
 
 ;; == API URLS ==========
-
-(defconst radio-f--ruv-api-url
-  "https://api.ruv.is/api/analytics/live/<<id>>"
-  "Template to retrieve metadata for RUV stations.")
 
 (defconst radio-f--ruv-www-url
   "https://www.ruv.is/<<id>>"
@@ -61,44 +64,20 @@ and web links for the presentation views.")
 
 ;; == STREAM URL ========
 
-(defconst radio-f--ruv-ras1-stream-level-one
+(defconst radio-f--ruv-ras1-l1-stream
   "https://ruv-radio-live.akamaized.net/streymi/ras1/ras1.m3u8"
-  "Template used to return a Level One audio stream for playback.")
+  "URL for RUV Rás 1 Level One stream playback.")
 
-(defconst radio-f--ruv-ras2-stream-level-one
+(defconst radio-f--ruv-ras2-l1-stream
   "https://ruv-radio-live.akamaized.net/streymi/ras2/ras2.m3u8"
-  "Template used to return a Level One audio stream for playback.")
+  "URL for RUV Rás 2 Level One stream playback.")
 
-(defconst radio-f--ruv-ras-rondo-stream-level-one
+(defconst radio-f--ruv-ras-rondo-l1-stream
   "https://ruv-radio-live.akamaized.net/streymi/rondo/rondo/rondo.m3u8"
-  "Template used to return a Level One audio stream for playback.")
-
-
-;; HELPERS
-
-(defun radio-f--set-ruv-stream-level-one ()
-  (let* ((station (radio-f--get-current-station-data))
-         (l1-stream (plist-get station :l1-stream)))
-    (setq radio-f--ruv-stream-level-one
-          (symbol-value l1-stream))))
-
-
-;; == STREAM LEVELS =====
-
-(defvar radio-f--ruv-streams
-  `((One     . radio-f--set-ruv-stream-level-one)
-    (_       . radio-f--set-ruv-stream-level-one))
-  "Audio stream templates provided by RUV.")
+  "URL for RUV Rondó Level One stream playback.")
 
 
 ;; == PROCESSORS ================================
-
-;; RUV has no usable JSON feed, but Radio F expects one. Instead,
-;; return the statistics page.  It has nothing useful, but
-;; refactoring the whole program for three stations wouldn't be
-;; much fun.
-;;
-;; Oh, well...
 
 (defun radio-f--ruv-processor (data station)
   "Process RUV DATA for STATION."
@@ -113,3 +92,5 @@ and web links for the presentation views.")
       (item-id    . ,item-id))))
 
 (provide 'radio-f-ruv)
+
+;; radio-f-ruv.el ends here
