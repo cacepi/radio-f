@@ -31,63 +31,58 @@
 
 ;; == STATION PLIST =====
 
+(defconst radio-f--orf-carrier
+  '(:carrier orf
+    :api radio-f--orf-api-url
+    :l1-stream radio-f--orf-l1-stream
+    :www radio-f--orf-www-url
+    :processor radio-f--orf-processor
+    :timer 30)
+  "Metadata for the ORF carrier.")
+
 (defconst radio-f--orf-stations
   '((hitradio-O3
      :name "ORF Hitradio Ö3" :carrier orf :id "oe3"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
      :visual "assets/orf/hitradio-0e3.png")
     (orf-radio-01
      :name "ORF Radio Ö1" :carrier orf :id "oe1"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
      :visual "assets/orf/orf-oe1.png")
     (orf-fm4
      :name "ORF FM4" :carrier orf :id "fm4"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
      :visual "assets/orf/fm4-logo.png")
     (orf-salzburg
      :name "ORF Radio Salzburg" :carrier orf :id "sbg"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-salzburg.png")
+     :visual "assets/orf/orf-salzburg.webp")
     (orf-steiermark
      :name "ORF Radio Steiermark" :carrier orf :id "stm"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-steiermark.png")
+     :visual "assets/orf/orf-steiermark.webp")
     (orf-voralberg
      :name "ORF Radio Vorarlberg" :carrier orf :id "vbg"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-voralberg.png")
+     :visual "assets/orf/orf-voralberg.webp")
     (orf-oberosterreich
      :name "ORF Radio Oberösterreich" :carrier orf :id "ooe"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-oberosterreich.png")
+     :visual "assets/orf/orf-oberosterreich.webp")
     (orf-wien
      :name "ORF Radio Wien" :carrier orf :id "wie"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-wien.png")
+     :visual "assets/orf/orf-wien.webp")
     (orf-niederosterreich
      :name "ORF Radio Niederösterreich" :carrier orf :id "noe"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-noe.png")
+     :visual "assets/orf/orf-noe.webp")
     (orf-tirol
      :name "ORF Radio Tirol" :carrier orf :id "tir"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-tirol.png")
+     :visual "assets/orf/orf-tirol.webp")
     (orf-karnten
      :name "ORF Radio Kärnten" :carrier orf :id "ktn"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-karnten.png")
+     :visual "assets/orf/orf-karnten.webp")
     (orf-burgenland
      :name "ORF Radio Burgenland" :carrier orf :id "bgl"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-burgenland.png")
+     :visual "assets/orf/orf-burgenland.webp")
     (orf-slovenski
      :name "ORF Radio Slovenski Spored" :carrier orf :id "slo"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-oe1.png")
+     :visual "assets/orf/orf-oe1.webp")
     (orf-oo1-campus
      :name "ORF Radio Ö1 Campus" :carrier orf :id "campus"
-     :api radio-f--orf-api-url :processor radio-f--orf-processor
-     :visual "assets/orf/orf-oe1.png"))
+     :visual "assets/orf/orf-oe1.webp"))
   "Input data used by the URL templates to retrieve metadata, stream types,
 and web links for the presentation views.")
 
@@ -108,17 +103,9 @@ and web links for the presentation views.")
 
 ;; == STREAM URLS =======
 
-(defconst radio-f--orf-level-one
+(defconst radio-f--orf-l1-stream
   "https://orf-live.ors-shoutcast.at/<<id>>-q2a"
   "Template for ORF Level One audio stream playback.")
-
-
-;; == STREAM LEVELS =====
-
-(defconst radio-f--orf-streams
-  `((One     . ,radio-f--orf-level-one)
-    (_       . ,radio-f--orf-level-one))
-  "Audio stream templates provided by ORF.")
 
 
 ;; == PROCESSORS ================================
@@ -126,9 +113,13 @@ and web links for the presentation views.")
 (defun radio-f--orf-processor (data station)
   "Process ORF JSON DATA for STATION."
   (let* ((name (plist-get station :name))
+         (timer (plist-get station :timer))
          (payload (cdr (assoc "payload" data)))
          (now (cdr (assoc "item" payload)))
          (images (cdr (assoc "images" now)))
+         ;; (0 (aref images 0))
+         ;; (versions (cdr (assoc "versions" 0)))
+         ;; (1 (aref versions 1))
          (artist (cdr (assoc "interpreter" now)))
          (title (cdr (assoc "title" now)))
          (start (time-convert
@@ -139,13 +130,16 @@ and web links for the presentation views.")
                (date-to-time
                 (cdr (assoc "end" now)))
                'integer))
+;;         (image-url (cdr (assoc "path" 1)))
          (item-id (cdr (assoc "id" now))))
     `((name       . ,name)
       (item-id    . ,item-id)
       (artist     . ,artist)
       (title      . ,title)
       (start      . ,start)
-      (end        . ,end))))
+      (end        . ,end)
+      (timer      . ,timer))))
+;;      (visual-url . ,image-url))))
 
 
 (provide 'radio-f-orf)
