@@ -33,499 +33,409 @@
 
 ;; == STATION PLIST =====
 
+(defconst radio-f--cbc-carrier
+  '(:carrier cbc
+    :api radio-f--cbc-api-url
+    :l1-stream radio-f--cbc-l1-stream
+    :l2-stream radio-f--cbc-l2-stream
+    :www radio-f--cbc-www-url
+    :processor radio-f--cbc-processor
+    :timer 20)
+  "Carrier metadata for the CBC.")
+
 (defconst radio-f--cbc-stations
   '((one-calgary ;; ALBERTA/MOUNTAIN
-     :name "Radio One Calgary" :carrier cbc :station "1" :id "2041039"
-     :l1-stream "ES_R1MCG" :l2-stream "CBR1FM_CBC" :locale "calgary"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Calgary" :station "1" :id "2041039"
+     :l1-tag "ES_R1MCG" :l2-tag "CBR1FM_CBC" :locale "calgary"
      :visual "assets/cbc/r1-calgary.webp")
     (one-edmonton
-     :name "Radio One Edmonton" :carrier cbc :station "1" :id "2041041"
-     :l1-stream "ES_R1MED" :l2-stream "CBXAM_CBC" :locale "edmonton"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Edmonton" :station "1" :id "2041041"
+     :l1-tag "ES_R1MED" :l2-tag "CBXAM_CBC" :locale "edmonton"
      :visual "assets/cbc/r1-edmonton.webp")
     (one-kamloops ;; BRITISH COLUMBIA/PACIFIC
-     :name "Radio One Kamloops" :carrier cbc :station "1" :id "2041048"
-     :l1-stream "ES_R1PKP" :l2-stream "CBYKFM_CBC" :locale "kamloops"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Kamloops" :station "1" :id "2041048"
+     :l1-tag "ES_R1PKP" :l2-tag "CBYKFM_CBC" :locale "kamloops"
      :visual "assets/cbc/r1-kamloops.webp")
     (one-kelowna
-     :name "Radio One Kelowna" :carrier cbc :station "1" :id "2041047"
-     :l1-stream "ES_R1PKE" :l2-stream "CBTKFM_CBC" :locale "kelowna"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Kelowna" :station "1" :id "2041047"
+     :l1-tag "ES_R1PKE" :l2-tag "CBTKFM_CBC" :locale "kelowna"
      :visual "assets/cbc/r1-kelowna.webp")
     (one-prince-george
-     :name "Radio One Prince George" :carrier cbc :station "1" :id "2041049"
-     :l1-stream "ES_R1PPR" :l2-stream "CBYGFM_CBC" :locale "prince_george"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Prince George" :station "1" :id "2041049"
+     :l1-tag "ES_R1PPR" :l2-tag "CBYGFM_CBC" :locale "prince_george"
      :visual "assets/cbc/r1-prince-george.webp")
     (one-vancouver
-     :name "Radio One Vancouver" :carrier cbc :station "1" :id "2041042"
-     :l1-stream "ES_R1PVC" :l2-stream "CBU2FM_CBC" :locale "vancouver"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Vancouver" :station "1" :id "2041042"
+     :l1-tag "ES_R1PVC" :l2-tag "CBU2FM_CBC" :locale "vancouver"
      :visual "assets/cbc/r1-vancouver.webp")
     (one-victoria
-     :name "Radio One Victoria" :carrier cbc :station "1" :id "2041051"
-     :l1-stream "ES_R1PVI" :l2-stream "CBCVFM_CBC" :locale "victoria"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Victoria" :station "1" :id "2041051"
+     :l1-tag "ES_R1PVI" :l2-tag "CBCVFM_CBC" :locale "victoria"
      :visual "assets/cbc/r1-victoria.webp")
     (one-winnipeg ;; MANITOBA/CENTRAL
-     :name "Radio One Winnipeg" :carrier cbc :station "1" :id "2040991"
-     :l1-stream "ES_R1CWP" :l2-stream "CBWAM_CBC" :locale "winnipeg"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Winnipeg" :station "1" :id "2040991"
+     :l1-tag "ES_R1CWP" :l2-tag "CBWAM_CBC" :locale "winnipeg"
      :visual "assets/cbc/r1-winnipeg.webp")
     (one-fredericton ;; NEW BRUNSWICK/ATLANTIC
-     :name "Radio One Fredericton" :carrier cbc :station "1" :id "2040986"
-     :l1-stream "ES_R1AFR" :l2-stream "CBZFFM_CBC" :locale "fredericton"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Fredericton" :station "1" :id "2040986"
+     :l1-tag "ES_R1AFR" :l2-tag "CBZFFM_CBC" :locale "fredericton"
      :visual "assets/cbc/r1-fredericton.webp")
     (one-moncton
-     :name "Radio One Moncton" :carrier cbc :station "1" :id "2040989"
-     :l1-stream "ES_R1AMC" :l2-stream "CBAMFM_CBC" :locale "moncton"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Moncton" :station "1" :id "2040989"
+     :l1-tag "ES_R1AMC" :l2-tag "CBAMFM_CBC" :locale "moncton"
      :visual "assets/cbc/r1-moncton.webp")
     (one-saint-john
-     :name "Radio One Saint John" :carrier cbc :station "1" :id "2040988"
-     :l1-stream "ES_R1ASB" :l2-stream "CBDFM_CBC" :locale "saint_john"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Saint John" :station "1" :id "2040988"
+     :l1-tag "ES_R1ASB" :l2-tag "CBDFM_CBC" :locale "saint_john"
      :visual "assets/cbc/r1-saint-john.webp")
     (one-corner-brook ;; NEWFOUNDLAND AND LABRADOR/ATLANTIC
-     :name "Radio One Corner Brook" :carrier cbc :station "1" :id "2041044"
-     :l1-stream "ES_R1NCR" :l2-stream "CBYAM_CBC" :locale "corner_brook"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Corner Brook" :station "1" :id "2041044"
+     :l1-tag "ES_R1NCR" :l2-tag "CBYAM_CBC" :locale "corner_brook"
      :visual "assets/cbc/r1-corner-brook.webp")
     (one-goose-bay
-     :name "Radio One Goose Bay" :carrier cbc :station "1" :id "2041045"
-     :l1-stream "ES_R1NGN" :l2-stream "CFGB_CBC" :locale "labrador"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Goose Bay" :station "1" :id "2041045"
+     :l1-tag "ES_R1NGN" :l2-tag "CFGB_CBC" :locale "labrador"
      :visual "assets/cbc/r1-goose-bay.webp")
     (one-grand-falls
-     :name "Radio One Grand Falls" :carrier cbc :station "1" :id "2041046"
-     :l1-stream "ES_R1NGN" :l2-stream "CBN2_CBC" :locale "grand_falls_gander"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Grand Falls" :station "1" :id "2041046"
+     :l1-tag "ES_R1NGN" :l2-tag "CBN2_CBC" :locale "grand_falls_gander"
      :visual "assets/cbc/r1-grand-falls.webp")
     (one-st-johns
-     :name "Radio One St. John's" :carrier cbc :station "1" :id "2040987"
-     :l1-stream "ES_R1NSN" :l2-stream "CBN1_CBC" :locale "st_johns"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One St. John's" :station "1" :id "2040987"
+     :l1-tag "ES_R1NSN" :l2-tag "CBN1_CBC" :locale "st_johns"
      :visual "assets/cbc/r1-saint-johns.webp")
     (one-inuvik ;; NORTHWEST TERRITORIES/MOUNTAIN
-     :name "Radio One Inuvik" :carrier cbc :station "1" :id "2041042"
-     :l1-stream "ES_R1MNN" :l2-stream "CHAK_CBC" :locale "inuvik"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Inuvik" :station "1" :id "2041042"
+     :l1-tag "ES_R1MNN" :l2-tag "CHAK_CBC" :locale "inuvik"
      :visual "assets/cbc/r1-inuvik.webp")
     (one-yellowknife
-     :name "Radio One Yellowknife" :carrier cbc :station "1" :id "2041043"
-     :l1-stream "ES_R1MNS" :l2-stream "CFYKFM_CBC" :locale "yellow_knife"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Yellowknife" :station "1" :id "2041043"
+     :l1-tag "ES_R1MNS" :l2-tag "CFYKFM_CBC" :locale "yellow_knife"
      :visual "assets/cbc/r1-yellowknife.webp")
     (one-halifax ;; NOVA SCOTIA/ATLANTIC
-     :name "Radio One Halifax" :carrier cbc :station "1" :id "2040987"
-     :l1-stream "ES_R1AHF" :l2-stream "CBHA_CBC" :locale "halifax"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Halifax" :station "1" :id "2040987"
+     :l1-tag "ES_R1AHF" :l2-tag "CBHA_CBC" :locale "halifax"
      :visual "assets/cbc/r1-halifax.webp")
     (one-sydney
-     :name "Radio One Sidney" :carrier cbc :station "1" :id "2040990"
-     :l1-stream "ES_R1ASY" :l2-stream "CBIS_CBC" :locale "sydney"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Sidney" :station "1" :id "2040990"
+     :l1-tag "ES_R1ASY" :l2-tag "CBIS_CBC" :locale "sydney"
      :visual "assets/cbc/r1-sydney.webp")
     (one-iqaluit ;; NUNAVUT/MOUNTAIN
-     :name "Radio One Iqaluit (Nunavut)" :carrier cbc :station "1" :id "2040993"
-     :l1-stream "ES_R1EIQ" :l2-stream "CFFB_CBC" :locale "iqaluit"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Iqaluit (Nunavut)" :station "1" :id "2040993"
+     :l1-tag "ES_R1EIQ" :l2-tag "CFFB_CBC" :locale "iqaluit"
      :visual "assets/cbc/r1-iqaluit.webp")
     (one-kenora ;; ONTARIO/CENTRAL
-     :name "Radio One Kenora" :carrier cbc :station "1" :id "2097862"
-     :l1-stream "ES_R1CKN" :l2-stream "CBTKFM_CBC" :locale "kenora"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Kenora" :station "1" :id "2097862"
+     :l1-tag "ES_R1CKN" :l2-tag "CBTKFM_CBC" :locale "kenora"
      :visual "assets/cbc/r1-kenora.webp")
     (one-barrie ;; ONTARIO/EASTERN
-     :name "Radio One Barrie" :carrier cbc :station "1" :id "2041032"
-     :l1-stream "ES_R1ERI" :l2-stream "CBCOFM_CBC" :locale "barrie"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Barrie" :station "1" :id "2041032"
+     :l1-tag "ES_R1ERI" :l2-tag "CBCOFM_CBC" :locale "barrie"
      :visual "assets/cbc/r1-barrie.webp")
     (one-kingston
-     :name "Radio One Kingston" :carrier cbc :station "1" :id "2040994"
-     :l1-stream "ES_R1EKI" :l2-stream "CBCKFM_CBC" :locale "kingston"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Kingston" :station "1" :id "2040994"
+     :l1-tag "ES_R1EKI" :l2-tag "CBCKFM_CBC" :locale "kingston"
      :visual "assets/cbc/r1-kingston.webp")
     (one-kitchener-waterloo
-     :name "Radio One Kitchener-Waterloo" :carrier cbc :station "1" :id "2040995"
-     :l1-stream "ES_R1EKW" :l2-stream "CBLAFM2_CBC" :locale "kitchener_waterloo"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Kitchener-Waterloo" :station "1" :id "2040995"
+     :l1-tag "ES_R1EKW" :l2-tag "CBLAFM2_CBC" :locale "kitchener_waterloo"
      :visual "assets/cbc/r1-kitchener-waterloo.webp")
     (one-london
-     :name "Radio One London" :carrier cbc :station "1" :id "2041029"
-     :l1-stream "ES_R1ELD" :l2-stream "CBCLFM_CBC" :locale "london"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One London" :station "1" :id "2041029"
+     :l1-tag "ES_R1ELD" :l2-tag "CBCLFM_CBC" :locale "london"
      :visual "assets/cbc/r1-london.webp")
     (one-ottawa
-     :name "Radio One Ottawa" :carrier cbc :station "1" :id "2041037"
-     :l1-stream "ES_R1ETT" :l2-stream "CBOFM_CBC" :locale "ottawa"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Ottawa" :station "1" :id "2041037"
+     :l1-tag "ES_R1ETT" :l2-tag "CBOFM_CBC" :locale "ottawa"
      :visual "assets/cbc/r1-ottawa.webp")
     (one-peterborough
-     :name "Radio One Peterborough" :carrier cbc :station "1" :id "2041033"
-     :l1-stream "ES_R1ERI1" :l2-stream "CBCPFM_CBC" :locale "peterborough"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Peterborough" :station "1" :id "2041033"
+     :l1-tag "ES_R1ERI1" :l2-tag "CBCPFM_CBC" :locale "peterborough"
      :visual "assets/cbc/r1-peterborough.webp")
     (one-sudbury
-     :name "Radio One Sudbury" :carrier cbc :station "1" :id "2041034"
-     :l1-stream "ES_R1ESU" :l2-stream "CBCSFM_CBC" :locale "sudbury"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Sudbury" :station "1" :id "2041034"
+     :l1-tag "ES_R1ESU" :l2-tag "CBCSFM_CBC" :locale "sudbury"
      :visual "assets/cbc/r1-sudbury.webp")
     (one-thunder-bay
-     :name "Radio One Thunder Bay" :carrier cbc :station "1" :id "2041035"
-     :l1-stream "ES_R1ETH" :l2-stream "CBQTFM_CBC" :locale "thunderbay"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Thunder Bay" :station "1" :id "2041035"
+     :l1-tag "ES_R1ETH" :l2-tag "CBQTFM_CBC" :locale "thunderbay"
      :visual "assets/cbc/r1-thunder-bay.webp")
     (one-toronto
-     :name "Radio One Toronto" :carrier cbc :station "1" :id "2041036"
-     :l1-stream "ES_R1ETR" :l2-stream "CBLAFM_CBC" :locale "toronto"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Toronto" :station "1" :id "2041036"
+     :l1-tag "ES_R1ETR" :l2-tag "CBLAFM_CBC" :locale "toronto"
      :visual "assets/cbc/r1-toronto.webp")
     (one-windsor
-     :name "Radio One Windsor" :carrier cbc :station "1" :id "2041038"
-     :l1-stream "ES_R1EWD" :l2-stream "CBEWFM_CBC" :locale "windsor"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Windsor" :station "1" :id "2041038"
+     :l1-tag "ES_R1EWD" :l2-tag "CBEWFM_CBC" :locale "windsor"
      :visual "assets/cbc/r1-windsor.webp")
     (one-charlottetown ;; PEI/Atlantic
-     :name "Radio One Charlottetown" :carrier cbc :station "1" :id "2040985"
-     :l1-stream "ES_R1ACH" :l2-stream "CBCRFM_CBC" :locale "charlottetown"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Charlottetown" :station "1" :id "2040985"
+     :l1-tag "ES_R1ACH" :l2-tag "CBCRFM_CBC" :locale "charlottetown"
      :visual "assets/cbc/r1-charlottetown.webp")
     (one-montreal ;; QUEBEC/EASTERN
-     :name "Radio One Montreal" :carrier cbc :station "1" :id "2041030"
-     :l1-stream "ES_R1EMT" :l2-stream "CBMEFM_CBC" :locale "montreal"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Montreal" :station "1" :id "2041030"
+     :l1-tag "ES_R1EMT" :l2-tag "CBMEFM_CBC" :locale "montreal"
      :visual "assets/cbc/r1-montreal.webp")
     (one-north-quebec
-     :name "Radio One Nord Quebec" :carrier cbc :station "1" :id "2040992"
-     :l1-stream "ES_R1ECB" :l2-stream "CBVEFM_CBC" :locale "nord_quebec"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Nord Quebec" :station "1" :id "2040992"
+     :l1-tag "ES_R1ECB" :l2-tag "CBVEFM_CBC" :locale "nord_quebec"
      :visual "assets/cbc/r1-nord-quebec.webp")
     (one-quebec-city
-     :name "Radio One Quebec City" :carrier cbc :station "1" :id "2041031"
-     :l1-stream "ES_R1EQQ" :l2-stream "CBVEFM_CBC" :locale "quebec_city"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Quebec City" :station "1" :id "2041031"
+     :l1-tag "ES_R1EQQ" :l2-tag "CBVEFM_CBC" :locale "quebec_city"
      :visual "assets/cbc/r1-quebec-city.webp")
     (one-regina ;; SASKATCHEWAN/MOUNTAIN
-     :name "Radio One Regina" :carrier cbc :station "1" :id "2041053"
-     :l1-stream "ES_R1SRE" :l2-stream "CBKRFM_CBC" :locale "regina"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Regina" :station "1" :id "2041053"
+     :l1-tag "ES_R1SRE" :l2-tag "CBKRFM_CBC" :locale "regina"
      :visual "assets/cbc/r1-regina.webp")
     (one-saskatoon
-     :name "Radio One Saskatoon" :carrier cbc :station "1" :id "2041054"
-     :l1-stream "ES_R1SSA" :l2-stream "CBK1FM_CBC" :locale "kitchener_waterloo"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Saskatoon" :station "1" :id "2041054"
+     :l1-tag "ES_R1SSA" :l2-tag "CBK1FM_CBC" :locale "kitchener_waterloo"
      :visual "assets/cbc/r1-saskatoon.webp")
     (one-whitehorse ;; YUKON/MOUNTAIN
-     :name "Radio One Whitehorse" :carrier cbc :station "1" :id "2041052"
-     :l1-stream "ES_R1PWH" :l2-stream "CFWH_CBC" :locale "whitehorse"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "Radio One Whitehorse" :station "1" :id "2041052"
+     :l1-tag "ES_R1PWH" :l2-tag "CFWH_CBC" :locale "whitehorse"
      :visual "assets/cbc/r1-whitehorse.webp")
     ;; CBC MUSIC
     (cbc-music-calgary ;; ALBERTA/MOUNTAIN
-     :name "CBC Music Calgary" :carrier cbc :station "2" :id "2041059"
-     :l1-stream "ES_R2PVC" :l2-stream "CBR2FM_CBC" :locale "calgary"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Calgary" :station "2" :id "2041059"
+     :l1-tag "ES_R2PVC" :l2-tag "CBR2FM_CBC" :locale "calgary"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-edmonton
-     :name "CBC Music Edmonton" :carrier cbc :station "2" :id "2041041"
-     :l1-stream "ES_R2MED" :l2-stream "CBXAM_CBC" :locale "edmonton"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Edmonton" :station "2" :id "2041041"
+     :l1-tag "ES_R2MED" :l2-tag "CBXAM_CBC" :locale "edmonton"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-kamloops ;; BRITISH COLUMBIA/PACIFIC
-     :name "CBC Music Kamloops" :carrier cbc :station "2" :id "2041048"
-     :l1-stream "ES_R2PKP" :l2-stream "CBYKFM_CBC" :locale "kamloops"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Kamloops" :station "2" :id "2041048"
+     :l1-tag "ES_R2PKP" :l2-tag "CBYKFM_CBC" :locale "kamloops"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-kelowna
-     :name "CBC Music Kelowna" :carrier cbc :station "2" :id "2041047"
-     :l1-stream "ES_R2PKE" :l2-stream "CBTKFM_CBC" :locale "kelowna"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Kelowna" :station "2" :id "2041047"
+     :l1-tag "ES_R2PKE" :l2-tag "CBTKFM_CBC" :locale "kelowna"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-prince-george
-     :name "CBC Music Prince George" :carrier cbc :station "2" :id "2041049"
-     :l1-stream "ES_R2PPR" :l2-stream "CBYGFM_CBC" :locale "prince_george"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Prince George" :station "2" :id "2041049"
+     :l1-tag "ES_R2PPR" :l2-tag "CBYGFM_CBC" :locale "prince_george"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-vancouver
-     :name "CBC Music Vancouver" :carrier cbc :station "2" :id "2041050"
-     :l1-stream "ES_R2PVC" :l2-stream "CBU2FM_CBC" :locale "vancouver"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Vancouver" :station "2" :id "2041050"
+     :l1-tag "ES_R2PVC" :l2-tag "CBU2FM_CBC" :locale "vancouver"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-victoria
-     :name "CBC Music Victoria" :carrier cbc :station "2" :id "2041051"
-     :l1-stream "ES_R2PVI" :l2-stream "CBCVFM_CBC" :locale "victoria"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Victoria" :station "2" :id "2041051"
+     :l1-tag "ES_R2PVI" :l2-tag "CBCVFM_CBC" :locale "victoria"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-winnipeg ;; MANITOBA/CENTRAL
-     :name "CBC Music Winnipeg" :carrier cbc :station "2" :id "2040991"
-     :l1-stream "ES_R2CWP" :l2-stream "CBWAM_CBC" :locale "winnipeg"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Winnipeg" :station "2" :id "2040991"
+     :l1-tag "ES_R2CWP" :l2-tag "CBWAM_CBC" :locale "winnipeg"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-fredericton ;; NEW BRUNSWICK/ATLANTIC
-     :name "CBC Music Fredericton" :carrier cbc :station "2" :id "2040986"
-     :l1-stream "ES_R2AFR" :l2-stream "CBZFFM_CBC" :locale "fredericton"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Fredericton" :station "2" :id "2040986"
+     :l1-tag "ES_R2AFR" :l2-tag "CBZFFM_CBC" :locale "fredericton"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-moncton
-     :name "CBC Music Moncton" :carrier cbc :station "2" :id "2040989"
-     :l1-stream "ES_R2AMC" :l2-stream "CBAMFM_CBC" :locale "moncton"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Moncton" :station "2" :id "2040989"
+     :l1-tag "ES_R2AMC" :l2-tag "CBAMFM_CBC" :locale "moncton"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-saint-john
-     :name "CBC Music Saint John" :carrier cbc :station "2" :id "2040988"
-     :l1-stream "ES_R2ASB" :l2-stream "CBDFM_CBC" :locale "saint_john"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Saint John" :station "2" :id "2040988"
+     :l1-tag "ES_R2ASB" :l2-tag "CBDFM_CBC" :locale "saint_john"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-corner-brook ;; NEWFOUNDLAND AND LABRADOR/ATLANTIC
-     :name "CBC Music Corner Brook" :carrier cbc :station "2" :id "2041044"
-     :l1-stream "ES_R2NCR" :l2-stream "CBYAM_CBC" :locale "corner_brook"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Corner Brook" :station "2" :id "2041044"
+     :l1-tag "ES_R2NCR" :l2-tag "CBYAM_CBC" :locale "corner_brook"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-goose-bay
-     :name "CBC Music Goose Bay" :carrier cbc :station "2" :id "2041045"
-     :l1-stream "ES_R2NGN" :l2-stream "CFGB_CBC" :locale "labrador"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Goose Bay" :station "2" :id "2041045"
+     :l1-tag "ES_R2NGN" :l2-tag "CFGB_CBC" :locale "labrador"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-grand-falls
-     :name "CBC Music Grand Falls" :carrier cbc :station "2" :id "2041046"
-     :l1-stream "ES_R2NGN" :l2-stream "CBN2_CBC" :locale "grand_falls_gander"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Grand Falls" :station "2" :id "2041046"
+     :l1-tag "ES_R2NGN" :l2-tag "CBN2_CBC" :locale "grand_falls_gander"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-st-johns
-     :name "CBC Music St. John's" :carrier cbc :station "2" :id "2040987"
-     :l1-stream "ES_R2NSN" :l2-stream "CBN1_CBC" :locale "st_johns"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music St. John's" :station "2" :id "2040987"
+     :l1-tag "ES_R2NSN" :l2-tag "CBN1_CBC" :locale "st_johns"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-inuvik ;; NORTHWEST TERRITORIES/MOUNTAIN
-     :name "CBC Music Inuvik" :carrier cbc :station "2" :id "2041042"
-     :l1-stream "ES_R2MNN" :l2-stream "CHAK_CBC" :locale "inuvik"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Inuvik" :station "2" :id "2041042"
+     :l1-tag "ES_R2MNN" :l2-tag "CHAK_CBC" :locale "inuvik"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-yellowknife
-     :name "CBC Music Yellowknife" :carrier cbc :station "2" :id "2041043"
-     :l1-stream "ES_R2MNS" :l2-stream "CFYKFM_CBC" :locale "yellow_knife"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Yellowknife" :station "2" :id "2041043"
+     :l1-tag "ES_R2MNS" :l2-tag "CFYKFM_CBC" :locale "yellow_knife"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-halifax ;; NOVA SCOTIA/ATLANTIC
-     :name "CBC Music Halifax" :carrier cbc :station "2" :id "2040987"
-     :l1-stream "ES_R2AHF" :l2-stream "CBHA_CBC" :locale "halifax"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Halifax" :station "2" :id "2040987"
+     :l1-tag "ES_R2AHF" :l2-tag "CBHA_CBC" :locale "halifax"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-sydney
-     :name "CBC Music Sidney" :carrier cbc :station "2" :id "2040990"
-     :l1-stream "ES_R2ASY" :l2-stream "CBIS_CBC" :locale "sydney"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Sidney" :station "2" :id "2040990"
+     :l1-tag "ES_R2ASY" :l2-tag "CBIS_CBC" :locale "sydney"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-iqaluit ;; NUNAVUT/MOUNTAIN
-     :name "CBC Music Iqaluit (Nunavut)" :carrier cbc :station "2" :id "2040993"
-     :l1-stream "ES_R2EIQ" :l2-stream "CFFB_CBC" :locale "iqaluit"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Iqaluit (Nunavut)" :station "2" :id "2040993"
+     :l1-tag "ES_R2EIQ" :l2-tag "CFFB_CBC" :locale "iqaluit"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-kenora ;; ONTARIO/CENTRAL
-     :name "CBC Music Kenora" :carrier cbc :station "2" :id "2097862"
-     :l1-stream "ES_R2CKN" :l2-stream "CBTKFM_CBC" :locale "kenora"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Kenora" :station "2" :id "2097862"
+     :l1-tag "ES_R2CKN" :l2-tag "CBTKFM_CBC" :locale "kenora"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-barrie ;; ONTARIO/EASTERN
-     :name "CBC Music Barrie" :carrier cbc :station "2" :id "2041032"
-     :l1-stream "ES_R2ERI" :l2-stream "CBCOFM_CBC" :locale "barrie"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Barrie" :station "2" :id "2041032"
+     :l1-tag "ES_R2ERI" :l2-tag "CBCOFM_CBC" :locale "barrie"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-kingston
-     :name "CBC Music Kingston" :carrier cbc :station "2" :id "2040994"
-     :l1-stream "ES_R2EKI" :l2-stream "CBCKFM_CBC" :locale "kingston"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Kingston" :station "2" :id "2040994"
+     :l1-tag "ES_R2EKI" :l2-tag "CBCKFM_CBC" :locale "kingston"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-kitchener-waterloo
-     :name "CBC Music Kitchener-Waterloo" :carrier cbc :station "2" :id "2040995"
-     :l1-stream "ES_R2EKW" :l2-stream "CBLAFM2_CBC" :locale "kitchener_waterloo"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Kitchener-Waterloo" :station "2" :id "2040995"
+     :l1-tag "ES_R2EKW" :l2-tag "CBLAFM2_CBC" :locale "kitchener_waterloo"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-london
-     :name "CBC Music London" :carrier cbc :station "2" :id "2041029"
-     :l1-stream "ES_R2ELD" :l2-stream "CBCLFM_CBC" :locale "london"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music London" :station "2" :id "2041029"
+     :l1-tag "ES_R2ELD" :l2-tag "CBCLFM_CBC" :locale "london"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-ottawa
-     :name "CBC Music Ottawa" :carrier cbc :station "2" :id "2041037"
-     :l1-stream "ES_R2ETT" :l2-stream "CBOFM_CBC" :locale "ottawa"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Ottawa" :station "2" :id "2041037"
+     :l1-tag "ES_R2ETT" :l2-tag "CBOFM_CBC" :locale "ottawa"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-peterborough
-     :name "CBC Music Peterborough" :carrier cbc :station "2" :id "2041033"
-     :l1-stream "ES_R2ERI1" :l2-stream "CBCPFM_CBC" :locale "peterborough"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Peterborough" :station "2" :id "2041033"
+     :l1-tag "ES_R2ERI1" :l2-tag "CBCPFM_CBC" :locale "peterborough"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-sudbury
-     :name "CBC Music Sudbury" :carrier cbc :station "2" :id "2041034"
-     :l1-stream "ES_R2ESU" :l2-stream "CBCSFM_CBC" :locale "sudbury"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Sudbury" :station "2" :id "2041034"
+     :l1-tag "ES_R2ESU" :l2-tag "CBCSFM_CBC" :locale "sudbury"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-thunder-bay
-     :name "CBC Music Thunder Bay" :carrier cbc :station "2" :id "2041035"
-     :l1-stream "ES_R2ETH" :l2-stream "CBQTFM_CBC" :locale "thunderbay"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Thunder Bay" :station "2" :id "2041035"
+     :l1-tag "ES_R2ETH" :l2-tag "CBQTFM_CBC" :locale "thunderbay"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-toronto
-     :name "CBC Music Toronto" :carrier cbc :station "2" :id "2041036"
-     :l1-stream "ES_R2ETR" :l2-stream "CBLAFM_CBC" :locale "toronto"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Toronto" :station "2" :id "2041036"
+     :l1-tag "ES_R2ETR" :l2-tag "CBLAFM_CBC" :locale "toronto"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-windsor
-     :name "CBC Music Windsor" :carrier cbc :station "2" :id "2041038"
-     :l1-stream "ES_R2EWD" :l2-stream "CBEWFM_CBC" :locale "windsor"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Windsor" :station "2" :id "2041038"
+     :l1-tag "ES_R2EWD" :l2-tag "CBEWFM_CBC" :locale "windsor"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-charlottetown ;; PEI/Atlantic
-     :name "CBC Music Charlottetown" :carrier cbc :station "2" :id "2040985"
-     :l1-stream "ES_R2ACH" :l2-stream "CBCRFM_CBC" :locale "charlottetown"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Charlottetown" :station "2" :id "2040985"
+     :l1-tag "ES_R2ACH" :l2-tag "CBCRFM_CBC" :locale "charlottetown"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-montreal ;; QUEBEC/EASTERN
-     :name "CBC Music Montreal" :carrier cbc :station "2" :id "2041030"
-     :l1-stream "ES_R2EMT" :l2-stream "CBMEFM_CBC" :locale "montreal"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Montreal" :station "2" :id "2041030"
+     :l1-tag "ES_R2EMT" :l2-tag "CBMEFM_CBC" :locale "montreal"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-north-quebec
-     :name "CBC Music Nord Quebec" :carrier cbc :station "2" :id "2040992"
-     :l1-stream "ES_R2ECB" :l2-stream "CBVEFM_CBC" :locale "nord_quebec"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Nord Quebec" :station "2" :id "2040992"
+     :l1-tag "ES_R2ECB" :l2-tag "CBVEFM_CBC" :locale "nord_quebec"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-quebec-city
-     :name "CBC Music Quebec City" :carrier cbc :station "2" :id "2041031"
-     :l1-stream "ES_R2EQQ" :l2-stream "CBVEFM_CBC" :locale "quebec_city"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Quebec City" :station "2" :id "2041031"
+     :l1-tag "ES_R2EQQ" :l2-tag "CBVEFM_CBC" :locale "quebec_city"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-regina ;; SASKATCHEWAN/MOUNTAIN
-     :name "CBC Music Regina" :carrier cbc :station "2" :id "2041053"
-     :l1-stream "ES_R2SRE" :l2-stream "CBKRFM_CBC" :locale "regina"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Regina" :station "2" :id "2041053"
+     :l1-tag "ES_R2SRE" :l2-tag "CBKRFM_CBC" :locale "regina"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-saskatoon
-     :name "CBC Music Saskatoon" :carrier cbc :station "2" :id "2041054"
-     :l1-stream "ES_R2SSA" :l2-stream "CBK1FM_CBC" :locale "kitchener_waterloo"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Saskatoon" :station "2" :id "2041054"
+     :l1-tag "ES_R2SSA" :l2-tag "CBK1FM_CBC" :locale "kitchener_waterloo"
      :visual "assets/cbc/cbc-music.webp")
     (cbc-music-whitehorse ;; YUKON/MOUNTAIN
-     :name "CBC Music Whitehorse" :carrier cbc :station "2" :id "2041052"
-     :l1-stream "ES_R2PWH" :l2-stream "CFWH_CBC" :locale "whitehorse"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "CBC Music Whitehorse" :station "2" :id "2041052"
+     :l1-tag "ES_R2PWH" :l2-tag "CFWH_CBC" :locale "whitehorse"
      :visual "assets/cbc/cbc-music.webp")
     (ici-cote-nord
-     :name "ICI Première - Côte-Nord" :carrier cbc :station "3" :id "2041052"
-     :l1-stream "P-2QSEP0_SEP" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Côte-Nord" :station "3" :id "2041052"
+     :l1-tag "P-2QSEP0_SEP" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-quebec
-     :name "ICI Première - Québec" :carrier cbc :station "3" :id "2006953"
-     :l1-stream "P-2QQUE0_QUE" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Québec" :station "3" :id "2006953"
+     :l1-tag "P-2QQUE0_QUE" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-estrie
-     :name "ICI Première - Estrie" :carrier cbc :station "3" :id "2006971"
-     :l1-stream "P-2QSHE0_SHE" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Estrie" :station "3" :id "2006971"
+     :l1-tag "P-2QSHE0_SHE" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-alberta
-     :name "ICI Première - Alberta" :carrier cbc :station "3" :id "2006949"
-     :l1-stream "P-2AEDM0_EDM" :l2-stream "CBK1FM_CBC" :locale "13"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Alberta" :station "3" :id "2006949"
+     :l1-tag "P-2AEDM0_EDM" :l2-tag "CBK1FM_CBC" :locale "13"
      :visual "assets/cbc/cbc-music.webp")
     (ici-windsor
-     :name "ICI Première - Windsor" :carrier cbc :station "3" :id "2006976"
-     :l1-stream "P-2OWDR0_WDR" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Windsor" :station "3" :id "2006976"
+     :l1-tag "P-2OWDR0_WDR" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-manitoba
-     :name "ICI Première - Manitoba" :carrier cbc :station "3" :id "2006977"
-     :l1-stream "P-2MWIN0_WIN" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Manitoba" :station "3" :id "2006977"
+     :l1-tag "P-2MWIN0_WIN" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-toronto
-     :name "ICI Première - Toronto" :carrier cbc :station "3" :id "2006973"
-     :l1-stream "P-2OTOR0_TOR" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Toronto" :station "3" :id "2006973"
+     :l1-tag "P-2OTOR0_TOR" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-montreal
-     :name "ICI Première - Montréal" :carrier cbc :station "3" :id "2006635"
-     :l1-stream "P-2QMTL0_MTL" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Montréal" :station "3" :id "2006635"
+     :l1-tag "P-2QMTL0_MTL" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-saskatchewan
-     :name "ICI Première - Saskatchewan" :carrier cbc :station "3" :id "2006954"
-     :l1-stream "P-2SREG0_REG" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Saskatchewan" :station "3" :id "2006954"
+     :l1-tag "P-2SREG0_REG" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-nouvelle-ecosse
-     :name "ICI Première - Nouvelle-Écosse" :carrier cbc :station "3" :id "2006950"
-     :l1-stream "P-2EMCT2_HAL" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Nouvelle-Écosse" :station "3" :id "2006950"
+     :l1-tag "P-2EMCT2_HAL" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-colombie-brittanique
-     :name "ICI Première - Colombie-Brittanique" :carrier cbc :station "3" :id "2006975"
-     :l1-stream "P-2BVAN0_VAN" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Colombie-Brittanique" :station "3" :id "2006975"
+     :l1-tag "P-2BVAN0_VAN" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-bas-saint-laurent
-     :name "ICI Première - Bas-Saint-Laurent" :carrier cbc :station "3" :id "2006651"
-     :l1-stream "P-2QRIM0_RIM" :l2-stream "CBK1FM_CBC" :locale "20"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Bas-Saint-Laurent" :station "3" :id "2006651"
+     :l1-tag "P-2QRIM0_RIM" :l2-tag "CBK1FM_CBC" :locale "20"
      :visual "assets/cbc/cbc-music.webp")
     (ici-nouveau-brunswick
-     :name "ICI Première - Nouveau-Brunswick" :carrier cbc :station "3" :id "2006952"
-     :l1-stream "P-2EMCT0_MCT" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Nouveau-Brunswick" :station "3" :id "2006952"
+     :l1-tag "P-2EMCT0_MCT" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-nord-ontario
-     :name "ICI Première - Nord de l'Ontario" :carrier cbc :station "3" :id "2006972"
-     :l1-stream "P-2OSUB0_SUB" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Nord de l'Ontario" :station "3" :id "2006972"
+     :l1-tag "P-2OSUB0_SUB" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-mauricie–centre-quebec
-     :name "ICI Première - Mauricie–Centre-du-Québec" :carrier cbc :station "3" :id "2006974"
-     :l1-stream "P-2QTRV0_TRV" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Mauricie–Centre-du-Québec" :station "3" :id "2006974"
+     :l1-tag "P-2QTRV0_TRV" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-ile-prince-edouard
-     :name "ICI Première - Île-du-Prince-Édouard" :carrier cbc :station "3" :id "2006948"
-     :l1-stream "P-2EMCT3_CHR" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Île-du-Prince-Édouard" :station "3" :id "2006948"
+     :l1-tag "P-2EMCT3_CHR" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-abitibi-temiscamingue
-     :name "ICI Première - Abitibi-Témiscamingue" :carrier cbc :station "3" :id "2006955"
-     :l1-stream "P-2QROU0_ROU" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Abitibi-Témiscamingue" :station "3" :id "2006955"
+     :l1-tag "P-2QROU0_ROU" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-saguenay–lac-saint-jean
-     :name "ICI Première - Saguenay–Lac-Saint-Jean" :carrier cbc :station "3" :id "2006969"
-     :l1-stream "P-2QSAG0_SAG" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Saguenay–Lac-Saint-Jean" :station "3" :id "2006969"
+     :l1-tag "P-2QSAG0_SAG" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-terre-neuve-et-labrador
-     :name "ICI Première - Terre-Neuve-et-Labrador" :carrier cbc :station "3" :id "2006950"
-     :l1-stream "P-2EMCT2_HAL" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Terre-Neuve-et-Labrador" :station "3" :id "2006950"
+     :l1-tag "P-2EMCT2_HAL" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp")
     (ici-gaspesie–iles-madeleine
-     :name "ICI Première - Gaspésie–Îles-de-la-Madeleine" :carrier cbc :station "3" :id "2006951"
-     :l1-stream "P-2QMAT0_MAT" :l2-stream "CBK1FM_CBC" :locale "8"
-     :api radio-f--cbc-radio-api-url :processor radio-f--cbc-processor
+     :name "ICI Première - Gaspésie–Îles-de-la-Madeleine" :station "3" :id "2006951"
+     :l1-tag "P-2QMAT0_MAT" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp"))
-  "Input data used by the URL templates to retrieve metadata, stream types,
-and web links for the presentation views.")
+  "Station-specific metadata for the CBC carrier.")
 
 
 ;; == WEB URL ==========
 
-;; CBC doesn't have dedicated station pages, so we just go to the live
-;; radio portal instead.
-
 (defconst radio-f--cbc-www-url
-  "https://www.cbc.ca/listen/live-radio"
+  "https://www.cbc.ca/listen/live-radio/schedule/<<station>>/<<locale>>"
   "URL Template for CBC station home pages.")
 
 
@@ -535,24 +445,16 @@ and web links for the presentation views.")
   "https://www.cbc.ca/listen/api/v1/program-queue/<<station>>/<<locale>>?xcountry=INT"
   "Template to retrieve metadata for CBC Radio.")
 
+
 ;; == STREAM URLS =======
 
-(defconst radio-f--cbc-level-one
-  "https://cbcradiolive.akamaized.net/hls/live/<<id>>/<<l1-stream>>/master.m3u8"
+(defconst radio-f--cbc-l1-stream
+  "https://cbcradiolive.akamaized.net/hls/live/<<id>>/<<l1-tag>>/master.m3u8"
   "Template for CBC Level One stream playback.")
 
-(defconst radio-f--cbc-level-two
-  "https://playerservices.streamtheworld.com/api/livestream-redirect/<<l2-stream>>.mp3"
+(defconst radio-f--cbc-l2-stream
+  "https://playerservices.streamtheworld.com/api/livestream-redirect/<<l2-tag>>.mp3"
   "Template for CBC Level Two stream playback.")
-
-
-;; == STREAM LEVELS =====
-
-(defconst radio-f--cbc-streams
-  `((One     . ,radio-f--cbc-level-one)
-    (Two     . ,radio-f--cbc-level-two)
-    (_       . ,radio-f--cbc-level-one))
-  "Audio stream templates provided by CBC.")
 
 
 ;; == PROCESSORS ================================

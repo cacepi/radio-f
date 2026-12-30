@@ -56,7 +56,7 @@
 the Radio France banner."
   :group 'multimedia)
 
-(defcustom radio-f-default-station "RUV RÁS 1"
+(defcustom radio-f-default-station "FIP"
   "The station to preferably play when launching Radio F.
 
 Radio F determines available stations by examining the providers included
@@ -280,7 +280,7 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 ;; == Variables for station/stream control ======
 
 (defconst radio-f-carriers
-  '(radio-france bbc br bremen ruv)
+  '(radio-france bbc br bremen cbc err ruv)
   "List of carriers that provide stations to Radio F.")
 
 (defvar radio-f--current-station nil
