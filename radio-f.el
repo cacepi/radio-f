@@ -2,7 +2,7 @@
 
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
-;; Version: 3.13.1
+;; Version: 3.13.2
 ;; Package-Requires: ((emacs "30.1"))
 ;; Created: Thu 30 Jul 26
 ;; Keywords: hypermedia, network, streaming, radio
@@ -280,7 +280,7 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 ;; == Variables for station/stream control ======
 
 (defconst radio-f-carriers
-  '(radio-france bbc br bremen cbc err hr lrt mdr ndr orf ruv)
+  '(radio-france bbc br bremen cbc err hr lrt mdr ndr orf pbs rai rc ruv)
   "List of carriers that provide stations to Radio F.")
 
 (defvar radio-f--current-station nil

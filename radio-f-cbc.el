@@ -24,9 +24,7 @@
 
 ;;; Commentary:
 ;;
-;; CBC plugin for Radio F: 68 Stations.
-;; Only English language ATM: the ICI stations have a different JSON scheme.
-;; Still trying to figure out how it's organized.
+;; CBC plugin for Radio F: 77 Stations.
 
 
 ;;; Code:
@@ -348,86 +346,6 @@
     (cbc-music-whitehorse ;; YUKON/MOUNTAIN
      :name "CBC Music Whitehorse" :station "2" :id "2041052"
      :l1-tag "ES_R2PWH" :l2-tag "CFWH_CBC" :locale "whitehorse"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-cote-nord
-     :name "ICI Première - Côte-Nord" :station "3" :id "2041052"
-     :l1-tag "P-2QSEP0_SEP" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-quebec
-     :name "ICI Première - Québec" :station "3" :id "2006953"
-     :l1-tag "P-2QQUE0_QUE" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-estrie
-     :name "ICI Première - Estrie" :station "3" :id "2006971"
-     :l1-tag "P-2QSHE0_SHE" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-alberta
-     :name "ICI Première - Alberta" :station "3" :id "2006949"
-     :l1-tag "P-2AEDM0_EDM" :l2-tag "CBK1FM_CBC" :locale "13"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-windsor
-     :name "ICI Première - Windsor" :station "3" :id "2006976"
-     :l1-tag "P-2OWDR0_WDR" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-manitoba
-     :name "ICI Première - Manitoba" :station "3" :id "2006977"
-     :l1-tag "P-2MWIN0_WIN" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-toronto
-     :name "ICI Première - Toronto" :station "3" :id "2006973"
-     :l1-tag "P-2OTOR0_TOR" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-montreal
-     :name "ICI Première - Montréal" :station "3" :id "2006635"
-     :l1-tag "P-2QMTL0_MTL" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-saskatchewan
-     :name "ICI Première - Saskatchewan" :station "3" :id "2006954"
-     :l1-tag "P-2SREG0_REG" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-nouvelle-ecosse
-     :name "ICI Première - Nouvelle-Écosse" :station "3" :id "2006950"
-     :l1-tag "P-2EMCT2_HAL" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-colombie-brittanique
-     :name "ICI Première - Colombie-Brittanique" :station "3" :id "2006975"
-     :l1-tag "P-2BVAN0_VAN" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-bas-saint-laurent
-     :name "ICI Première - Bas-Saint-Laurent" :station "3" :id "2006651"
-     :l1-tag "P-2QRIM0_RIM" :l2-tag "CBK1FM_CBC" :locale "20"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-nouveau-brunswick
-     :name "ICI Première - Nouveau-Brunswick" :station "3" :id "2006952"
-     :l1-tag "P-2EMCT0_MCT" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-nord-ontario
-     :name "ICI Première - Nord de l'Ontario" :station "3" :id "2006972"
-     :l1-tag "P-2OSUB0_SUB" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-mauricie–centre-quebec
-     :name "ICI Première - Mauricie–Centre-du-Québec" :station "3" :id "2006974"
-     :l1-tag "P-2QTRV0_TRV" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-ile-prince-edouard
-     :name "ICI Première - Île-du-Prince-Édouard" :station "3" :id "2006948"
-     :l1-tag "P-2EMCT3_CHR" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-abitibi-temiscamingue
-     :name "ICI Première - Abitibi-Témiscamingue" :station "3" :id "2006955"
-     :l1-tag "P-2QROU0_ROU" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-saguenay–lac-saint-jean
-     :name "ICI Première - Saguenay–Lac-Saint-Jean" :station "3" :id "2006969"
-     :l1-tag "P-2QSAG0_SAG" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-terre-neuve-et-labrador
-     :name "ICI Première - Terre-Neuve-et-Labrador" :station "3" :id "2006950"
-     :l1-tag "P-2EMCT2_HAL" :l2-tag "CBK1FM_CBC" :locale "8"
-     :visual "assets/cbc/cbc-music.webp")
-    (ici-gaspesie–iles-madeleine
-     :name "ICI Première - Gaspésie–Îles-de-la-Madeleine" :station "3" :id "2006951"
-     :l1-tag "P-2QMAT0_MAT" :l2-tag "CBK1FM_CBC" :locale "8"
      :visual "assets/cbc/cbc-music.webp"))
   "Station-specific metadata for the CBC carrier.")
 
@@ -438,6 +356,7 @@
   "https://www.cbc.ca/listen/live-radio/schedule/<<station>>/<<locale>>"
   "URL Template for CBC station home pages.")
 
+;; https://ici.radio-canada.ca/ohdio/premiere
 
 ;; == API URLS ==========
 
@@ -455,6 +374,10 @@
 (defconst radio-f--cbc-l2-stream
   "https://playerservices.streamtheworld.com/api/livestream-redirect/<<l2-tag>>.mp3"
   "Template for CBC Level Two stream playback.")
+
+(defconst radio-f--cbc-ici-l1-stream
+  "https://rcavliveaudio.akamaized.net/hls/live/<<id>>/<<l1-tag>>/master.m3u8"
+  "Template for CBC ICI Première Level One stream playback.")
 
 
 ;; == PROCESSORS ================================
@@ -475,7 +398,7 @@
          (image (cdr (assoc "programImage" now)))
          (item-id (secure-hash
                    'sha3-224
-                   (format "%s|%s" artist title start end))))
+                   (format "%s|%s|%s|%s" artist title start end))))
     `((name       . ,name)
       (item-id    . ,item-id)
       (artist     . ,artist)
@@ -488,6 +411,7 @@
                 "${width}" "600" image t t)
                (replace-regexp-in-string
                 "${ratio}" "1x1" image t t))))))
+
 
 (provide 'radio-f-cbc)
 

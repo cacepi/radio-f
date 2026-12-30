@@ -130,7 +130,7 @@ and web links for the presentation views.")
                (date-to-time
                 (cdr (assoc "end" now)))
                'integer))
-;;         (image-url (cdr (assoc "path" 1)))
+         ;; (image-url (cdr (assoc "path" 1)))
          (item-id (cdr (assoc "id" now))))
     `((name       . ,name)
       (item-id    . ,item-id)
@@ -139,7 +139,7 @@ and web links for the presentation views.")
       (start      . ,start)
       (end        . ,end)
       (timer      . ,timer))))
-;;      (visual-url . ,image-url))))
+      ;; (visual-url . ,image-url))))
 
 
 (provide 'radio-f-orf)
