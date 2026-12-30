@@ -34,7 +34,7 @@
 ;; Radio Bremen also doesn't always supply artwork for it programming,
 ;; and virtually none for individual tracks.  Rather than having
 ;; intermittent artwork, Radio F supplies its own, so don't delete the
-;; artwork files or you'll put the juju on the whole carrier.
+;; "assets" directory or you'll put the juju on the whole carrier.
 
 
 ;;; Code:
@@ -42,82 +42,71 @@
 
 ;; == STATION PLIST =====
 
+(defconst radio-f--bremen-carrier
+  '(:carrier bremen
+    :api radio-f--ajax-bremen-api-url
+    :l1-stream radio-f--bremen-l1-stream
+    :l2-stream radio-f--bremen-l2-stream
+    :www radio-f--bremen-www-url
+    :processor radio-f--bremen-processor
+    :timer 20)
+  "Carrier metadata for Radio Bremen.")
+
 (defconst radio-f--bremen-stations
   '((bremen-eins
-     :name "Bremen Eins" :carrier bremen
-     :id "bremeneins" :api-tag "startseite-bremen-eins-"
+     :name "Bremen Eins" :id "bremeneins" :api-tag "startseite-bremen-eins-"
      :publisher "6f3a681040e99d95" :livestream "f26c840eca9f7990"
      :www "https://www.bremeneins.de"
-     :l1-stream radio-f--bremen-radio-level-one
-     :l2-stream radio-f--bremen-radio-level-two
-     :api radio-f--ajax-bremen-api-url :processor radio-f--bremen-processor
      :visual "assets/bremen/bremen-eins.png")
     (bremen-zwei
-     :name "Bremen Zwei" :carrier bremen
-     :id "bremenzwei" :api-tag "startseite-bremen-zwei-"
+     :name "Bremen Zwei" :id "bremenzwei" :api-tag "startseite-bremen-zwei-"
      :publisher "2dca89fbe903ab06" :livestream "f26c840eca9f7990"
      :www "https://www.bremenzwei.de"
-     :l1-stream radio-f--bremen-radio-level-one
-     :l2-stream radio-f--bremen-radio-level-two
-     :api radio-f--ajax-bremen-api-url :processor radio-f--bremen-processor
      :visual "assets/bremen/bremen-zwei.png")
     (bremen-vier
-     :name "Bremen Vier" :carrier bremen
-     :id "bremenvier" :api-tag "bremenvier-startseite"
+     :name "Bremen Vier" :id "bremenvier" :api-tag "bremenvier-startseite"
      :publisher "52598ef10fe29b22" :livestream "a081291373972e5a"
      :www "https://www.bremenvier.de"
-     :l1-stream radio-f--bremen-radio-level-one
-     :l2-stream radio-f--bremen-radio-level-two
-     :api radio-f--ajax-bremen-api-url :processor radio-f--bremen-processor
      :visual "assets/bremen/bremen-vier.png")
     (bremen-next
-     :name "Bremen Next" :carrier bremen
-     :id "bremennext" :api-tag "bremennext-startseite"
+     :name "Bremen Next" :id "bremennext" :api-tag "bremennext-startseite"
      :publisher "fa5a5a1d13706f96" :livestream "31a01c8edf6870b0"
      :www "https://www.bremennext.de"
-     :l1-stream radio-f--bremen-radio-level-one
-     :l2-stream radio-f--bremen-radio-level-two
-     :api radio-f--ajax-bremen-api-url :processor radio-f--bremen-processor
      :visual "assets/bremen/bremen-next.png")
     ;; These are web-only streams, so they use a different API template
     ;; and processor.
     (bremen-zwei-herz
-     :name "Bremen Zwei Herzstücke *" :carrier bremen
+     :name "Bremen Zwei Herzstücke *"
      :id "webchannel4" :livestream "5cd4b678f6c9b3ba"
-     :l1-stream radio-f--bremen-web-level-two
-     :l2-stream radio-f--bremen-web-level-two
+     :l1-stream radio-f--bremen-web-l1-stream
      :api radio-f--ard-bremen-api-url
      :processor radio-f--ard-bremen-processor
      :visual "assets/bremen/bremen-zwei.png")
     (bremen-zwei-sounds
-     :name "Bremen Zwei Sounds *" :carrier bremen
+     :name "Bremen Zwei Sounds *"
      :id "webchannel7" :livestream "b4884322d2c878c0"
-     :l1-stream radio-f--bremen-web-level-two
-     :l2-stream radio-f--bremen-web-level-two
+     :l1-stream radio-f--bremen-web-l1-stream
      :api radio-f--ard-bremen-api-url
      :processor radio-f--ard-bremen-processor
      :visual "assets/bremen/bremen-zwei.png")
     (bremen-vier-festival
-     :name "Bremen Vier Festival-Channel *" :carrier bremen
+     :name "Bremen Vier Festival-Channel *"
      :id "webchannel2" :livestream "b77402449ddba998"
-     :l1-stream radio-f--bremen-web-level-two
-     :l2-stream radio-f--bremen-web-level-two
+     :l1-stream radio-f--bremen-web-l1-stream
      :api radio-f--ard-bremen-api-url
      :processor radio-f--ard-bremen-processor
      :visual "assets/bremen/bremen-vier.png")
     (bremen-vier-dance
-     :name "Bremen Vier Tanzt! *" :carrier bremen
+     :name "Bremen Vier Tanzt! *"
      :id "webchannel3" :livestream "ef0edf0b4532afca"
-     :l1-stream radio-f--bremen-web-level-two
-     :l2-stream radio-f--bremen-web-level-two
+     :l1-stream radio-f--bremen-web-l1-stream
      :api radio-f--ard-bremen-api-url
      :processor radio-f--ard-bremen-processor
      :visual "assets/bremen/bremen-vier.png")
     (bremen-vier-zebra
-     :name "Bremen Vier Zebra *" :carrier bremen
+     :name "Bremen Vier Zebra *"
      :id "webchannel8" :livestream "917956f8917024f9"
-     :l1-stream radio-f--bremen-web-level-two
-     :l2-stream radio-f--bremen-web-level-two
+     :l1-stream radio-f--bremen-web-l1-stream
      :api radio-f--ard-bremen-api-url
      :processor radio-f--ard-bremen-processor
      :visual "assets/bremen/bremen-vier.png"))
@@ -150,49 +139,18 @@ through the ARD Audiothek API.")
 
 ;; == STREAM URLS =======
 
-(defconst radio-f--radio-bremen-level-one ;; AAC, 192kbps
+(defconst radio-f--bremen-l1-stream ;; AAC, 192kbps
   "https://rb-radio.ard-mcdn.de/rb/radio/<<id>>/hls/master.m3u8"
   "Template for Radio Bremen Level One stream playback.")
 
-(defconst radio-f--radio-bremen-level-two ;; MP3, 128kbps
+(defconst radio-f--bremen-l2-stream ;; MP3, 128kbps
   "https://dispatcher.rndfnk.com/ard/rb/<<id>>/live/mp3/128/stream.mp3"
   "Template for Radio Bremen Level Two stream playback.")
 
-;; Web streams have only a level Two stream; no HLS.
-(defconst radio-f--bremen-web-level-two ;; MP3, 128kbps
+;; Web streams have only a single stream; no HLS.
+(defconst radio-f--bremen-web-l1-stream ;; MP3, 128kbps
   "https://icecast.radiobremen.de/rb/<<id>>/mp3/128/stream.mp3"
   "Template for Radio Bremen Level Two Web stream playback.")
-
-
-
-;; == HELPER FUNCTIONS ==========================
-
-(defun radio-f--set-bremen-api-url ()
-  (let* ((station (radio-f--get-current-station-data))
-         (api (plist-get station :api)))
-    (setq radio-f--bremen-api-url
-          (symbol-value api))))
-
-(defun radio-f--set-bremen-stream-level-one ()
-  (let* ((station (radio-f--get-current-station-data))
-         (l1-stream (plist-get station :l1-stream)))
-    (setq radio-f--bremen-level-one
-          (symbol-value l1-stream))))
-
-(defun radio-f--set-bremen-stream-level-two ()
-  (let* ((station (radio-f--get-current-station-data))
-         (l2-stream (plist-get station :l2-stream)))
-    (setq radio-f--bremen-level-two
-          (symbol-value l2-stream))))
-
-
-;; == STREAM LEVELS =====
-
-(defvar radio-f--bremen-streams
-  `((One     . radio-f--set-bremen-stream-level-one)
-    (Two     . radio-f--set-bremen-stream-level-two)
-    (default . radio-f--set-bremen-stream-level-one))
-  "Audio stream templates provided by Radio Bremen.")
 
 
 ;; == PROCESSORS ================================

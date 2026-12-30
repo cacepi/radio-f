@@ -93,8 +93,7 @@
      :name "Bayern Heimat" :metadata br :stream br
      :id "br-heimat" :br-l1-stream-id "brheimat"
      :br-l2-stream-id "brheimat" :br-l2-bitrate "128"))
-  "Input data used by the URL templates to retrieve metadata, stream types, and web
-links for the presentation views.")
+  "Station-specific metadata for Bayerischer Rundfunks.")
 
 
 ;; == API URLS ==========
@@ -106,7 +105,7 @@ development purposes.")
 
 (defconst radio-f--br-api-url
   "https://brradio.br.de/radio/v4?query=query+broadcastService($stationSlug:String!){audioBroadcastService(slug:$stationSlug){...on+AudioBroadcastService{id+dvbServiceId+name+slug+fallbackTeaserImage{url}trackingInfos{pageVars+mediaVars}...on+MangoBroadcastService{webcamUrls...jumpMarkers}epg(slots:[CURRENT]){broadcastEvent{trackingInfos{pageVars+mediaVars}...eventStartEnd+items{...audioElement...on+NewsElement{author}...on+MusicElement{performer+composer}}excludedTimeRanges{start+end}publicationOf{...eventMetadata+defaultTeaserImage{url}...on+MangoProgramme{canonicalUrl+title+kicker}}}}description+url}}}fragment+eventMetadata+on+MangoCreativeWorkInterface{id+kicker+title+description}fragment+jumpMarkers+on+MangoBroadcastService{lastNewsDate+lastTrafficDate+lastWeatherDate}fragment+audioElement+on+AudioElement{guid+title+class+start+duration}fragment+eventStartEnd+on+MangoBroadcastEvent{id+start+end}&variables[stationSlug]=<<id>>"
-  "Template used to retrieve JSON data from Bayerischen Rundfunks.")
+  "Template used to retrieve JSON data from Bayerischer Rundfunks.")
 
 
 ;; == WEB URLS ==========
