@@ -34,225 +34,133 @@
 
 ;; == STATION PLIST =====
 
+(defconst radio-f--hr-carrier
+  '(:carrier hr
+    :api radio-f--hr-api-url
+    :l1-stream radio-f--hr-l1-stream
+    :l2-stream radio-f--hr-l2-stream
+    :processor radio-f--hr-processor
+    :www radio-f--hr-www-url
+    :timer 30)
+  "Main metadata for the HR carrier.")
+
 (defconst radio-f--hr-stations
   '((hr1-rhein-main
-     :name "HR 1 Rhein-Main" :carrier hr :station "hr1"
+     :name "HR 1 Rhein-Main" :station "hr1"
      :id "hr1rm" :l2-id "rheinmain" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "02c8711701430a34"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "02c8711701430a34")
     (hr1-south-hessen
-     :name "HR 1 Südhessen" :carrier hr :station "hr1"
+     :name "HR 1 Südhessen" :station "hr1"
      :id "hr1sh" :l2-id "suedhessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "ec03b7c77866742c"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "ec03b7c77866742c")
     (hr1-east-hessen
-     :name "HR 1 Osthessen" :carrier hr :station "hr1"
+     :name "HR 1 Osthessen" :station "hr1"
      :id "hr1oh" :l2-id "osthessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "a7b5fc4a7ee0e948"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "a7b5fc4a7ee0e948")
     (hr1-north-hessen
-     :name "HR 1 Nordhessen" :carrier hr :station "hr1"
+     :name "HR 1 Nordhessen" :station "hr1"
      :id "hr1nh" :l2-id "nordhessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "fbbbdf64f82006c1"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "fbbbdf64f82006c1")
     (hr1-middle-hessen
-     :name "HR 1 Mittelhessen" :carrier hr :station "hr1"
+     :name "HR 1 Mittelhessen" :station "hr1"
      :id "hr1mh" :l2-id "mittelhessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "2675995635e59225"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "2675995635e59225")
     (hr2-kultur
-     :name "HR 2 Kultur" :carrier hr :station "hr2"
+     :name "HR 2 Kultur" :station "hr2"
      :id "hr2" :l2-id "live" :bitrate "medium"
-     :publisher "bb3ac9eaa762650d" :livestream "b137ee415c3a5dbc"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "b137ee415c3a5dbc")
     (hr3-rhein-main
-     :name "HR 3 Rhein-Main" :carrier hr :station "hr3"
+     :name "HR 3 Rhein-Main" :station "hr3"
       :id "hr3rm" :id "rheinmain" :bitrate "high"
-      :publisher "bb3ac9eaa762650d" :livestream "1e32c42a0fb482b5"
-      :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+      :publisher "bb3ac9eaa762650d" :livestream "1e32c42a0fb482b5")
     (hr3-south-hessen
-     :name "HR 3 Südhessen" :carrier hr :station "hr3"
+     :name "HR 3 Südhessen" :station "hr3"
      :id "hr3sh" :l2-id "suedhessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "cc89ca8be6e1e4bd"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "cc89ca8be6e1e4bd")
     (hr3-east-hessen
-     :name "HR 3 Osthessen" :carrier hr :station "hr3"
+     :name "HR 3 Osthessen" :station "hr3"
      :id "hr3eh" :l2-id "osthessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "c56beac1f68791c3"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "c56beac1f68791c3")
     (hr3-north-hessen
-     :name "HR 3 Nordhessen" :carrier hr :station "hr3"
+     :name "HR 3 Nordhessen" :station "hr3"
      :id "hr3nh" :l2-id "nordhessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "848503a0d4395b3b"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "848503a0d4395b3b")
     (hr3-middle-hessen
-     :name "HR 3 Mittelhessen" :carrier hr :station "hr3"
+     :name "HR 3 Mittelhessen" :station "hr3"
      :id "hr3mh" :l2-id "mittelhessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "933d6b03547f29d6"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "933d6b03547f29d6")
     (hr4-rhein-main
-     :name "HR 4 Rhein-Main" :carrier hr :station "hr4"
-      :id "hr4rm" :id "rheinmain" :bitrate "high"
-      :publisher "bb3ac9eaa762650d" :livestream "943831064f22c43f"
-      :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :name "HR 4 Rhein-Main" :station "hr4"
+     :id "hr4rm" :id "rheinmain" :bitrate "high"
+     :publisher "bb3ac9eaa762650d" :livestream "943831064f22c43f")
     (hr4-south-hessen
-     :name "HR 4 Südhessen" :carrier hr :station "hr4"
+     :name "HR 4 Südhessen" :station "hr4"
      :id "hr4sh" :l2-id "suedhessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "2de1602d36586125"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "2de1602d36586125")
     (hr4-east-hessen
-     :name "HR 4 Osthessen" :carrier hr :station "hr4"
+     :name "HR 4 Osthessen" :station "hr4"
      :id "hr4eh" :l2-id "osthessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "5f5a02ee84420daa"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "5f5a02ee84420daa")
     (hr4-north-hessen
-     :name "HR 4 Nordhessen" :carrier hr :station "hr4"
+     :name "HR 4 Nordhessen" :station "hr4"
      :id "hr4nh" :l2-id "nordhessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "009bd9c1603de6ac"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "009bd9c1603de6ac")
     (hr4-middle-hessen
-     :name "HR 4 Mittelhessen" :carrier hr :station "hr4"
+     :name "HR 4 Mittelhessen" :station "hr4"
      :id "hr4mh" :l2-id "mittelhessen" :bitrate "high"
-     :publisher "bb3ac9eaa762650d" :livestream "d336a659fb7aa289"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "bb3ac9eaa762650d" :livestream "d336a659fb7aa289")
     (hr-info
-     :name "HR iNFO" :carrier hr :station "hrinfo"
+     :name "HR iNFO" :station "hrinfo"
      :id "hrinfo" :l2-id "live" :bitrate "high"
-     :publisher "32a2d9c329891a0b" :livestream "3234916d9fbf2a76"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
-     :l2-stream radio-f--hr-radio-level-two)
+     :publisher "32a2d9c329891a0b" :livestream "3234916d9fbf2a76")
     ;;
-    ;; This next is why I decided to add ARD carriers. You FM is famous
+    ;; This station is why I decided to add ARD carriers. You FM is famous
     ;; in Europe for the Saturday night techno/EDM program "World Club
     ;; Dome."  It's so popular that there's a World Club Dome Festival
     ;; held in Frankfut, which is attended by over 120,000 ravers every June.
     ;;
     (hr-dasding
-     :name "DASDING (You FM)" :carrier hr :station "dasding"
+     :name "DASDING (You FM)" :station "dasding"
      :id "dasding" :l2-id "mp3" :bitrate "128"
      :publisher "32a2d9c329891a0b" :livestream "a881787b1fcc4085"
-     :api radio-f--hr-web-api-url
-     :processor radio-f--hr-web-processor
-     :l1-stream radio-f--hr-radio-level-one
      :l2-stream radio-f--dasding-level-two))
-  "Input data used by the URL templates to retrieve metadata, stream types, and web
-links for the presentation views.")
+  "Station-specific metadata for HR stations.")
+
 
 ;; == API URLS ==========
-
-(defconst radio-f--ard-organizations
-  "https://api.ardaudiothek.de/organizations"
-  "URL providing JSON metadata for all ARD stations.  Used for
-development purposes.")
 
 (defconst radio-f--hr-radio-api-url
   "https://programm-api.ard.de/radio/api/channel/urn:ard:permanent-livestream:<<livestream>>?pastHours=0.1"
   "Template to retrieve metadata from all supported carriers through
 the ARD Audiothek API.")
 
-(defconst radio-f--hr-web-api-url
+(defconst radio-f--hr-api-url
   "https://api.ardaudiothek.de/graphql?query=query%20MediaCollectionPermanentLivestreamsQuery(%24id%3AString!)%7BpermanentLivestream(id%3A%24id)%7BmediaCollection(v%3AV6A)%7D%7D&variables=%7B%22id%22%3A%22urn%3Aard%3Apermanent-livestream%3A<<livestream>>%22%7D"
-  "Template to retrieve metadata for HR web streams")
+  "Template to retrieve metadata for HR web streams.")
 
 (defconst radio-f--hr-www-url
   "https://www1.hr.de/radio/<<ard-id>>/index.html"
   "URL template for HR station home pages.")
 
+
 ;; == STREAM URLS =======
 
-(defconst radio-f--hr-radio-level-one ;; AAC, 192kbps
+(defconst radio-f--hr-l1-stream ;; AAC, 192kbps
   "https://hr-radio.ard-mcdn.de/hr/radio/<<id>>/hls/master.m3u8"
   "Template for HR Level One audio stream playback.")
 
-(defconst radio-f--hr-radio-level-two ;; MP3
+(defconst radio-f--hr-l2-stream ;; MP3
   "https://dispatcher.rndfnk.com/hr/<<station>>/<<l2-id>>/<<bitrate>>"
   "Template for HR Level Two audio stream playback.")
 
-(defconst radio-f--dasding-level-two
-"https://dispatcher.rndfnk.com/hr/<<station>>/<<l2-id>>/mp3/<<bitrate>>/stream.mp3"
+(defconst radio-f--dasding-l2-stream
+  "https://dispatcher.rndfnk.com/hr/<<station>>/<<l2-id>>/mp3/<<bitrate>>/stream.mp3"
   "Template for HR DASDING Level Two audio stream playback.")
 
-;; == HELPER FUNCTIONS ==========================
-
-(defun radio-f--set-hr-api-url ()
-  (let* ((station (radio-f--get-current-station-data))
-         (api (plist-get station :api)))
-    (setq radio-f--hr-api-url
-          (symbol-value api))))
-
-(defun radio-f--set-hr-stream-level-one ()
-  (let* ((station (radio-f--get-current-station-data))
-         (l1-stream (plist-get station :l1-stream)))
-    (setq radio-f--hr-level-one
-          (symbol-value l1-stream))))
-
-(defun radio-f--set-hr-stream-level-two ()
-  (let* ((station (radio-f--get-current-station-data))
-         (l2-stream (plist-get station :l2-stream)))
-    (setq radio-f--hr-level-two
-          (symbol-value l2-stream))))
-
-;; == STREAM LEVELS =====
-
-(defvar radio-f--hr-streams
-  `((One     . radio-f--set-hr-stream-level-one)
-    (Two     . radio-f--set-hr-stream-level-two)
-    (default . radio-f--set-hr-stream-level-one))
-  "Audio stream templates provided by Westdeutscher Rundfunk.")
 
 ;; == PROCESSORS ================================
 
-(defun radio-f--hr-web-processor (data station)
+(defun radio-f--hr-processor (data station)
   "Process HR Web DATA for STATION."
   (let* ((name (plist-get station :name))
          (root (cdr (assoc "data" data)))

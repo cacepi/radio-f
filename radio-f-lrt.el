@@ -31,21 +31,25 @@
 ;;
 ;; == STATION PLIST =====
 
+(defconst radio-f--lrt-carrier
+  '(:carrier lrt
+    :api radio-f--lrt-api-url
+    :l1-stream radio-f--lrt-l1-stream
+    :www radio-f--lrt-www-url
+    :processor radio-f--lrt-processor
+    :timer 30)
+  "Carrier metadata for the LRT carrier.")
+
 (defconst radio-f--lrt-stations
   '((llrt-radijas
-     :name "LRT Radijas" :carrier lrt :id "radijas"
-     :api radio-f--lrt-api-url :processor radio-f--lrt-processor)
+     :name "LRT Radijas" :id "radijas")
     (lrt-klasika
-     :name "LRT Klasika" :carrier lrt :id "klasika"
-     :api radio-f--lrt-api-url :processor radio-f--lrt-processor)
+     :name "LRT Klasika" :id "klasika")
     (lrt-opus
-     :name "LRT Opus" :carrier lrt :id "opus"
-     :api radio-f--lrt-api-url :processor radio-f--lrt-processor)
+     :name "LRT Opus" :id "opus")
     (lrt-100
-     :name "LRT 100" :carrier lrt :id "100"
-     :api radio-f--lrt-api-url :processor radio-f--lrt-processor))
-  "Input data used by the URL templates to retrieve metadata, stream types,
-and web links for the presentation views.")
+     :name "LRT 100" :id "100"))
+  "Station-specific metadata for LRT.")
 
 
 ;; == API URLS ==========
@@ -64,24 +68,17 @@ and web links for the presentation views.")
 
 ;; == STREAM URLS =======
 
-(defconst radio-f--lrt-level-one
+(defconst radio-f--lrt-l1-stream
   "https://stream-live.lrt.lt/radio_<<id>>/lrt_<<id>>.m3u8"
   "Template for LRT Level One audio stream playback.")
-
-
-;; == STREAM LEVELS =====
-
-(defconst radio-f--lrt-streams
-  `((One     . ,radio-f--lrt-level-one)
-    (_       . ,radio-f--lrt-level-one))
-  "Audio stream templates provided by LRT.")
 
 
 ;; == PROCESSORS ================================
 
 (defun radio-f--lrt-processor (data station)
-  "Process LRT JSON DATA for STATION."
+  "Process LRT DATA for STATION."
   (let* ((name (plist-get station :name))
+         (timer (plist-get station :timer))
          (now (cdr (assoc "currentProgram" data)))
          (artist (cdr (assoc "channelTitle" now)))
          (title (cdr (assoc "title" now)))
@@ -97,6 +94,7 @@ and web links for the presentation views.")
       (title      . ,title)
       (start      . ,start)
       (end        . ,end)
+      (timer      . ,timer)
       (visual-url . ,visual-url))))
 
 

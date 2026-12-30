@@ -132,6 +132,7 @@ development purposes.")
   "Process Bayerischer Rundfunks DATA for STATION."
   ;; Hold on, we got a long way to go...
   (let* ((name (plist-get station :name))
+         (timer (plist-get station :timer))
          (data (cdr (assoc "data" data)))
          (service (cdr (assoc "audioBroadcastService" data)))
          (epg-array (cdr (assoc "epg" service)))
@@ -166,6 +167,7 @@ development purposes.")
       (title      . ,title)
       (start      . ,start)
       (end        . ,end)
+      (timer      . ,timer)
       (visual-url . ,visual-url))))
 
 (provide 'radio-f-br)

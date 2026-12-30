@@ -79,58 +79,63 @@
      :name "Bremen Zwei Herzstücke *"
      :id "webchannel4" :livestream "5cd4b678f6c9b3ba"
      :l1-stream radio-f--bremen-web-l1-stream
-     :api radio-f--ard-bremen-api-url
+     :api radio-f--ard-audiothek-api-url
      :processor radio-f--ard-bremen-processor
      :visual "assets/bremen/bremen-zwei.png")
     (bremen-zwei-sounds
      :name "Bremen Zwei Sounds *"
      :id "webchannel7" :livestream "b4884322d2c878c0"
      :l1-stream radio-f--bremen-web-l1-stream
-     :api radio-f--ard-bremen-api-url
+     :api radio-f--ard-audiothek-api-url
      :processor radio-f--ard-bremen-processor
      :visual "assets/bremen/bremen-zwei.png")
     (bremen-vier-festival
      :name "Bremen Vier Festival-Channel *"
      :id "webchannel2" :livestream "b77402449ddba998"
      :l1-stream radio-f--bremen-web-l1-stream
-     :api radio-f--ard-bremen-api-url
+     :api radio-f--ard-audiothek-api-url
      :processor radio-f--ard-bremen-processor
      :visual "assets/bremen/bremen-vier.png")
     (bremen-vier-dance
      :name "Bremen Vier Tanzt! *"
      :id "webchannel3" :livestream "ef0edf0b4532afca"
      :l1-stream radio-f--bremen-web-l1-stream
-     :api radio-f--ard-bremen-api-url
+     :api radio-f--ard-audiothek-api-url
      :processor radio-f--ard-bremen-processor
      :visual "assets/bremen/bremen-vier.png")
     (bremen-vier-zebra
      :name "Bremen Vier Zebra *"
      :id "webchannel8" :livestream "917956f8917024f9"
      :l1-stream radio-f--bremen-web-l1-stream
-     :api radio-f--ard-bremen-api-url
+     :api radio-f--ard-audiothek-api-url
      :processor radio-f--ard-bremen-processor
      :visual "assets/bremen/bremen-vier.png"))
-  "Input data used by the URL templates to retrieve metadata, stream types, and web
-links for the presentation views.")
+  "Station-specific metadata for Radio Bremen.")
+
 
 ;; == API URLS ==========
 
 (defconst radio-f--ard-organizations
   "https://api.ardaudiothek.de/organizations"
-  "URL providing JSON metadata for all ARD stations.  Used for
+  "URL providing JSON metadata to all ARD stations.  Used for
 development purposes.")
 
-(defconst radio-f--ard-bremen-api-url
+(defconst radio-f--ard-audiothek-api-url
   "https://api.ardaudiothek.de/graphql?query=query+MediaCollectionPermanentLivestreamsQuery($id:String!){permanentLivestream(id:$id){mediaCollection(v:V6A)}}&variables={\"id\":\"urn:ard:permanent-livestream:<<livestream>>\"}"
-;; "https://api.ardaudiothek.de/graphql?query=query%20MediaCollectionPermanentLivestreamsQuery(%24id%3AString!)%7BpermanentLivestream(id%3A%24id)%7BmediaCollection(v%3AV6A)%7D%7D&variables=%7B%22id%22%3A%22urn%3Aard%3Apermanent-livestream%3A<<livestream>>%22%7D"
-  "Template to retrieve metadata from all supported carriers
+  "Template to retrieve metadata for stations supported
 through the ARD Audiothek API.")
+
+(defconst radio-f--ard-programm-api-url
+  "https://programm-api.ard.de/radio/api/channel/urn:ard:permanent-livestream:<<livestream>>?pastHours=0.2"
+  "Template to retrieve metadata for stations supported
+through the ARD Programm API.")
 
 (defconst radio-f--ajax-bremen-api-url
   "https://www.<<id>>.de/<<api-tag>>100~ajax_ajaxType-epg.json"
-  "Template used to retrieve JSON data from Radio Bremen.")
+  "Template to retrieve metadata for Radio Bremen.")
 
-;; == WEB URLS ==========
+
+;; == WEB URL ==========
 
 (defconst radio-f--bremen-www-url
   "https://<<id>>.de/"
@@ -158,6 +163,7 @@ through the ARD Audiothek API.")
 (defun radio-f--bremen-processor (data station)
   "Process Radio Bremen DATA for STATION."
   (let* ((name (plist-get station :name))
+         (timer (plist-get station :timer))
          (now (cdr (assoc "currentTitle" data)))
          (tracking (cdr (assoc "trackingData" data)))
          (broadcast (cdr (assoc "currentBroadcast" data)))
@@ -171,19 +177,17 @@ through the ARD Audiothek API.")
          ;; The "image" key value is a relative path, not
          ;; a fully-formed URL.
          (visual-url (format "%s%s" www image)))
-         ;; (item-id (secure-hash
-         ;;           'sha3-224
-         ;;           (format "%s|%s|%s|%s" artist title start end))))
     `((name       . ,name)
       (item-id    . ,item-id)
       (artist     . ,artist)
       (title      . ,title)
       (start      . ,start)
       (end        . ,end)
+      (timer        . ,timer)
       (visual-url . ,visual-url))))
 
 (defun radio-f--ard-bremen-processor (data station)
-  "Process Radio Bremen DATA for STATION."
+  "Process Radio Bremen DATA from the ARD Audiothek for STATION."
   (let* ((name (plist-get station :name))
          (root (cdr (assoc "data" data)))
          (stream (cdr (assoc "permanentLivestream" root)))
