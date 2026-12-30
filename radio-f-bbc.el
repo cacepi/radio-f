@@ -52,8 +52,8 @@
     :l2-stream radio-f--bbc-l2-stream
     :www radio-f--bbc-www-url
     :processor radio-f--bbc-processor
-    :timer 30)
-  "BBC carrier metadata.")
+    :timer 60)
+  "Carrier metadata for the BBC.")
 
 (defconst radio-f--bbc-stations
   '((radio-1
@@ -205,8 +205,7 @@
      :name "BBC WM" :id "bbc_wm")
     (york
      :name "BBC York" :id "bbc_radio_york"))
-    "Input data used by the URL templates to retrieve metadata, stream types, and web
-links for the presentation views.")
+    "Station-specific metadata for the BBC.")
 
 
 ;; == API URLS ==========
