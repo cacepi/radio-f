@@ -576,6 +576,7 @@ OBJECT refers to a JSON object or vector of objects."
 (defun radio-f--radio-france-processor (data station)
   "Process Radio France DATA for STATION."
   (let* ((now (cdr (assoc "now" data)))
+         (timer (plist-get station :timer))
          ;; First, make an empty alist that looks like this:
          (metadata (plist-get station :metadata)))
     ;; Throw out the entire object should it contain the no-no words.
@@ -606,6 +607,7 @@ OBJECT refers to a JSON object or vector of objects."
         (title      . ,title)
         (start      . ,start)
         (end        . ,end)
+        (timer      . ,timer)
         (visual-url . ,visual-url)))))
 
 (provide 'radio-f-radio-france)

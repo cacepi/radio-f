@@ -249,6 +249,7 @@
 
 (defun radio-f--bbc-processor (data station)
   (let* ((name (plist-get station :name))
+         (timer (plist-get station :timer))
          (data (cdr (assoc "data" data)))
          (now (aref data 0))
          (titles (cdr (assoc "titles" now)))
@@ -264,12 +265,13 @@
                (date-to-time
                 (cdr (assoc "end" now)))
                'integer)))
-    `((name   . ,name)
+    `((name    . ,name)
       (item-id . ,item-id)
-      (artist . ,artist)
-      (title . ,title)
-      (start . ,start)
-      (end . ,end)
+      (artist  . ,artist)
+      (title   . ,title)
+      (start   . ,start)
+      (end     . ,end)
+      (timer   . ,timer)
       (visual-url
        . ,(and image-url
                (replace-regexp-in-string

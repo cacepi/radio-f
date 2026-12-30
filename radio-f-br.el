@@ -37,69 +37,62 @@
 
 ;; == STATION PLIST =====
 
+(defconst radio-f--br-carrier
+  '(:carrier br
+    :api radio-f--br-api-url
+    :l1-stream radio-f--br-l1-stream
+    :l2-stream radio-f--br-l2-stream
+    :l3-stream radio-f--br-l3-stream
+    :www radio-f--br-www-url
+    :processor radio-f--br-processor
+    :timer 20)
+  "Carrier metadata for Bayerischer Rundfunks.")
+
 (defconst radio-f--br-stations
   '((b1obb
-     :name "Bayern 1 Oberbayern"
-     :carrier br :metadata br :stream br
-     :id "bayern1" :br-level-1-stream-id "b1obb"
-     :l2-stream-id "br1/obb" :l2-bitrate "128"
-     :api radio-f--br-api-url :processor radio-f--br-processor)
+     :name "Bayern 1 Oberbayern" :metadata br :stream br
+     :id "bayern1" :br-l1-stream-id "b1obb"
+     :br-l2-stream-id "br1/obb" :br-l2-bitrate "128")
     (b1schw
-     :name "Bayern 1 Schwaben"
-     :carrier br :metadata br :stream br
-     :id "bayern1" :br-level-1-stream-id "b1schw"
-     :l2-stream-id "br1/schwaben" :l2-bitrate "128"
-     :api radio-f--br-api-url :processor radio-f--br-processor)
+     :name "Bayern 1 Schwaben" :metadata br :stream br
+     :id "bayern1" :br-l1-stream-id "b1schw"
+     :br-l2-stream-id "br1/schwaben" :br-l2-bitrate "128")
     (b1franken
-     :name "Bayern 1 Franken"
-     :carrier br :metadata br :stream br
-     :id "bayern1" :br-level-1-stream-id "b1franken"
-     :l2-stream-id "br1/franken" :l2-bitrate "128"
-     :api radio-f--br-api-url :processor radio-f--br-processor)
+     :name "Bayern 1 Franken" :metadata br :stream br
+     :id "bayern1" :br-l1-stream-id "b1franken"
+     :br-l2-stream-id "br1/franken" :br-l2-bitrate "128")
     (b1main
-     :name "Bayern 1 Mainfranken"
-     :carrier br :metadata br :stream br
-     :id "bayern1" :br-level-1-stream-id "b1main"
-     :l2-stream-id "br1/mainfranken" :l2-bitrate "128"
-     :api radio-f--br-api-url :processor radio-f--br-processor)
+     :name "Bayern 1 Mainfranken" :metadata br :stream br
+     :id "bayern1" :br-l1-stream-id "b1main"
+     :br-l2-stream-id "br1/mainfranken" :br-l2-bitrate "128")
     (b1nbopf
-     :name "Bayern 1 Niederbayern/Oberpfalz"
-     :carrier br :metadata br :stream br
-     :id "bayern1" :br-level-1-stream-id "b1nbopf"
-     :l2-stream-id "br1/nbopf" :l2-bitrate "128"
-     :api radio-f--br-api-url :processor radio-f--br-processor)
+     :name "Bayern 1 Niederbayern/Oberpfalz" :metadata br :stream br
+     :id "bayern1" :br-l1-stream-id "b1nbopf"
+     :br-l2-stream-id "br1/nbopf" :br-l2-bitrate "128")
     (bayern2
-     :name "Bayern 2"
-     :carrier br :metadata br :stream br
-     :id "bayern2" :br-level-1-stream-id "b2"
-     :l2-stream-id "br2" :l2-bitrate "128"
-     :api radio-f--br-api-url :processor radio-f--br-processor)
+     :name "Bayern 2" :metadata br :stream br
+     :id "bayern2" :br-l1-stream-id "b2"
+     :br-l2-stream-id "br2" :br-l2-bitrate "128")
     (bayern3
-     :name "Bayern 3"
-     :carrier br :metadata br :stream br
-     :id "bayern3" :br-level-1-stream-id "b3"
-     :l2-stream-id "br3" :l2-bitrate "128"
-     :api radio-f--br-api-url :processor radio-f--br-processor)
+     :name "Bayern 3" :metadata br :stream br
+     :id "bayern3" :br-l1-stream-id "b3"
+     :br-l2-stream-id "br3" :br-l2-bitrate "128")
     (br24
-     :name "BR 24" :carrier br :metadata br :stream br
-     :id "br24" :br-level-1-stream-id "br24"
-     :l2-stream-id "br24" :l2-bitrate "128"
-     :api radio-f--br-api-url :processor radio-f--br-processor)
+     :name "BR 24" :metadata br :stream br
+     :id "br24" :br-l1-stream-id "br24"
+     :br-l2-stream-id "br24" :br-l2-bitrate "128")
     (br-klassik
-     :name "Bayern Klassik" :carrier br :metadata br :stream br
-     :id "br-klassik" :br-level-1-stream-id "brklassik"
-     :l2-stream-id "brklassik" :l2-bitrate "256"
-     :api radio-f--br-api-url :processor radio-f--br-processor)
+     :name "Bayern Klassik" :metadata br :stream br
+     :id "br-klassik" :br-l1-stream-id "brklassik"
+     :br-l2-stream-id "brklassik" :br-l2-bitrate "256")
     (br-schlager
-     :name "Bayern Schlager" :carrier br :metadata br :stream br
-     :id "br-schlager" :br-level-1-stream-id "brschlager"
-     :l2-stream-id "brschlager" :l2-bitrate "128"
-     :api radio-f--br-api-url :processor radio-f--br-processor)
+     :name "Bayern Schlager" :metadata br :stream br
+     :id "br-schlager" :br-l1-stream-id "brschlager"
+     :br-l2-stream-id "brschlager" :br-l2-bitrate "128")
     (br-heimat
-     :name "Bayern Heimat" :carrier br :metadata br :stream br
-     :id "br-heimat" :br-level-1-stream-id "brheimat"
-     :l2-stream-id "brheimat" :l2-bitrate "128"
-     :api radio-f--br-api-url :processor radio-f--br-processor))
+     :name "Bayern Heimat" :metadata br :stream br
+     :id "br-heimat" :br-l1-stream-id "brheimat"
+     :br-l2-stream-id "brheimat" :br-l2-bitrate "128"))
   "Input data used by the URL templates to retrieve metadata, stream types, and web
 links for the presentation views.")
 
@@ -112,9 +105,9 @@ links for the presentation views.")
 development purposes.")
 
 (defconst radio-f--br-api-url
-;;  "https://brradio.br.de/radio/v4?query=query+broadcastService($stationSlug:String!){audioBroadcastService(slug:$stationSlug){...+on+AudioBroadcastService{id+name+slug+fallbackTeaserImage{url}trackingInfos{pageVars+mediaVars}epg(slots:[CURRENT]){broadcastEvent{trackingInfos{pageVars+mediaVars}...eventStartEnd+items{...audioElement+...+on+NewsElement{author}...+on+MusicElement{performer+composer}}excludedTimeRanges{start+end}publicationOf{...eventMetadata+defaultTeaserImage{url}...+on+MangoProgramme{canonicalUrl+title+kicker}}}}description+url}}}fragment+eventMetadata+on+MangoCreativeWorkInterface{id+kicker+title+description}fragment+audioElement+on+AudioElement{title+start+duration}fragment+eventStartEnd+on+MangoBroadcastEvent{id+start+end}&variables[stationSlug]=<<id>"
   "https://brradio.br.de/radio/v4?query=query+broadcastService($stationSlug:String!){audioBroadcastService(slug:$stationSlug){...on+AudioBroadcastService{id+dvbServiceId+name+slug+fallbackTeaserImage{url}trackingInfos{pageVars+mediaVars}...on+MangoBroadcastService{webcamUrls...jumpMarkers}epg(slots:[CURRENT]){broadcastEvent{trackingInfos{pageVars+mediaVars}...eventStartEnd+items{...audioElement...on+NewsElement{author}...on+MusicElement{performer+composer}}excludedTimeRanges{start+end}publicationOf{...eventMetadata+defaultTeaserImage{url}...on+MangoProgramme{canonicalUrl+title+kicker}}}}description+url}}}fragment+eventMetadata+on+MangoCreativeWorkInterface{id+kicker+title+description}fragment+jumpMarkers+on+MangoBroadcastService{lastNewsDate+lastTrafficDate+lastWeatherDate}fragment+audioElement+on+AudioElement{guid+title+class+start+duration}fragment+eventStartEnd+on+MangoBroadcastEvent{id+start+end}&variables[stationSlug]=<<id>>"
   "Template used to retrieve JSON data from Bayerischen Rundfunks.")
+
 
 ;; == WEB URLS ==========
 
@@ -122,23 +115,17 @@ development purposes.")
   "https://br.de/radio/<<id>>"
   "URL Template for BR station home pages.")
 
+
 ;; == STREAM URLS =======
 
-(defconst radio-f--br-level-one ;; AAC, 192kbps
-  "https://br-radio.ard-mcdn.de/br/radio/<<br-level-1-stream-id>>/hls/master.m3u8"
-  "Template for Bremen Radio Level One stream playback.")
+(defconst radio-f--br-l1-stream ;; AAC, 192kbps
+  "https://br-radio.ard-mcdn.de/br/radio/<<br-l1-stream-id>>/hls/master.m3u8"
+  "Template for BR Level One stream playback.")
 
-(defconst radio-f--br-level-two ;; MP3, 128/256kbps
-  "https://dispatcher.rndfnk.com/br/<<l2-stream-id>>/live/mp3/<<l2-bitrate>>/stream.mp3"
-  "Template for Bremen Radio Level Two stream playback.")
+(defconst radio-f--br-l2-stream ;; MP3, 128/256kbps
+  "https://dispatcher.rndfnk.com/br/<<br-l2-stream-id>>/live/mp3/<<br-l2-bitrate>>/stream.mp3"
+  "Template for BR Level Two stream playback.")
 
-;; == STREAM LEVELS =====
-
-(defconst radio-f--br-streams
-  `((One     . ,radio-f--br-level-one)
-    (Two     . ,radio-f--br-level-two)
-    (default . ,radio-f--br-level-one))
-  "Audio stream templates provided by Bayerischer Rundfunks.")
 
 ;; == PROCESSORS ================================
 
@@ -171,12 +158,9 @@ development purposes.")
           (secure-hash
            'sha3-224
            (format "%s|%s|%s|%s" artist title start end)))
-         ;; DLF Nova only provides artwork for programs,
-         ;; and "cover" is empty otherwise. Do the DLF trick.
          (publication (cdr (assoc "publicationOf" broadcast)))
          (image (cdr (assoc "defaultTeaserImage" publication)))
          (visual-url (cdr (assoc "url" image))))
-    ;; Fill in the returned values.  Postmaster takes it from there.
     `((name       . ,name)
       (item-id    . ,item-id)
       (artist     . ,artist)
