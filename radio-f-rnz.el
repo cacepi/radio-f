@@ -24,65 +24,52 @@
 
 ;;; Commentary:
 ;;
-;; RNZ (New Zealand) plugin for Radio F: 3 stations ATM.
+;; RNZ (New Zealand) plugin for Radio F: 3 stations.
 ;;
 
 ;;; Code:
 
 ;; == STATION PLIST =====
 
+(defconst radio-f--rnz-carrier
+  '(:carrier rnz
+    :api nil
+    :www radio-f--rnz-www-url
+    :l1-stream radio-f--rnz-l1-stream
+    :processor radio-f--rnz-processor
+    :timer nil)
+  "Metadata for the RNZ carrier.")
+
 (defconst radio-f--rnz-stations
   '((rnz-national
-     :name "RNZ National" :carrier rnz :id "national"
-     :www "national" :api radio-f--rnz-api-url
-     :l1-stream radio-f--rnz-stream-level-one
-     :processor radio-f--rnz-processor
-     :visual "assets/rnz/rnz.png")
+     :name "RNZ National":id "national"
+     :web "national" :visual "assets/rnz/rnz.png")
     (rnz-concert
-     :name "RNZ Concert" :carrier rnz :id "concert"
-     :www "concert" :api radio-f--rnz-api-url
-     :l1-stream radio-f--rnz-stream-level-one
-     :processor radio-f--rnz-processor
-     :visual "assets/rnz/rnz.png")
+     :name "RNZ Concert" :id "concert"
+     :web "concert" :visual "assets/rnz/rnz.png")
     (rnz-pacific
-     :name "RNZ Pacific" :carrier rnz :id "pacific"
-     :www "international" :api radio-f--rnz-api-url
-     :l1-stream radio-f--rnz-stream-level-one
-     :processor radio-f--rnz-processor
-     :visual "assets/rnz/rnz.png"))
+     :name "RNZ Pacific" :id "pacific"
+     :web "international" :visual "assets/rnz/rnz.png"))
     "Input data used by the URL templates to retrieve metadata, stream types,
 and web links for the presentation views.")
 
 
 ;; == API URLS ==========
 
-(defconst radio-f--rnz-api-url
-  "https://api.ardaudiothek.de/organizations"
-  "Recipe used to retrieve JSON program data from RNZ.")
-
 (defconst radio-f--rnz-www-url
-  "https://www.rnz.co.nz/<<www>>"
+  "https://www.rnz.co.nz/<<web>>"
   "URL template for RNZ station home pages.")
 
 
 ;; == STREAM URLS =======
 
-(defconst radio-f--rnz-stream-level-one ;; AAC, 192kbps
+(defconst radio-f--rnz-l1-stream ;; AAC, 192kbps
   "https://rnz.streamguys1.com/<<id>>/<<id>>/playlist.m3u8"
   "Template for ABC Level One audio stream playback.")
 
 
-;; == STREAM LEVELS =====
-
-(defconst radio-f--rnz-streams
-  `((One     . ,radio-f--rnz-stream-level-one)
-    (default . ,radio-f--rnz-stream-level-one))
-  "Audio stream templates provided by the ABC.")
-
-
 ;; == PROCESSORS ================================
 
-;; No JSON feed for RNZ.
 (defun radio-f--rnz-processor (data station)
   "Process RNZ JSON DATA for STATION."
   (let* ((name (plist-get station :name))
@@ -97,3 +84,5 @@ and web links for the presentation views.")
 
 
 (provide 'radio-f-rnz)
+
+;; radio-f-rnz.el ends here
