@@ -454,36 +454,6 @@
   "URL template for ABC station home pages.")
 
 
-;; == STREAM URLS =======
-
-;; Redirects to the Level Two stream.
-(defconst radio-f--abc-l1-stream
-  "https://streaming.abc-cdn.net.au/audio/hls/<<id>>.m3u8?source=web"
-  "Template for ABC Level One audio stream playback.")
-
-;; This is the actual URL for the Level One stream.
-;; Listed here for redundancy if the URL for the Level One stream
-;; is down.
-(defconst radio-f--abc-l2-stream
-  "https://mediaserviceslive.akamaized.net/hls/live/<<l2>>"
-  "Template for ABC Level Two audio stream playback.")
-
-
-;; == STREAM LEVELS =====
-
-(defconst radio-f--abc-streams
-  `((One     . ,radio-f--abc-stream-level-one)
-    (Two     . ,radio-f--abc-stream-level-two)
-    (Default . ,radio-f--abc-stream-level-one))
-  "Audio stream templates provided by the ABC.")
-
-(defun radio-f--set-abc-api-url ()
-  (let* ((station (radio-f--get-current-station-data))
-         (api (plist-get station :api)))
-    (setq radio-f--abc-api-url
-          (symbol-value api))))
-
-
 ;; == PROCESSORS ================================
 
 (defun radio-f--abc-processor (data station)
