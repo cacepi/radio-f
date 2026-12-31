@@ -27,6 +27,11 @@
 ;;
 ;; RTBF (Belgium) plugin for Radio F: 23 stations.
 ;;
+;; RTBF, alone amongst all the carriers in Radio F, plays little promo tags
+;; for the carrier every time when opening a stream, which might run anywhere
+;; from a few seconds to two minutes.  Or sometimes it's just a different
+;; station from the one you selected altogether.  It's... interesting.
+;;
 ;; VRT, the Flanders/Flemish carrier for Belgium, will probably not be
 ;; implemented.  Their JSON is contained within the HTTP headers of each
 ;; request, and the request itself changes with not only each station in
@@ -53,103 +58,123 @@
 (defconst radio-f--rtbf-stations
   '((rtbf-lapremiere
      :name "RTBF La Première" :id "lapremiere"
-     :radio-id "lapremiere/aac-128")
+     :radio-id "lapremiere/aac-128"
+     :visual "assets/rtbf/rtbf-1ere.webp")
     (rtbf-classic21
      :name "RTBF Classic 21" :id "classic21"
-     :radio-id "classic21/aac-128")
+     :radio-id "classic21/aac-128"
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-60s
      :name "RTBF Classic 21 60s Web" :id "classic21_60"
      :web-id "c21-60s/mp3-128" :service "21"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-70s
      :name "RTBF Classic 21 70s Web" :id "classic21_70"
      :web-id "c21-70s/mp3-128" :service "22"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-80s
      :name "RTBF Classic 21 80s Web" :id "classic21_80"
      :web-id "c21-80s/mp3-128" :service "20"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-newwave
      :name "RTBF Classic 21 New Wave Web" :id "classic21_newwave"
      :web-id "c21-80nw/mp3-128" :service "148"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-90s
      :name "RTBF Classic 21 90s Web" :id "classic21_90"
      :web-id "c21-90s/mp3-128" :service "90"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-blues
      :name "RTBF Classic 21 Blues Web" :id "classic21_blues"
      :web-id "c21-blues/mp3-128" :service "200"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-live
      :name "RTBF Classic 21 Live Web" :id "classic21_live"
      :web-id "c21-live/mp3-128" :service "1107"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-metal
      :name "RTBF Classic 21 Metal Web" :id "classic21_metal"
      :web-id "c21-metal/mp3-128" :service "29"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-njr
      :name "RTBF Classic 21 80s Web" :id "classic21_njr"
      :web-id "c21-njr/mp3-128" :service "27"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-66
      :name "RTBF Classic 21 Route 66 Web" :id "classic21_66"
      :web-id "c21-66/mp3-128" :service "201"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-soul
      :name "RTBF Classic 21 Soul Web" :id "classic21_soul"
      :web-id "c21-soul/mp3-128" :service "26"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-classic21-underground
      :name "RTBF Classic 21 Soul Web" :id "classic21_underground"
      :web-id "c21-under/mp3-128" :service "19"
      :processor radio-f--rtbf-web-processor
-     :stream radio-f--rtbf-web-l1-stream)
+     :stream radio-f--rtbf-web-l1-stream
+     :visual "assets/rtbf/rtbf-classic21.webp")
     (rtbf-vivacite
      :name "RTBF 2" :id "vivacite"
-     :radio-id "viva-bxl/aac-128")
+     :radio-id "viva-bxl/aac-128"
+     :visual "assets/rtbf/rtbf-vivacite.webp")
     (rtbf-tipik
      :name "RTBF Tipik" :id "tipik"
-     :radio-id "tipik/aac-128")
+     :radio-id "tipik/aac-128"
+     :visual "assets/rtbf/rtbf-tipik.webp")
     (rtbf-tipik-a-lancienne
      :name "RTBF á L'ancienne Web" :id "tipik-a-l-ancienne"
      :web-id "tipik-al/mp3-128"
      :processor radio-f--rtbf-web-processor
      :stream radio-f--rtbf-web-l1-stream
-     :visual "assets/rtbf/tipik-a-lancienne.png")
+     :visual "assets/rtbf/tipik-a-lancienne.webp")
     (rtbf-musiq3
      :name "RTBF Musiq3" :id "musiq3"
-     :radio-id "musiq3/aac-256")
+     :radio-id "musiq3/aac-256"
+     :visual "assets/rtbf/rtbf-musiq3.webp")
     (rtbf-musiq3-baroque
      :name "RTBF Musiq3 Baroque" :id "musiq3-baroque"
-     :radio-id "m3-bar/mp3-192")
+     :radio-id "m3-bar/mp3-192"
+     :visual "assets/rtbf/rtbf-musiq3.webp")
     (rtbf-musiq3-jazz
      :name "RTBF Musiq3 Jazz" :id "musiq3_jazz"
-     :radio-id "m3-jazz/mp3-192")
+     :radio-id "m3-jazz/mp3-192"
+     :visual "assets/rtbf/rtbf-musiq3.webp")
     (rtbf-musiq3-romantique
      :name "RTBF Musiq3 Top du Classique" :id "musiq3_romantique"
-     :radio-id "m3-rom/mp3-192")
+     :radio-id "m3-rom/mp3-192"
+     :visual "assets/rtbf/rtbf-musiq3.webp")
     (rtbf-tarmac
      :name "RTBF Tarmac" :id "tarmac-premium"
      :radio-id "tarmac/aac-128"
-     :visual "assets/rtbf/rtbf-tarmac.jpg")
+     :visual "assets/rtbf/rtbf-tarmac.webp")
     (rtbf-jam
      :name "RTBF JAM" :id "JAM"
-     :radio-id "jam/aac-128"))
-  "Input data used by the URL templates to retrieve metadata, stream types, and web
-links for the presentation views.")
+     :radio-id "jam/aac-128"
+     :visual "assets/rtbf/rtbf-jam.webp"))
+  "Station-specific metadata for RTBF.")
 
 ;; == API URLS ==========
 

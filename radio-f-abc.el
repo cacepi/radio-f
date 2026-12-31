@@ -43,423 +43,402 @@
 
 ;; == STATION PLIST =====
 
+(defconst radio-f--abc-carrier
+  '(:carrier abc
+    :api radio-f--abc-api-url
+    :l1-stream radio-f--abc-l1-stream
+    :l2-stream radio-f--abc-l2-stream
+    :www radio-f--abc-www-url
+    :processor radio-f--abc-processor
+    :timer 30)
+  "Carrier metadata for ABC.")
+
 (defconst radio-f--abc-stations
   '((abc-sydney
-     :name "ABC Sydney" :carrier abc :id "localsydney"
-     :key "LOCAL_SYDNEY" :l2 "2038302/localsydney/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Sydney" :id "localsydney"
+     :key "LOCAL_SYDNEY"
+     :l2 "2038302/localsydney/masterhq.m3u8")
     (abc-broken-hill
-     :name "ABC Broken Hill" :carrier abc :id "localbrokenhill"
-     :key "LOCAL_BROKENHILL" :l2 "2038262/localbrokenhill/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Broken Hill" :id "localbrokenhill"
+     :key "LOCAL_BROKENHILL"
+     :l2 "2038262/localbrokenhill/master.m3u8")
     (abc-central-coast
-     :name "ABC Central Coast" :carrier abc :id "localcentralcoast"
-     :key "LOCAL_CENTRALCOAST" :l2 "2038258/localcentralcoast/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Central Coast" :id "localcentralcoast"
+     :key "LOCAL_CENTRALCOAST"
+     :l2 "2038258/localcentralcoast/masterhq.m3u8")
     (abc-central-west
-     :name "ABC Central West" :carrier abc :id "localcentralwest"
-     :key "LOCAL_CENTRALWEST":l2 "2038243/localcentralwest/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Central West" :id "localcentralwest"
+     :key "LOCAL_CENTRALWEST"
+     :l2 "2038243/localcentralwest/master.m3u8")
     (abc-coffs-coast
-     :name "ABC Coffs Coast" :carrier abc :id "localcoffscoast"
-     :key "LOCAL_COFFSCOAST" :l2 "2038246/localcoffscoast/index.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Coffs Coast" :id "localcoffscoast"
+     :key "LOCAL_COFFSCOAST"
+     :l2 "2038246/localcoffscoast/index.m3u8")
     (abc-illawarra
-     :name "ABC Illawarra" :carrier abc :id "localillawarra"
-     :key "LOCAL_ILLAWARRA" :l2 "2038245/localillawarra/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Illawarra" :id "localillawarra"
+     :key "LOCAL_ILLAWARRA"
+     :l2 "2038245/localillawarra/master.m3u8")
     (abc-mid-north-coast
-     :name "ABC Mid North Coast" :carrier abc :id "localmidnorthcoast"
-     :key "LOCAL_MIDNORTHCOAST" :l2 "2038264/localmidnorthcoast/index.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Mid North Coast" :id "localmidnorthcoast"
+     :key "LOCAL_MIDNORTHCOAST"
+     :l2 "2038264/localmidnorthcoast/index.m3u8")
     (abc-new-england-north-west
-     :name "ABC New England North West" :carrier abc :id "localnewenglandnorthwest"
-     :key "LOCAL_NEWENGLANDNORTHWEST" :l2 "2038242/localnewengland/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC New England North West" :id "localnewenglandnorthwest"
+     :key "LOCAL_NEWENGLANDNORTHWEST"
+     :l2 "2038242/localnewengland/masterhq.m3u8")
     (abc-newcastle
-     :name "ABC Newcastle" :carrier abc :id "localnewcastle"
-     :key "LOCAL_NESCASTLE" :l2 "2038306/localnewcastle/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Newcastle" :id "localnewcastle"
+     :key "LOCAL_NESCASTLE"
+     :l2 "2038306/localnewcastle/masterhq.m3u8")
     (abc-north-coast
-     :name "ABC Nort Coast" :carrier abc :id "localnorthcoast"
-     :key "LOCAL_NORTHCOAST" :l2 "2038170/localnorthcoast/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Nort Coast" :id "localnorthcoast"
+     :key "LOCAL_NORTHCOAST"
+     :l2 "2038170/localnorthcoast/master.m3u8")
     (abc-riverina
-     :name "ABC Riverina" :carrier abc :id "localriverina"
-     :key "LOCAL_RIVERINA" :l2 "2038241/localriverina/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Riverina" :id "localriverina"
+     :key "LOCAL_RIVERINA"
+     :l2 "2038241/localriverina/masterhq.m3u8")
     (abc-southeastnsw
-     :name "ABC South East NSW" :carrier abc :id "localsoutheastnsw"
-     :key "LOCAL_SOUTHEASTNSW" :l2 "2038247/localsoutheastnsw/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC South East NSW" :id "localsoutheastnsw"
+     :key "LOCAL_SOUTHEASTNSW"
+     :l2 "2038247/localsoutheastnsw/master.m3u8")
     (abc-upper-hunter
-     :name "ABC Upper Hunter" :carrier abc :id "localupperhunter"
-     :key "LOCAL_UPPERHUNTER" :l2 "2106353/localmuswellbrook/index.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Upper Hunter" :id "localupperhunter"
+     :key "LOCAL_UPPERHUNTER"
+     :l2 "2106353/localmuswellbrook/index.m3u8")
     (abc-western-plains
-     :name "ABC Western Plains" :carrier abc :id "localwesternplains"
-     :key "LOCAL_WESTERNPLAINS" :l2 "2038336/localdubbo/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Western Plains" :id "localwesternplains"
+     :key "LOCAL_WESTERNPLAINS"
+     :l2 "2038336/localdubbo/master.m3u8")
     (abc-canberra
-     :name "ABC Canberra" :carrier abc :id "localcanberra"
-     :key "LOCAL_CANBERRA" :l2 "2038303/localcanberra/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Canberra" :id "localcanberra"
+     :key "LOCAL_CANBERRA"
+     :l2 "2038303/localcanberra/master.m3u8")
     (abc-darwin
-     :name "ABC Darwin" :carrier abc :id "localdarwin"
-     :key "LOCAL_DARWIN" :l2 "2038307/localdarwin/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Darwin" :id "localdarwin"
+     :key "LOCAL_DARWIN"
+     :l2 "2038307/localdarwin/master.m3u8")
     (abc-alice-springs
-     :name "ABC Alice Springs" :carrier abc :id "localalicesprings"
-     :key "LOCAL_ALICESPRINGS" :l2 "2038339/localalicesprings/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
-    ;; ABC Katherine is not streamed. Broadcasts include the Outback Rural
-    ;; Report at 6:15am CST and this can be heard on the stream from Alice
-    ;; Springs. All other programs are streamed via ABC Darwin.
+     :name "ABC Alice Springs" :id "localalicesprings"
+     :key "LOCAL_ALICESPRINGS"
+     :l2 "2038339/localalicesprings/master.m3u8")
+    ;; ABC Katherine has no stream.  Broadcasts like the Outback Rural
+    ;; Report at 6:15am CST and other Katherine-centric reports can be
+    ;; heard on the stream from Alice Springs. All other programs are
+    ;; streamed on ABC Darwin.
     (abc-ballarat
-     :name "ABC Ballarat" :carrier abc :id "localballarat"
-     :key "LOCAL_BALLARAT" :l2 "2038263/localballarat/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Ballarat" :id "localballarat"
+     :key "LOCAL_BALLARAT"
+     :l2 "2038263/localballarat/master.m3u8")
     (abc-central-victoria
-     :name "ABC Central Victoria" :carrier abc :id "localcentralvictoria"
-     :key "LOCAL_CENTRALVICTORIA" :l2 "2038259/localcentralvic/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Central Victoria" :id "localcentralvictoria"
+     :key "LOCAL_CENTRALVICTORIA"
+     :l2 "2038259/localcentralvic/master.m3u8")
     (abc-gippsland
-     :name "ABC Gippsland" :carrier abc :id "localgippsland"
-     :key "LOCAL_GIPPSLAND" :l2 "2038324/localsale/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Gippsland" :id "localgippsland"
+     :key "LOCAL_GIPPSLAND"
+     :l2 "2038324/localsale/master.m3u8")
     (abc-goulburn-murray
-     :name "ABC Goulburn Murray" :carrier abc :id "localgoulburnmurray"
-     :key "LOCAL_GOULBURNMURRAY" :l2 "2038326/localwodonga/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Goulburn Murray" :id "localgoulburnmurray"
+     :key "LOCAL_GOULBURNMURRAY"
+     :l2 "2038326/localwodonga/master.m3u8")
     (abc-mildura-swan-hil
-     :name "ABC Mildura-Swan Hill" :carrier abc :id "localmilduraswanhill"
-     :key "LOCAL_MILDURASWANHILL" :l2 "2038265/localmilduraswanhill/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Mildura-Swan Hill" :id "localmilduraswanhill"
+     :key "LOCAL_MILDURASWANHILL"
+     :l2 "2038265/localmilduraswanhill/master.m3u8")
     (abc-shepparton
-     :name "ABC Shepparton" :carrier abc :id "localshepparton"
-     :key "LOCAL_SHEPPARTON" :l2 "2038249/localshepparton/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Shepparton" :id "localshepparton"
+     :key "LOCAL_SHEPPARTON"
+     :l2 "2038249/localshepparton/master.m3u8")
     (abc-south-west-victoria
-     :name "ABC South-West Victoria" :carrier abc :id "localsouthwestvictoria"
-     :key "LOCAL_SOUTHWESTVICTORIA" :l2 "2038261/localwesternvic/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC South-West Victoria" :id "localsouthwestvictoria"
+     :key "LOCAL_SOUTHWESTVICTORIA"
+     :l2 "2038261/localwesternvic/master.m3u8")
     (abc-wimmera
-     :name "ABC Wimmera" :carrier abc :id "localwimmera"
-     :key "LOCAL_WIMMERA" :l2 "2038261/localwesternvic/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Wimmera" :id "localwimmera"
+     :key "LOCAL_WIMMERA"
+     :l2 "2038261/localwesternvic/master.m3u8")
     (abc-adelaide
-     :name "ABC Adelaide" :carrier abc :id "localadelaide"
-     :key "LOCAL_ADELAIDE" :l2 "2038298/localadelaide/index.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Adelaide" :id "localadelaide"
+     :key "LOCAL_ADELAIDE"
+     :l2 "2038298/localadelaide/index.m3u8")
     (abc-eyre-peninsula
-     :name "ABC Eyre Peninsula" :carrier abc :id "localeyre"
-     :key "LOCAL_EYRE" :l2 "2038152/localeyre/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Eyre Peninsula" :id "localeyre"
+     :key "LOCAL_EYRE"
+     :l2 "2038152/localeyre/masterhq.m3u8")
     (abc-north-and-west
-     :name "ABC North and West" :carrier abc :id "localnorthandwest"
-     :key "LOCAL_NORTHANDWEST" :l2 "2038329/localportpirie/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC North and West" :id "localnorthandwest"
+     :key "LOCAL_NORTHANDWEST"
+     :l2 "2038329/localportpirie/master.m3u8")
     (abc-riverland
-     :name "ABC Riverland" :carrier abc :id "localriverland"
-     :key "LOCAL_RIVERLAND" :l2 "2038160/localriverland/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Riverland" :id "localriverland"
+     :key "LOCAL_RIVERLAND"
+     :l2 "2038160/localriverland/masterhq.m3u8")
     (abc-south-east
-     :name "ABC South East" :carrier abc :id "localsoutheast"
-     :key "LOCAL_SOUTHEAST" :l2 "2038155/localsoutheastsa/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC South East" :id "localsoutheast"
+     :key "LOCAL_SOUTHEAST"
+     :l2 "2038155/localsoutheastsa/master.m3u8")
     (abc-hobart
-     :name "ABC Hobart" :carrier abc :id "localhobart"
-     :key "LOCAL_HOBART" :l2 "2038268/localhobart/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Hobart" :id "localhobart"
+     :key "LOCAL_HOBART"
+     :l2 "2038268/localhobart/master.m3u8")
     (abc-northern-tasmania
-     :name "ABC Northern Tasmania" :carrier abc :id "localnortherntasmania"
-     :key "LOCAL_NORTHERNTASMANIA" :l2 "2038356/locallaunceston/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Northern Tasmania" :id "localnortherntasmania"
+     :key "LOCAL_NORTHERNTASMANIA"
+     :l2 "2038356/locallaunceston/master.m3u8")
     (abc-brisbane
-     :name "ABC Brisbane" :carrier abc :id "localbrisbane"
-     :key "LOCAL_BRISBANE" :l2 "2038304/localbrisbane/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Brisbane" :id "localbrisbane"
+     :key "LOCAL_BRISBANE"
+     :l2 "2038304/localbrisbane/masterhq.m3u8")
     (abc-capricornia
-     :name "ABC Capricornia" :carrier abc :id "localcapricornia"
-     :key "LOCAL_CAPRICORNIA" :l2 "2038251/localcapricornia/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Capricornia" :id "localcapricornia"
+     :key "LOCAL_CAPRICORNIA"
+     :l2 "2038251/localcapricornia/master.m3u8")
     (abc-far-north
-     :name "ABC Far North" :carrier abc :id "localfarnorth"
-     :key "LOCAL_FARNORTH" :l2 "2038337/localcairns/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Far North" :id "localfarnorth"
+     :key "LOCAL_FARNORTH"
+     :l2 "2038337/localcairns/master.m3u8")
     (abc-gold-coast
-     :name "ABC Gold Coast" :carrier abc :id "localgoldcoast"
-     :key "LOCAL_GOLDCOAST" :l2 "2038269/localgoldcoast/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Gold Coast" :id "localgoldcoast"
+     :key "LOCAL_GOLDCOAST"
+     :l2 "2038269/localgoldcoast/master.m3u8")
     (abc-north-queensland
-     :name "ABC North Queensland" :carrier abc :id "localnorthqld"
-     :key "LOCAL_NORTHQLD" :l2 "2038157/localnorthqld/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC North Queensland" :id "localnorthqld"
+     :key "LOCAL_NORTHQLD"
+     :l2 "2038157/localnorthqld/masterhq.m3u8")
     (abc-north-west-queensland
-     :name "ABC North Queensland" :carrier abc :id "localnorthwestqld"
-     :key "LOCAL_NORTHWESTQLD" :l2 "2038331/locallongreach/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC North Queensland" :id "localnorthwestqld"
+     :key "LOCAL_NORTHWESTQLD"
+     :l2 "2038331/locallongreach/master.m3u8")
     (abc-southern-queensland
-     :name "ABC Soutern Queensland" :carrier abc :id "localsouthernqld"
-     :key "LOCAL_SOUTHERNQLD" :l2 "2038328/localtoowoomba/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Soutern Queensland" :id "localsouthernqld"
+     :key "LOCAL_SOUTHERNQLD"
+     :l2 "2038328/localtoowoomba/master.m3u8")
     (abc-sunshine-coast
-     :name "ABC Sunshine Coast" :carrier abc :id "localsunshinecoast"
-     :key "LOCAL_SUNSHINECOAST" :l2 "2038156/localsunshine/index.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Sunshine Coast" :id "localsunshinecoast"
+     :key "LOCAL_SUNSHINECOAST"
+     :l2 "2038156/localsunshine/index.m3u8")
     (abc-tropical-north
-     :name "ABC Tropical North" :carrier abc :id "localtropicalnorth"
-     :key "LOCAL_TROPICALNORTH" :l2 "2038171/localtropic/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Tropical North" :id "localtropicalnorth"
+     :key "LOCAL_TROPICALNORTH"
+     :l2 "2038171/localtropic/master.m3u8")
     (abc-western-queensland
-     :name "ABC Western Queensland" :carrier abc :id "localwesternqld"
-     :key "LOCAL_WESTERNQLD" :l2 "2038331/locallongreach/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Western Queensland" :id "localwesternqld"
+     :key "LOCAL_WESTERNQLD"
+     :l2 "2038331/locallongreach/master.m3u8")
     (abc-wide-bay
-     :name "ABC Wide Bay" :carrier abc :id "localwidebay"
-     :key "LOCAL_WIDEBAY" :l2 "2038240/localwidebay/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Wide Bay" :id "localwidebay"
+     :key "LOCAL_WIDEBAY"
+     :l2 "2038240/localwidebay/masterhq.m3u8")
     (abc-perth
-     :name "ABC Perth" :carrier abc :id "localperth"
-     :key "LOCAL_PERTH" :l2 "2038301/localperth/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Perth" :id "localperth"
+     :key "LOCAL_PERTH"
+     :l2 "2038301/localperth/master.m3u8")
     (abc-esperance
-     :name "ABC Esperance" :carrier abc :id "localesperance"
-     :key "LOCAL_ESPERANCE" :l2 "2038257/localesperance/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Esperance" :id "localesperance"
+     :key "LOCAL_ESPERANCE"
+     :l2 "2038257/localesperance/master.m3u8")
     (abc-goldfields
-     :name "ABC Goldfields" :carrier abc :id "localgoldfields"
-     :key "LOCAL_GOLDFIELDS" :l2 "2038335/localkalgoorlie/masterhq.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Goldfields" :id "localgoldfields"
+     :key "LOCAL_GOLDFIELDS"
+     :l2 "2038335/localkalgoorlie/masterhq.m3u8")
     (abc-great-southern
-     :name "ABC Great Southern" :carrier abc :id "localgreatsouthern"
-     :key "LOCAL_GREATSOUTHERN" :l2 "2038250/localgreatsouthern/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Great Southern" :id "localgreatsouthern"
+     :key "LOCAL_GREATSOUTHERN"
+     :l2 "2038250/localgreatsouthern/master.m3u8")
     (abc-kimberley
-     :name "ABC Kimberley" :carrier abc :id "localkimberley"
-     :key "LOCAL_KIMBERLEY" :l2 "2038325/localkimberley/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Kimberley" :id "localkimberley"
+     :key "LOCAL_KIMBERLEY"
+     :l2 "2038325/localkimberley/master.m3u8")
     (abc-midwest-and-wheatbelt
-     :name "ABC Midwest & Wheatbelt" :carrier abc :id "localmidwestwheatbelt"
-     :key "LOCAL_MIDWESTWHEATBELT" :l2 "2038256/localwheatbelt/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Midwest & Wheatbelt" :id "localmidwestwheatbelt"
+     :key "LOCAL_MIDWESTWHEATBELT"
+     :l2 "2038256/localwheatbelt/master.m3u8")
     (abc-pilbara
-     :name "ABC Pilbara" :carrier abc :id "localpilbara"
-     :key "LOCAL_PILBARA" :l2 "2038334/localkarratha/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Pilbara" :id "localpilbara"
+     :key "LOCAL_NORTHWESTWA"
+     :l2 "2109412/localkarratha/master.m3u8")
     (abc-south-west
-     :name "ABC South West" :carrier abc :id "localsouthwestwa"
-     :key "LOCAL_SOUTHWESTWA" :l2 "localbunbury/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC South West" :id "localsouthwestwa"
+     :key "LOCAL_SOUTHWESTWA"
+     :l2 "localbunbury/master.m3u8")
     (abc-news-radio
-     :name "ABC News Radio" :carrier abc :id "newsradio"
-     :key "NEWS" :l2 "2038334/newsradio/master.m3u8"
+     :name "ABC News Radio" :id "newsradio"
+     :key "NEWS"
+     :l2 "2038334/newsradio/master.m3u8"
      :processor radio-f--abc-news-processor)
     (abc-national-nsw
-     :name "ABC Radio National" :carrier abc :id "rnnsw"
-     :key "RN_NSW" :l2 "2109448/rnnsw/master.m3u8"
+     :name "ABC Radio National" :id "rnnsw"
+     :key "RN_NSW"
+     :l2 "2109448/rnnsw/master.m3u8"
      :processor radio-f--abc-news-processor)
     (abc-national-nt
-     :name "ABC Radio National NT" :carrier abc :id "rnnt"
-     :key "RN_NT" :l2 "2109449/rnnt/master.m3u8"
+     :name "ABC Radio National NT" :id "rnnt"
+     :key "RN_NT"
+     :l2 "2109449/rnnt/master.m3u8"
      :processor radio-f--abc-news-processor)
     (abc-national-qld
-     :name "ABC Radio National QLD" :carrier abc :id "rnqld"
-     :key "RN_QLD" :l2 "2109450/rnnsw/master.m3u8"
+     :name "ABC Radio National QLD" :id "rnqld"
+     :key "RN_QLD"
+     :l2 "2109450/rnnsw/master.m3u8"
      :processor radio-f--abc-news-processor)
     (abc-national-sa
-     :name "ABC Radio National SA" :carrier abc :id "rnsa"
-     :key "RN_SA" :l2 "2109451/rnnsw/master.m3u8"
+     :name "ABC Radio National SA" :id "rnsa"
+     :key "RN_SA"
+     :l2 "2109451/rnnsw/master.m3u8"
      :processor radio-f--abc-news-processor)
+    (abc-national-wa
+     :name "ABC Radio National WA" :id "rnnsw"
+     :key "RN_NSW"
+     :l2 "2109454/rnnsw/master.m3u8")
     ;; Tasmania and Victoria are presumably at the following URIs, but
     ;; as both point to the New South Wales stream, they're commented
     ;; out.  Will leave these here if they do show up in the future.
     ;; (abc-national-tas
-    ;;  :name "ABC Radio National Tasmania" :carrier abc :id "rntas"
+    ;;  :name "ABC Radio National Tasmania" :id "rntas"
     ;;  :key "RN_TAS" :l2 "2109452/rntas/master.m3u8"
     ;;  :processor radio-f--abc-news-processor)
     ;; (abc-national-vic
-    ;;  :name "ABC Radio National VIC" :carrier abc :id "rnvic"
+    ;;  :name "ABC Radio National VIC" :id "rnvic"
     ;;  :key "RN_VIC" :l2 "2109453/rnnsw/master.m3u8"
     ;;  :processor radio-f--abc-news-processor)
-    (abc-national-wa
-     :name "ABC Radio National WA" :carrier abc :id "rnnsw"
-     :key "RN_NSW" :l2 "2109454/rnnsw/master.m3u8"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+    ;;
     ;; Same as Radio National, but no L2 stream numbering gap.
     ;; Maybe there really isn't a Tasmania or Victoria National stream?
-    ;; Dunno.  Anyway, these carriers have track info, so we using
+    ;; Dunno.  Anyway, these carriers have track info, so we will use
     ;; different endpoints and different processors.
     (abc-classic-nsw
-     :name "ABC Classic NSW" :carrier abc :id "classicnsw" :city "Sydney"
-     :track-key "CLASSIC" :key "CLASSIC" :l2 "2108547/classicfmnsw/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor)
+     :name "ABC Classic NSW" :id "classicnsw" :city "Sydney"
+     :track-key "CLASSIC" :key "CLASSIC"
+     :l2 "2108547/classicfmnsw/master.m3u8"
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor)
     (abc-classic-nt
-     :name "ABC Classic NT" :carrier abc :id "classicnt" :city "Darwin"
-     :track-key "CLASSIC" :key "CLASSIC_DARWIN" :l2 "2108548/classicnt/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor)
+     :name "ABC Classic NT" :id "classicnt" :city "Darwin"
+     :track-key "CLASSIC" :key "CLASSIC_DARWIN"
+     :l2 "2108548/classicnt/master.m3u8"
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor)
     (abc-classic-qld
-     :name "ABC Classic QLD" :carrier abc :id "classicqld" :city "Brisbane"
+     :name "ABC Classic QLD" :id "classicqld" :city "Brisbane"
      :track-key "CLASSIC" :key "CLASSIC_BRISBANE"
-     :l2 "2108549/classicfmqld/master.m3u8" :api radio-f--abc-station-api-url
+     :l2 "2108549/classicfmqld/master.m3u8"
      :processor radio-f--abc-processor)
     (abc-classic-sa
-     :name "ABC Classic SA" :carrier abc :id "classicsa" :city "Adelaide"
+     :name "ABC Classic SA" :id "classicsa" :city "Adelaide"
      :track-key "CLASSIC" :key "CLASSIC_ADELAIDE"
-     :l2 "2108550/classicfmsa/master.m3u8" :api radio-f--abc-station-api-url
+     :l2 "2108550/classicfmsa/master.m3u8"
      :processor radio-f--abc-processor)
     (abc-classic-wa
-     :name "ABC Classic WA" :carrier abc :id "classicwa" :city "Perth"
-     :track-key "CLASSIC" :key "CLASSIC_PERTH" :l2 "2108551/classicfmwa/master.m3u8"
-     :api radio-f--abc-station-api-url :processor radio-f--abc-processor)
-    ;; Single Classic 2 and Jazz streams for all Australia.
+     :name "ABC Classic WA" :id "classicwa" :city "Perth"
+     :track-key "CLASSIC" :key "CLASSIC_PERTH"
+     :l2 "2108551/classicfmwa/master.m3u8")
     (abc-classic-2
-     :name "ABC Classic 2" :carrier abc :id "classic2" :key "CLASSIC2"
-     :l2 "2038317/classic2/index.m3u8?source=web"
-     :api radio-f--abc-station-api-url
-     :processor radio-f--abc-processor)
+     :name "ABC Classic 2" :id "classic2" :key "CLASSIC2"
+     :l2 "2038317/classic2/index.m3u8?source=web")
     (abc-jazz
-     :name "ABC Jazz" :carrier abc :id "abcjazz" :key "JAZZ" :track-key "JAZZ"
-     :l2 "2108543/abcjazz/master.m3u8" :api radio-f--abc-track-api-url
-     :processor radio-f--abc-track-processor :visual "assets/abc/abc-jazz.jpg")
-    ;; Same as Classic.
+     :name "ABC Jazz" :id "abcjazz" :key "JAZZ" :track-key "JAZZ"
+     :l2 "2108543/abcjazz/master.m3u8"
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
+     :visual "assets/abc/abc-jazz.jpg")
     (abc-triplej-nsw
-     :name "ABC Triple J NSW" :carrier abc :id "triplejnsw" :city "Sydney"
+     :name "ABC Triple J NSW" :id "triplejnsw" :city "Sydney"
      :key "TRIPLEJ" :track-key "TRIPLEJ" :l2 "2109456/triplejnsw/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-triplej.png")
     (abc-triplej-nt
-     :name "ABC Triple J NT" :carrier abc :id "triplejnt" :city "Darwin"
+     :name "ABC Triple J NT" :id "triplejnt" :city "Darwin"
      :track-key "TRIPLEJ" :key "TRIPLEJ_DARWIN"
-     :l2 "2109457/triplejnt/master.m3u8" :api radio-f--abc-track-api-url
+     :l2 "2109457/triplejnt/master.m3u8"
+     :api radio-f--abc-track-api-url
      :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-triplej.png")
     (abc-triplej-qld
-     :name "ABC Triple J QLD" :carrier abc :id "triplejqld"
+     :name "ABC Triple J QLD" :id "triplejqld"
      :city "Brisbane" :track-key "TRIPLEJ" :key "TRIPLEJ_BRISBANE"
      :l2 "2109458/triplejqld/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-triplej.png")
     (abc-triplej-sa
-     :name "ABC Triple J SA" :carrier abc :id "triplejsa"
+     :name "ABC Triple J SA" :id "triplejsa"
      :city "Adelaide" :track-key "TRIPLEJ" :key "TRIPLEJ_ADELAIDE"
      :l2 "2109459/triplejsa/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-triplej.png")
     (abc-triplej-wa
-     :name "ABC Triple J WA" :carrier abc :id "triplejwa"
+     :name "ABC Triple J WA" :id "triplejwa"
      :city "Perth" :track-key "TRIPLEJ" :key "TRIPLEJ_PERTH"
      :l2 "2109461/triplejwa/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-triplej.png")
     (abc-triplej-hottest
-     :name "ABC Triple J Hottest" :carrier abc :id "triplejhottest"
+     :name "ABC Triple J Hottest" :id "triplejhottest"
      :key "H100" :l2 "2109455/triplejhottest/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor)
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor)
     (abc-unearthed
-     :name "ABC Unearthed" :carrier abc :id "triplejunearthed"
+     :name "ABC Unearthed" :id "triplejunearthed"
      :key "UNEARTHED" :l2 "2109460/triplejunearthed/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor)
-    ;; Same as Triple J.
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor)
     (abc-doublej-nsw
-     :name "ABC Double J NSW" :carrier abc :id "doublejnsw"
+     :name "ABC Double J NSW" :id "doublejnsw"
      :city "Sydney" :track-key "DOUBLEJ" :key "DOUBLEJ"
      :l2 "2108567/doublejnsw/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-doublej.jpg")
     (abc-doublej-nt
-     :name "ABC Double J NT" :carrier abc :id "doublejnt"
+     :name "ABC Double J NT" :id "doublejnt"
      :city "Darwin" :track-key "DOUBLEJ" :key "DOUBLEJ_DARWIN"
      :l2 "2108580/doublejnt/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-doublej.jpg")
     (abc-doublej-qld
-     :name "ABC Double J QLD" :carrier abc :id "doublejqld"
+     :name "ABC Double J QLD" :id "doublejqld"
      :city "Brisbane" :track-key "DOUBLEJ" :key "DOUBLEJ_BRISBANE"
      :l2 "2108586/doubleqld/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-doublej.jpg")
     (abc-doublej-sa
-     :name "ABC Double J SA" :carrier abc :id "doublejsa"
+     :name "ABC Double J SA" :id "doublejsa"
      :city "Adelaide" :track-key "DOUBLEJ" :key "DOUBLEJ_ADELAIDE"
      :l2 "2108587/doublejsa/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-doublej.jpg")
     (abc-doublej-wa
-     :name "ABC Double J WA" :carrier abc :id "doublejwa"
+     :name "ABC Double J WA" :id "doublejwa"
      :city "Perth" :track-key "DOUBLEJ" :key "DOUBLEJ_PERTH"
      :l2 "2108592/doublejwa/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-doublej.jpg")
     (abc-radio-australia
-     :name "ABC Radio Australia" :carrier abc :id "ramulti"
+     :name "ABC Radio Australia" :id "ramulti"
      :key "RA_ML" :l2 "2109446/ramulti/master.m3u8"
-     :api radio-f--abc-station-api-url :processor radio-f--abc-processor)
+     :api radio-f--abc-station-api-url
+     :processor radio-f--abc-processor)
     (abc-kids
-     :name "ABC Kids Listen" :carrier abc :id "abckids" :city "Sydney"
+     :name "ABC Kids Listen" :id "abckids" :city "Sydney"
      :key "KIDSLISTEN" :track-key "KIDSLISTEN"
      :l2 "20001634/abckidsnsw/master.m3u8"
-     :api radio-f--abc-track-api-url :processor radio-f--abc-track-processor
+     :api radio-f--abc-track-api-url
+     :processor radio-f--abc-track-processor
      :visual "assets/abc/abc-kids-listen.jpg"))
-  "Input data used by the URL templates to retrieve metadata, stream types, and web
-links for the presentation views.")
+  "Station-specific metadata for the ABC carrier.")
 
 
 ;; == API URLS ==========
 
-(defconst radio-f--abc-station-api-url
+(defconst radio-f--abc-api-url
   "https://www.abc.net.au/core-next/api/epgNowPlaying/<<key>>/now?imageRatio=1x1"
   "Recipe used to retrieve JSON program data from the ABC.")
 
@@ -478,14 +457,14 @@ links for the presentation views.")
 ;; == STREAM URLS =======
 
 ;; Redirects to the Level Two stream.
-(defconst radio-f--abc-stream-level-one
+(defconst radio-f--abc-l1-stream
   "https://streaming.abc-cdn.net.au/audio/hls/<<id>>.m3u8?source=web"
   "Template for ABC Level One audio stream playback.")
 
 ;; This is the actual URL for the Level One stream.
 ;; Listed here for redundancy if the URL for the Level One stream
 ;; is down.
-(defconst radio-f--abc-stream-level-two
+(defconst radio-f--abc-l2-stream
   "https://mediaserviceslive.akamaized.net/hls/live/<<l2>>"
   "Template for ABC Level Two audio stream playback.")
 
@@ -503,7 +482,6 @@ links for the presentation views.")
          (api (plist-get station :api)))
     (setq radio-f--abc-api-url
           (symbol-value api))))
-
 
 
 ;; == PROCESSORS ================================

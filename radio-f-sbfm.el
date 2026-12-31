@@ -34,9 +34,19 @@
 
 ;;; Code:
 
-(defconst radio-f--sbfm-level-one
-  "https://shonanbeachfm.out.airtime.pro:8000/shonanbeachfm_a"
-    "Template used to a level one stream for playback.")
+(defconst radio-f--sbfm-carrier
+  '(:carrier sbfm
+    :api radio-f--sbfm-api-url
+    :l1-stream radio-f--l1-stream
+    :www radio-f-sbfm-www-url
+    :processor radio-f--sbfm-processor
+    :timer 30)
+  "Metadata for the SBFM carrier.")
+
+(defconst radio-f--sbfm-stations
+  '((sbfm
+     :name "Shonan Beach FM 78.9"))
+  "Station-specific metadata for SBFM.")
 
 (defconst radio-f--sbfm-api-url
   "https://www.beachfm.co.jp/wp-content/uploads/now_play.json"
@@ -46,20 +56,13 @@
   "https://www.beachfm.co.jp/"
   "Template used to return a station's URL on the Shonan Beach FM web site.")
 
-(defconst radio-f--sbfm-streams
-  `((One      . ,radio-f--sbfm-level-one)
-    (default  . ,radio-f--sbfm-level-one))
-  "Audio stream templates provided by Shonan Beach FM.")
-
-(defconst radio-f--sbfm-stations
-  '((sbfm
-     :name "Shonan Beach FM 78.9" :carrier sbfm :metadata sbfm
-     :processor radio-f--sbfm-processor))
-  "Input data used by the URL templates to retrieve metadata, stream types, and web
-links for the presentation views.")
+(defconst radio-f--sbfm-l1-stream
+  "https://shonanbeachfm.out.airtime.pro:8000/shonanbeachfm_a"
+    "Template used to a level one stream for playback.")
 
 (defun radio-f--sbfm-processor (data station)
   (let* ((name (plist-get station :name))
+         (timer (plist-get station :timer))
          (now data))
     `((name       . ,name)
       (artist     . ,(cdr (assoc "aartist" now)))
@@ -68,6 +71,7 @@ links for the presentation views.")
                              (date-to-time (cdr (assoc "datetime" now))))))
       (end        . ,(floor (float-time
                              (date-to-time (cdr (assoc "datetime" now))))))
+      (timer      . ,timer)
       (item-id
        (secure-hash
         'sha3-224

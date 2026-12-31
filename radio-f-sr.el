@@ -33,44 +33,35 @@
 
 ;; == STATION PLIST =====
 
+(defconst radio-f--sr-carrier
+  '(:carrier sr
+    :api radio-f--sr-api-url
+    :l1-stream radio-f--sr-l1-stream
+    :l2-stream radio-f--sr-l2-stream
+    :www radio-f--sr-www-url
+    :processor radio-f--sr-processor
+    :timer 30)
+"Metadata for the SR carrier.")
+
 (defconst radio-f--sr-stations
   '((sr1
-     :name "SR1" :carrier sr :id "sr1" :bitrate "128"
-     :publisher "a356f04cfb71fa39" :livestream "cdfb629e6d74d6b9"
-     :api radio-f--sr-ard-radio-api-url
-     :processor radio-f--sr-ard-radio-processor
-     :l1-stream radio-f--sr-radio-stream-level-one
-     :l2-stream radio-f--sr-radio-stream-level-one)
+     :name "SR1" :id "sr1"
+     :publisher "a356f04cfb71fa39" :livestream "cdfb629e6d74d6b9")
     (sr2-kultur
-     :name "SR2 Kultur" :carrier sr :id "sr2" :bitrate "256"
-     :publisher "6447d270014fa18c" :livestream "52bf2bc463ac2d9e"
-     :api radio-f--sr-ard-radio-api-url
-     :processor radio-f--sr-ard-radio-processor
-     :l1-stream radio-f--sr-radio-stream-level-one
-     :l2-stream radio-f--sr-radio-stream-level-one)
+     :name "SR2 Kultur" :id "sr2"
+     :publisher "6447d270014fa18c" :livestream "52bf2bc463ac2d9e")
     (sr3
-     :name "SR3" :carrier sr :id "sr3" :bitrate "128"
-     :publisher "26b7339ba8a5971f" :livestream "5e122c7ec0fff216"
-     :api radio-f--sr-ard-radio-api-url
-     :processor radio-f--sr-ard-radio-processor
-     :l1-stream radio-f--sr-radio-stream-level-one
-     :l2-stream radio-f--sr-radio-stream-level-one)
+     :name "SR3" :id "sr3"
+     :publisher "26b7339ba8a5971f" :livestream "5e122c7ec0fff216")
     (sr-antenne-saar
-     :name "SR AntenneSaar" :carrier sr :id "antennesaar" :bitrate "128"
-     :publisher "e1f0ae128d06d731" :livestream "04614d75c1e32de8"
-     :api radio-f--sr-ard-radio-api-url
-     :processor radio-f--sr-ard-radio-processor
-     :l1-stream radio-f--sr-radio-stream-level-one
-     :l2-stream radio-f--sr-radio-stream-level-one)
+     :name "SR AntenneSaar" :id "antennesaar"
+     :publisher "e1f0ae128d06d731" :livestream "04614d75c1e32de8")
     (sr-dasding
-     :name "DASDING vom SR" :carrier sr :id "ud" :bitrate "128" :l1 "dasding"
+     :name "DASDING vom SR" :id "ud"
      :publisher "8b44e3ee32398edd" :livestream "639c5e8d1e3fdbca"
-     :api radio-f--sr-ard-radio-api-url
-     :processor radio-f--sr-ard-radio-processor
-     :l1-stream radio-f--sr-dasding-radio-stream-level-one
-     :l2-stream radio-f--sr-radio-stream-level-one))
-  "Input data used by the URL templates to retrieve metadata, stream types,
-and web links for the presentation views.")
+     :l1-stream radio-f--sr-dasding-l1-stream
+     :l2-stream nil))
+  "Station-specific metadata for the SR carrier.")
 
 
 ;; == API URLS ==========
@@ -80,64 +71,37 @@ and web links for the presentation views.")
   "URL providing JSON metadata for all SR stations.  Used for
 development purposes.")
 
-(defconst radio-f--sr-ard-radio-api-url
+(defconst radio-f--sr-api-url
   "https://programm-api.ard.de/radio/api/channel/urn:ard:permanent-livestream:<<livestream>>?pastHours=0.2"
   "Template to retrieve metadata from all supported carriers through
 the ARD Audiothek API.")
 
 (defconst radio-f--sr-www-url
-  "https://www1.sr.de/radio/<<sr-id>>/index.html"
+  "https://www.sr.de/sr/<<id>>/index.html"
   "URL template for SWR station home pages.")
+
 
 ;; == STREAM URLS =======
 
-(defconst radio-f--sr-radio-stream-level-one ;; MP3, 128kbps
+(defconst radio-f--sr-l1-stream ;; MP3, 128kbps
   "http://streaming01.sr-online.de/<<id>>_2.m3u"
   "Template used to return a Level One audio stream for playback.")
 
-(defconst radio-f--sr-radio-stream-level-two ;; MP3, 56kbps
-    "http://streaming01.sr-online.de/<<id>>_1.m3u"
-    "Template used to return a Level One audio stream for playback.")
+(defconst radio-f--sr-l2-stream ;; MP3, 56kbps
+  "http://streaming01.sr-online.de/<<id>>_1.m3u"
+  "Template used to return a Level Two audio stream for playback.")
 
-(defconst radio-f--sr-dasding-radio-stream-level-one
-  "https://sr-radio.ard-mcdn.de/sr/radio/<<l1>>/hls/master.m3u8"
-    "Template used to return a Level One audio stream for playback.")
-
-;; == HELPER FUNCTIONS ==========================
-
-(defun radio-f--set-sr-api-url ()
-  (let* ((station (radio-f--get-current-station-data))
-         (api (plist-get station :api)))
-    (setq radio-f--sr-api-url
-          (symbol-value api))))
-
-(defun radio-f--set-sr-stream-level-one ()
-  (let* ((station (radio-f--get-current-station-data))
-         (l1-stream (plist-get station :l1-stream)))
-    (setq radio-f--sr-level-one
-          (symbol-value l1-stream))))
-
-(defun radio-f--set-sr-stream-level-two ()
-  (let* ((station (radio-f--get-current-station-data))
-         (l2-stream (plist-get station :l2-stream)))
-    (setq radio-f--sr-level-two
-          (symbol-value l2-stream))))
-
-
-;; == STREAM LEVELS =====
-
-(defvar radio-f--sr-streams
-  `((One     . radio-f--set-sr-stream-level-one)
-    (Two     . radio-f--set-sr-stream-level-two)
-    (default . radio-f--set-sr-stream-level-one))
-  "Audio stream templates provided by Rundfunk.")
+(defconst radio-f--sr-dasding-l1-stream
+  "https://sr-radio.ard-mcdn.de/sr/radio/dasding/hls/master.m3u8"
+  "Template used to return a Level One audio stream for playback.")
 
 
 ;; == PROCESSORS ================================
 
-(defun radio-f--sr-ard-radio-processor (data station)
+(defun radio-f--sr-processor (data station)
   "Process SR JSON DATA provided by ARD Audiothek for STATION."
   (let* ((name (plist-get station :name))
+         (timer (plist-get station :timer))
          (root (cdr (assoc "events" data)))
          (now (aref root 0))
          (image (cdr (assoc "image" now)))
@@ -164,6 +128,7 @@ the ARD Audiothek API.")
       (title      . ,title)
       (start      . ,start)
       (end        . ,end)
+      (timer      . ,timer)
       (visual-url . ,visual-url))))
 
 (provide 'radio-f-sr)
