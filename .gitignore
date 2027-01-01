@@ -6,6 +6,7 @@
 
 # dirs
 dev/
+img/
 info/
 md/
 old/
@@ -45,7 +46,7 @@ old/
 # Emacs files
 *.elc
 *.eln
-# Testing and dev modules are entitled *.elisp
+# Testing and dev modules are titled *.elisp
 *.elisp
 # Or *.lisp. Like I said, I'm a slob.
 *.lisp

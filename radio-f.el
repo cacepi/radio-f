@@ -282,7 +282,7 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 ;; == Station/stream control ======
 
 (defconst radio-f-carriers
-  '(radio-france abc bbc br bremen cbc dlr err hr lrt mdr ndr orf pbs rai rbb rc rnz rtbf rte ruv sbfm sr swr ssr yle)
+  '(radio-france abc bbc br bremen cbc dlr err hr lrt mdr ndr orf pbs rai rbb rc rnz rtbf rte ruv sbfm sr swr yle)
   "List of carriers that provide stations to Radio F.")
 
 (defvar radio-f--current-station nil
