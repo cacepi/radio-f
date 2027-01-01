@@ -24,7 +24,7 @@
 
 ;;; Commentary:
 ;;
-;; Radio Canada plugin for Radio F: 22 stations.
+;; Radio Canada plugin for Radio F: 46 stations.
 ;;
 ;; The following countries are region locked to Canada, so I can't retrieve their
 ;; stream URLs:

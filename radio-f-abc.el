@@ -24,7 +24,7 @@
 
 ;;; Commentary:
 ;;
-;; ABC (Australia) Plugin for Radio F. 79 stations.
+;; ABC (Australia) Plugin for Radio F. 78 stations.
 ;;
 ;; The JSON for ABC includes the key `isAustralian,' which is true if the artist
 ;; is from Australia.  As an American, I can admire the patriotism.
@@ -92,7 +92,7 @@
      :key "LOCAL_NESCASTLE"
      :l2 "2038306/localnewcastle/masterhq.m3u8")
     (abc-north-coast
-     :name "ABC Nort Coast" :id "localnorthcoast"
+     :name "ABC North Coast" :id "localnorthcoast"
      :key "LOCAL_NORTHCOAST"
      :l2 "2038170/localnorthcoast/master.m3u8")
     (abc-riverina
@@ -143,7 +143,7 @@
      :name "ABC Goulburn Murray" :id "localgoulburnmurray"
      :key "LOCAL_GOULBURNMURRAY"
      :l2 "2038326/localwodonga/master.m3u8")
-    (abc-mildura-swan-hil
+    (abc-mildura-swan-hill
      :name "ABC Mildura-Swan Hill" :id "localmilduraswanhill"
      :key "LOCAL_MILDURASWANHILL"
      :l2 "2038265/localmilduraswanhill/master.m3u8")
@@ -212,7 +212,7 @@
      :key "LOCAL_NORTHWESTQLD"
      :l2 "2038331/locallongreach/master.m3u8")
     (abc-southern-queensland
-     :name "ABC Soutern Queensland" :id "localsouthernqld"
+     :name "ABC Southern Queensland" :id "localsouthernqld"
      :key "LOCAL_SOUTHERNQLD"
      :l2 "2038328/localtoowoomba/master.m3u8")
     (abc-sunshine-coast

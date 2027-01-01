@@ -77,7 +77,7 @@
      :key "69e8ac16-4327-4af4-b873-fd5cd6e895a7" :urn "srf"
      :l3 "srf1" :www radio-f--srf-www-url :web "radio-srf-1")
     (srf-2-kultur
-     :name "SRF 1" :id "20002157/srf2" :meta srf
+     :name "SRF 2 Kultur" :id "20002157/srf2" :meta srf
      :key "c8537421-c9c5-4461-9c9c-c15816458b46" :urn "srf"
      :l3 "srf2" :www radio-f--srf-www-url :web "radio-srf-2")
     (srf-3

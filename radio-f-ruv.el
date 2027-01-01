@@ -44,15 +44,15 @@
   '((ruv-ras1
      :name "RUV RÁS 1" :id "ras1"
      :l1-stream radio-f--ruv-ras1-l1-stream
-     :visual "assets/ruv/ras1.png")
+     :visual "assets/ruv/ruv-ras1.webp")
     (ruv-ras2
      :name "RUV RÁS 2" :id "ras2"
      :l1-stream radio-f--ruv-ras2-l1-stream
-     :visual "assets/ruv/ras2.jpg")
+     :visual "assets/ruv/ruv-ras2.webp")
     (ruv-rondo
      :name "RUV RÁS RONDÓ" :id "rondo"
      :l1-stream radio-f--ruv-ras-rondo-l1-stream
-     :visual "assets/ruv/rondo.png"))
+     :visual "assets/ruv/ruv-rondo.webp"))
   "Station specific metadata for the RUV carrier.")
 
 
