@@ -27,7 +27,7 @@
 ;; Shonan Beach FM is a small, community owned Japanese station
 ;; in Kanagawa Prefecture.  Jazz format (thumbs up) with a
 ;; text-to-speech news reader.  As a small station, it has a
-;; "seat of the pants" feel to it that I just love.  I imagine
+;; seat-of-the-pants feel to it that I just love.  I imagine
 ;; pirate radio from a ship in the North Sea during the '60s
 ;; sounding like this.  Single mp3 stream.
 
@@ -38,7 +38,7 @@
   '(:native "Shonan Beach FM"
     :carrier sbfm
     :api radio-f--sbfm-api-url
-    :l1-stream radio-f--l1-stream
+    :l1-stream radio-f--sbfm-l1-stream
     :www radio-f-sbfm-www-url
     :processor radio-f--sbfm-processor
     :timer 30)

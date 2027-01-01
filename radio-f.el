@@ -282,7 +282,7 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
 ;; == Station/stream control ======
 
 (defconst radio-f-carriers
-  '(radio-france abc bbc br bremen cbc dlr err hr lrt mdr ndr orf pbs rai rbb rc rnz rtbf rte ruv sbfm sr swr yle)
+  '(radio-france abc bbc br bremen cbc dlr err hr lrt mdr ndr orf pbs rai rbb rc rnz rtbf rte ruv sbfm sr ssr swr yle)
   "List of carriers that provide stations to Radio F.")
 
 (defvar radio-f--current-station nil
@@ -1916,7 +1916,8 @@ the station played is governed by the custom variable
           (cdr
            (assoc
             (completing-read
-             "Select carrier: " carriers nil t)
+             "Select carrier: "
+             carriers nil t nil t nil nil)
             carriers)))
          (stations
           (seq-filter
@@ -1932,8 +1933,9 @@ the station played is governed by the custom variable
          (station
           (completing-read
            "Select station: "
-           names nil t)))
+           names nil t nil t nil nil)))
     (radio-f-change-to-any-station station)))
+
 
 ;;;###autoload
 (defun radio-f-change-station ()
@@ -1970,9 +1972,6 @@ STATION is any station from all carriers."
     (setq radio-f-view-style 'window
           radio-f-show-artwork nil
           radio-f-show-track-timeline nil))
-  ;; Try to keep the station order consistent by asking the
-  ;; reader to ignore completion history, but doesn't always
-  ;; succeed.  YMMV.
    (unless station
     (setq station
            (completing-read
