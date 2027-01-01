@@ -7,9 +7,10 @@
 ;; Created: Thu 30 Jul 26
 ;; Keywords: hypermedia, network, streaming, radio
 
+
 ;; This file is NOT part of Emacs.
 
-;; Copyright (C) 2026 Jason Martens.
+;; Copyright (C) 2026,2027 Jason Martens.
 ;;
 ;; This program is free software: you can redistribute it and/or modify
 ;; it under the terms of the GNU General Public License version 3, as
@@ -1848,8 +1849,6 @@ STATION is the desired station to play.  When called with no arguments,
 the station played is governed by the custom variable
 `radio-f-default-station'."
   (interactive)
-  ;; Load the preferred carriers before doing anything else.
-  ;; (radio-f--load-carriers)
   ;; Provide a good view setting for TUI Emacs.
   (unless (display-graphic-p)
     (setq radio-f-view-style 'window
@@ -1966,6 +1965,11 @@ the station played is governed by the custom variable
 
 STATION is any station from all carriers."
   (interactive)
+  ;; Provide a good view setting for TUI Emacs.
+  (unless (display-graphic-p)
+    (setq radio-f-view-style 'window
+          radio-f-show-artwork nil
+          radio-f-show-track-timeline nil))
   ;; Try to keep the station order consistent by asking the
   ;; reader to ignore completion history, but doesn't always
   ;; succeed.  YMMV.
@@ -2036,3 +2040,5 @@ remain hidden until the command `radio-f-toggle-view' displays the view."
 (radio-f--prune-error-log)
 
 (provide 'radio-f)
+
+;; radio-f.el ends here

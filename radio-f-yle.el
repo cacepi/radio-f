@@ -1,3 +1,4 @@
+;;; radio-f-yle.el --- YLE plugin for Radio F -*- lexical-binding: t; -*-
 
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
@@ -7,7 +8,7 @@
 ;; This file is NOT part of Emacs.
 
 
-;; Copyright (C) 2026 Jason Martens.
+;; Copyright (C) 2026,2027 Jason Martens.
 ;;
 ;; This program is free software: you can redistribute it and/or modify
 ;; it under the terms of the GNU General Public License version 3, as
@@ -218,3 +219,5 @@ links for the presentation views.")
       (visual-id . ,visual-id))))
 
 (provide 'radio-f-yle)
+
+;; radio-f-yle.el ends here
