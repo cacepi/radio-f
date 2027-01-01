@@ -44,7 +44,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--rne-carrier
-  '(:carrier rne
+  '(:native "Radio Nacional de España"
+    :carrier rne
     :l1-stream radio-f--rne-radio-l1-stream
     :l2-stream radio-f--rne-radio-l2-stream
     :api radio-f--rne-api-url

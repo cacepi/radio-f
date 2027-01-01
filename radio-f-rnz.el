@@ -32,7 +32,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--rnz-carrier
-  '(:carrier rnz
+  '(:native "Radio New Zealand"
+    :carrier rnz
     :api nil
     :www radio-f--rnz-www-url
     :l1-stream radio-f--rnz-l1-stream

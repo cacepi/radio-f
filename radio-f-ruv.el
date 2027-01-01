@@ -32,7 +32,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--ruv-carrier
-  '(:carrier ruv
+  '(:native "Ríkisútvarpið"
+    :carrier ruv
     :api nil
     :www radio-f--ruv-www-url
     :processor radio-f--ruv-processor

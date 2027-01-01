@@ -34,7 +34,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--rbb-carrier
-  '(:carrier rbb
+  '(:native "Rundfunk Berlin-Brandenburg"
+    :carrier rbb
     :api radio-f--rbb-api-url
     :processor radio-f--rbb-processor
     :l1-stream radio-f--rbb-l1-stream

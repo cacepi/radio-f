@@ -25,7 +25,7 @@
 
 ;;; Commentary:
 ;;
-;; WDR plugin for Radio F: 41 Stations.
+;; Westdeutscher Rundfunk plugin for Radio F: 41 Stations.
 ;;
 ;; Uses the ARD Audiothek API for JSON.
 
@@ -33,6 +33,8 @@
 ;;; Code:
 
 ;; == STATION PLIST =====
+
+;; Westdeutscher Rundfunk
 
 (defconst radio-f--wdr-stations
   '((wdrcosmo

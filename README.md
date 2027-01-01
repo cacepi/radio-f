@@ -63,7 +63,11 @@ This function is bound to `C-c f a` by default.
 
 <a id="play-default-station"></a> **`radio-f-play-default-station`**: Return to the [default station](#radio-f-default-station).
 
-This function is bound to `C-c f a` and `F7` by default.
+This function is bound to `C-c f h` and `F7` by default.
+
+<a id="select-station-by-carrier"></a> **`radio-f-select-station-by-carrier`**: A two-stage method to select a station, first by choosing the carrier, and then a station within that character.  Carriers are rendered in the carrier's official language to be easier for native speakers to locate their local carrier.
+
+This function is bound to `C-c f l` by default.
 
 **`radio-f-surprise-me`**: Play a random station chosen from all carriers.
 

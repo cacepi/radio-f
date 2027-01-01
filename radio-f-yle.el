@@ -1,4 +1,3 @@
-;;; radio-f-yle.el --- YLE plugin for Radio F -*- lexical-binding: t; -*-
 
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
@@ -39,7 +38,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--yle-carrier
-  '(:carrier yle
+  '(:native "Yleisradio Oy"
+    :carrier yle
     :api radio-f--yle-api-url
     :l1-stream radio-f--yle-l1-stream
     :l2-stream radio-f--yle-l2-stream
@@ -53,120 +53,120 @@
   '((yle-radio-1
      :name "Yle Radio 1" :id "yleradio1"
      :key "869" :l3 "YleRadio1"
-     :visual "assets/yle/yle-radio-1.png")
+     :visual "assets/yle/yle-radio-1.webp")
     (yle-radio-suomi
      :name "Yle Radio Suomi" :id "ylers"
      :key "871" :l3 "YleRS"
-     :visual "assets/yle/yle-radio-suomi.png")
+     :visual "assets/yle/yle-radio-suomi.webp")
     (yle-radio-suomi-hameenlinna
      :name "Yle Radio Suomi Hämeenlinna" :id "ylers-hml"
      :key "879" :l3 "YleHML"
-     :visual "assets/yle/yle-radio-suomi-hameenlinna.png")
+     :visual "assets/yle/yle-radio-suomi-hameenlinna.webp")
     (yle-radio-suomi-joensuu
      :name "Yle Radio Suomi Joensuu" :id "ylers-joensuu"
      :key "880" :l3 "YleJoensuu"
-     :visual "assets/yle/yle-radio-suomi-joensuu.png")
+     :visual "assets/yle/yle-radio-suomi-joensuu.webp")
     (yle-radio-suomi-jyvaskyla
      :name "Yle Radio Suomi Jyväskylä" :id "ylers-jkl"
      :key "881" :l3 "YleJKL"
-     :visual "assets/yle/yle-radio-suomi-jyvaskyla.png")
+     :visual "assets/yle/yle-radio-suomi-jyvaskyla.webp")
     (yle-radio-suomi-kajaani
      :name "Yle Radio Suomi Kajaani" :id "yle-kajaani"
      :key "882" :l3 "YleKajaani"
-     :visual "assets/yle/yle-radio-suomi-kajaani.png")
+     :visual "assets/yle/yle-radio-suomi-kajaani.webp")
     (yle-radio-suomi-kokkola
      :name "Yle Radio Suomi Kokkola" :id "ylers-kokkola"
      :key "884" :l3 "YleKokkola"
-     :visual "assets/yle/yle-radio-suomi-kokkola.png")
+     :visual "assets/yle/yle-radio-suomi-kokkola.webp")
     (yle-radio-suomi-kotka
      :name "Yle Radio Suomi Kotka" :id "ylers-kotka"
      :key "885" :l3 "YleKotka"
-     :visual "assets/yle/yle-radio-suomi-kotka.png")
+     :visual "assets/yle/yle-radio-suomi-kotka.webp")
     (yle-radio-suomi-kuopio
      :name "Yle Radio Suomi Kuopio" :id "ylers-kuopio"
      :key "886" :l3 "YleKuopio"
-     :visual "assets/yle/yle-radio-suomi-kuopio.png")
+     :visual "assets/yle/yle-radio-suomi-kuopio.webp")
     (yle-radio-suomi-lahti
      :name "Yle Radio Suomi Lahti" :id "yle-lahti"
      :key "887" :l3 "YleLahti"
-     :visual "assets/yle/yle-radio-suomi-lahti.png")
+     :visual "assets/yle/yle-radio-suomi-lahti.webp")
     (yle-radio-suomi-lappeenranta
      :name "Yle Radio Suomi Lappeenranta" :id "yle-lpr"
      :key "888" :l3 "YleLpr"
-     :visual "assets/yle/yle-radio-suomi-lappeenranta.png")
+     :visual "assets/yle/yle-radio-suomi-lappeenranta.webp")
     (yle-radio-suomi-mikkeli
      :name "Yle Radio Suomi Mikkeli" :id "yle-mikkeli"
      :key "889" :l3 "YleMikkeli"
-     :visual "assets/yle/yle-radio-suomi-mikkeli.png")
+     :visual "assets/yle/yle-radio-suomi-mikkeli.webp")
     (yle-radio-suomi-oulu
      :name "Yle Radio Suomi Oulu" :id "yle-oulu"
      :key "890" :l3 "YleOulu"
-     :visual "assets/yle/yle-radio-suomi-oulu.png")
+     :visual "assets/yle/yle-radio-suomi-oulu.webp")
     (yle-radio-suomi-pori
      :name "Yle Radio Suomi Pori" :id "yle-pori"
      :key "891" :l3 "YlePori"
-     :visual "assets/yle/yle-radio-suomi-pori.png")
+     :visual "assets/yle/yle-radio-suomi-pori.webp")
     (yle-radio-suomi-rovaniemi
      :name "Yle Radio Suomi Rovaniemi" :id "yle-rovaniemi"
      :key "892" :l3 "YleRovaniemi"
-     :visual "assets/yle/yle-radio-suomi-rovaniemi.png")
+     :visual "assets/yle/yle-radio-suomi-rovaniemi.webp")
     (yle-radio-suomi-seinajoki
      :name "Yle Radio Suomi Seinäjoki" :id "yle-skl"
      :key "900" :l3 "YleSeinajoki"
-     :visual "assets/yle/yle-radio-suomi-seinajoki.png")
+     :visual "assets/yle/yle-radio-suomi-seinajoki.webp")
     (yle-radio-suomi-tampere
      :name "Yle Radio Suomi Tampere" :id "yle-tampere"
      :key "893" :l3 "YleTampere"
-     :visual "assets/yle/yle-radio-suomi-tampere.png")
+     :visual "assets/yle/yle-radio-suomi-tampere.webp")
     (yle-radio-suomi-turku
      :name "Yle Radio Suomi Turku" :id "yle-turku"
      :key "894" :l3 "YleTurku"
-     :visual "assets/yle/yle-radio-suomi-turku.png")
+     :visual "assets/yle/yle-radio-suomi-turku.webp")
     (yle-radio-suomi-vaasa
      :name "Yle Radio Suomi Vaasa" :id "yle-vaasa"
      :key "901" :l3 "YleVaasa"
-     :visual "assets/yle/yle-radio-suomi-vaasa.png")
+     :visual "assets/yle/yle-radio-suomi-vaasa.webp")
     (yle-ylex
      :name "Yle YleX" :id "ylex"
      :key "870" :l3 "YleX"
-     :visual "assets/yle/yle-ylex.png")
+     :visual "assets/yle/yle-ylex.webp")
     (yle-klassinen
      :name "Yle Klassinen" :id "yleklassinen"
      :key "872" :l3 "YleKlassinen"
-     :visual "assets/yle/yle-klassinen.jpg")
+     :visual "assets/yle/yle-klassinen.webp")
     (yle-x3m
      :name "Yle X3M" :id "ylex3m"
      :key "877" :l3 "YleX3M"
-     :visual "assets/yle/yle-x3m.png")
+     :visual "assets/yle/yle-x3m.webp")
     (yle-vega-helsinki
      :name "Yle VEGA Huvudstadsregionen" :id "ylevega"
      :key "878" :l3 "YleX3M"
-     :visual "assets/yle/yle-vega.png")
+     :visual "assets/yle/yle-vega.webp")
     (yle-vega-vastnyland
      :name "Yle VEGA Västnyland" :id "ylevega-vastnyland"
      :key "896" :l3 "YleX3M"
-     :visual "assets/yle/yle-vega.png")
+     :visual "assets/yle/yle-vega.webp")
     (yle-vega-alboland
      :name "Yle VEGA Ålboland" :id "ylevega-alboland"
      :key "898" :l3 "YleX3M"
-     :visual "assets/yle/yle-vega.png")
+     :visual "assets/yle/yle-vega.webp")
     (yle-vega-osterbotten
      :name "Yle VEGA Österbotten" :id "ylevega-osterbotten"
      :key "897" :l3 "YleX3M"
-     :visual "assets/yle/yle-vega.png")
+     :visual "assets/yle/yle-vega.webp")
     (yle-vega-ostnyland
      :name "Yle VEGA Östnyland" :id "ylevega-ostnyland"
      :key "895" :l3 "YleX3M"
-     :visual "assets/yle/yle-vega.png")
+     :visual "assets/yle/yle-vega.webp")
     (yle-sami
      :name "Yle Sämi" :id "ylesami" :key "899" :l3 "YleSami"
-     :visual "assets/yle/yle-sami-radio.png")
+     :visual "assets/yle/yle-sami-radio.webp")
     (yle-alands-radio-live
      :name "Ålands Radio Live"
      :l1-stream radio-f--yle-alands-l1-stream
      :l2-stream nil
      :l3-stream nil
-     :visual "assets/yle/alands-radio-live.png"))
+     :visual "assets/yle/alands-radio-live.webp"))
   "Input data used by the URL templates to retrieve metadata, stream types, and web
 links for the presentation views.")
 

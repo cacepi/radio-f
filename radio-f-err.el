@@ -44,7 +44,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--err-carrier
-  '(:carrier err
+  '(:native "Eesti Rahvusringhääling"
+    :carrier err
     :api radio-f--err-api-url
     :l1-stream radio-f--err-l1-stream
     :www radio-f--err-www-url

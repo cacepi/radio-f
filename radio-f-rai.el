@@ -41,7 +41,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--rai-carrier
-  '(:carrier rai
+  '(:native "Radiotelevisione italiana"
+    :carrier rai
     :api nil
     :l1-stream radio-f--rai-l1-stream
     :l2-stream radio-f--rai-l2-stream

@@ -32,14 +32,15 @@
 ;;; Code:
 
 (defconst radio-f--radio-france-carrier
-  '(:carrier radio-france
-     :api radio-f--radio-france-api-url
-     :l1-stream radio-f--radio-france-l1-stream
-     :l2-stream radio-f--radio-france-l2-stream
-     :l3-stream radio-f--radio-france-l3-stream
-     :www radio-f--radio-france-www-url
-     :processor radio-f--radio-france-processor
-     :timer 20)
+  '(:native "Radio France"
+    :carrier radio-france
+    :api radio-f--radio-france-api-url
+    :l1-stream radio-f--radio-france-l1-stream
+    :l2-stream radio-f--radio-france-l2-stream
+    :l3-stream radio-f--radio-france-l3-stream
+    :www radio-f--radio-france-www-url
+    :processor radio-f--radio-france-processor
+    :timer 20)
   "Carrier metadata for Radio France.")
 
 (defconst radio-f--radio-france-stations

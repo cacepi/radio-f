@@ -35,7 +35,8 @@
 ;;; Code:
 
 (defconst radio-f--sbfm-carrier
-  '(:carrier sbfm
+  '(:native "Shonan Beach FM"
+    :carrier sbfm
     :api radio-f--sbfm-api-url
     :l1-stream radio-f--l1-stream
     :www radio-f-sbfm-www-url

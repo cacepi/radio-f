@@ -47,7 +47,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--rtbf-carrier
-  '(:carrier rtbf
+  '(:native "Radio-télévision belge de la Communauté française"
+    :carrier rtbf
     :api radio-f--rtbf-api-url
     :www radio-f--rtbf-www-url
     :processor radio-f--rtbf-processor

@@ -35,7 +35,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--hr-carrier
-  '(:carrier hr
+  '(:native "Hessischer Rundfunk"
+    :carrier hr
     :api radio-f--hr-api-url
     :l1-stream radio-f--hr-l1-stream
     :l2-stream radio-f--hr-l2-stream

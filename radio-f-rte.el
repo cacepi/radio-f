@@ -17,7 +17,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--rte-carrier
-  '(:carrier rte
+  '(:native "Raidió Teilifís Éireann"
+    :carrier rte
     :api radio-f--rte-api-url
     :www radio-f--rte-www-url
     :l1-stream radio-f--rte-l1-stream

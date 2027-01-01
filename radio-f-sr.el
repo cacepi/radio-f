@@ -34,7 +34,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--sr-carrier
-  '(:carrier sr
+  '(:native "Saarländischer Rundfunk"
+    :carrier sr
     :api radio-f--sr-api-url
     :l1-stream radio-f--sr-l1-stream
     :l2-stream radio-f--sr-l2-stream

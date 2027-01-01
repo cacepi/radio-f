@@ -35,7 +35,8 @@
 ;; == PLISTS ============
 
 (defconst radio-f--mdr-carrier
-  '(:carrier mdr
+  '(:native "Mitteldeutscher Rundfunk"
+    :carrier mdr
     :api radio-f--mdr-api-url
     :processor radio-f--mdr-processor
     :l1-stream radio-f--mdr-l1-stream

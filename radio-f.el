@@ -2,7 +2,7 @@
 
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
-;; Version: 3.13.2
+;; Version: 4.0
 ;; Package-Requires: ((emacs "30.1"))
 ;; Created: Thu 30 Jul 26
 ;; Keywords: hypermedia, network, streaming, radio
@@ -243,6 +243,7 @@ in both frame and window view."
   "C-c f a"   #'radio-f-change-to-any-station
   "C-c f c"   #'radio-f-change-station
   "C-c f h"   #'radio-f-play-default-station
+  "C-c f l"   #'radio-f-select-station-by-carrier
   "C-c f m"   #'radio-f-dark-mode
   "C-c f o"   #'radio-f-down
   "C-c f v"   #'radio-f-toggle-view
@@ -277,10 +278,10 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
      . radio-f--pspm-override-map)))
 
 
-;; == Variables for station/stream control ======
+;; == Station/stream control ======
 
 (defconst radio-f-carriers
-  '(radio-france abc bbc br bremen cbc err hr lrt mdr ndr orf pbs rai rbb rc rnz rtbf rte ruv sbfm sr swr yle)
+  '(radio-france abc bbc br bremen cbc dlr err hr lrt mdr ndr orf pbs rai rbb rc rnz rtbf rte ruv sbfm sr swr ssr yle)
   "List of carriers that provide stations to Radio F.")
 
 (defvar radio-f--current-station nil
@@ -292,35 +293,6 @@ so its scrolling function, `pixel-scroll-precision', is never called.  Ever."
     (file-name-directory
      (or load-file-name (buffer-file-name))))
     "Stores the full pathname for the Radio F package.")
-
-
-;; == Metadata system ===
-
-(defvar radio-f--player-process nil
-  "Tracks external player process.")
-
-(defvar radio-f--timer nil
-  "Timer for the polling interval.")
-
-(defvar radio-f--current-track-info nil
-  "Accepted metadata for the currently playing track.")
-
-(defvar radio-f--current-item-id nil
-  "Identifier for the currently accepted program or track.")
-
-(defun radio-f--carrier-properties (carrier)
-  "Return the property list for CARRIER."
-  (symbol-value
-   (intern (format "radio-f--%s-carrier" carrier))))
-
-(defun radio-f--merge-plists (carrier station)
-  "Merge CARRIER and STATION plists, favoring STATION properties."
-  (let ((result (copy-sequence carrier)))
-    (while station
-      (setq result (plist-put result
-                              (pop station)
-                              (pop station))))
-    result))
 
 (defun radio-f--stations ()
   "Return all stations with inherited carrier properties."
@@ -365,38 +337,35 @@ from the first carrier defined in `radio-f-carriers'."
        radio-f--current-station))
     (radio-f--stations))))
 
-(defun radio-f--get-station-page-template (station)
-  "Return the web page template for STATION."
-  (let ((function
-         (intern (format "radio-f--set-%s-www-url" station)))
-        (variable
-         (intern (format "radio-f--%s-www-url" station))))
-    (cond
-     ((fboundp function)
-      (funcall function))
-     ((boundp variable)
-      (symbol-value variable))
-     (t
-      (error "Radio F: No web page template for station %S"
-             station)))))
 
-(defun radio-f--get-stream-template (station)
-  "Return the stream template for STATION."
-  (let* ((level
-          (or radio-f--session-stream-level
-              radio-f-stream-level))
-         (key (intern (format ":%s-stream" level)))
-         (template
-          (or (plist-get station key)
-              (plist-get station :l1-stream)))
-         (template
-          (if (symbolp template)
-              (symbol-value template)
-            template)))
-    (unless (stringp template)
-      (error "Radio F: Invalid stream template %S for station %S"
-             template (plist-get station :name)))
-    template))
+;; == Metadata system ===========================
+
+(defvar radio-f--player-process nil
+  "Tracks external player process.")
+
+(defvar radio-f--timer nil
+  "Timer for the polling interval.")
+
+(defvar radio-f--current-track-info nil
+  "Accepted metadata for the currently playing track.")
+
+(defvar radio-f--current-item-id nil
+  "Identifier for the currently accepted program or track.")
+
+(defun radio-f--carrier-properties (carrier)
+  "Return the property list for CARRIER."
+  (symbol-value
+   (intern (format "radio-f--%s-carrier" carrier))))
+
+(defun radio-f--merge-plists (carrier station)
+  "Merge CARRIER and STATION plists, with STATION properties
+receiving priority."
+  (let ((result (copy-sequence carrier)))
+    (while station
+      (setq result (plist-put result
+                              (pop station)
+                              (pop station))))
+    result))
 
 (defun radio-f--resolve-value (value)
   "Resolve VALUE to a function result, variable value or literal."
@@ -426,6 +395,38 @@ from the first carrier defined in `radio-f-carriers'."
                t t url))))
     url))
 
+(defun radio-f--get-station-page-template (station)
+  "Return the web page template for STATION."
+  (let* ((www (plist-get station :www))
+         (template
+          (cond
+           ((null www) nil)
+           ((functionp www) (funcall www))
+           ((symbolp www) (symbol-value www))
+           (t www))))
+    (unless (stringp template)
+      (error "Radio F: Invalid web page template %S for station %S"
+             template (plist-get station :name)))
+    template))
+
+(defun radio-f--get-stream-template (station)
+  "Return the stream template for STATION."
+  (let* ((level
+          (or radio-f--session-stream-level
+              radio-f-stream-level))
+         (key (intern (format ":%s-stream" level)))
+         (template
+          (or (plist-get station key)
+              (plist-get station :l1-stream)))
+         (template
+          (if (symbolp template)
+              (symbol-value template)
+            template)))
+    (unless (stringp template)
+      (error "Radio F: Invalid stream template %S for station %S"
+             template (plist-get station :name)))
+    template))
+
 (defun radio-f--get-stream-url ()
   "Return the expanded stream URL for the current station."
   (let* ((station (radio-f--get-current-station-data))
@@ -445,7 +446,7 @@ from the first carrier defined in `radio-f-carriers'."
              api (plist-get station :name))))))
 
 (defun radio-f--start-metadata-timer ()
-  "Initialize metadata retrieval for the current station."
+  "Initialize metadata timer for the current station."
   (let* ((station (radio-f--get-current-station-data))
          (interval (plist-get station :timer)))
     (unless (or (null interval)
@@ -460,12 +461,12 @@ from the first carrier defined in `radio-f-carriers'."
               (run-at-time 0 interval #'radio-f--fetch-json))
       (radio-f--fetch-json))))
 
+
 ;; == Networking functions ======================
 
 (defun radio-f--fetch-json ()
-  "Fetch metadata JSON for the current station.
-If no metadata URL template exists, call the postmaster
-with nil."
+  "Fetch metadata JSON for the current station.  When no metadata URL
+template exists, call the postmaster with nil."
   (let* ((station (radio-f--get-current-station-data))
          (template (radio-f--get-api-template station)))
     (if (null template)
@@ -523,7 +524,7 @@ with nil."
          (end (alist-get 'end track-info))
          (visual-url (alist-get 'visual-url track-info)))
     ;; Don't call the views if "item-id" hasn't changed.
-    ;; Instead, Wait for a fetch to return fresh JSON.
+    ;; Wait for a fetch to return fresh JSON instead.
     (unless (equal item-id radio-f--current-item-id)
       (setq radio-f--current-item-id item-id
             radio-f--current-track-info
@@ -591,9 +592,9 @@ CALLBACK is called with two arguments: the image data and its MIME type."
 
 (defun radio-f--view-gatekeeper (image-data image-type)
   "Inspect the object returned from `radio-f--fetch-artwork' for image
-data. If present, the object is sent to `radio-f--stylize-artwork.'
-for further processing. If the object does not contain image data,
-locally provided artwork, if present, is used instead.
+data.  If present, the object is sent to `radio-f--stylize-artwork.'
+for further processing.  If the object does not contain image data,
+locally provided artwork, when present, is used instead.
 
 IMAGE-DATA and IMAGE-TYPE are generated by either the callback from
 `radio-f--fetch-artwork' or the locally provided artwork."
@@ -624,7 +625,7 @@ IMAGE-DATA and IMAGE-TYPE both come from the image returned
 by `radio-f--fetch-artwork'.
 
 The returned image's aspect ratio is preserved, with its height
-or width, whichever is higher, set to the value of the custom variable
+or width, whichever is greater, set to the value of the custom variable
 `radio-f-artwork-size'.  The border color is taken from the face
 `radio-f-regular'.
 
@@ -702,16 +703,15 @@ without the effect."
        :height height))))
 
 
-;; == View control ======
+;; == View control ==============================
 
 (defvar radio-f--view-visible-p t
   "Visibility of the default view.  Non-nil when the view should
 be visible.")
 
 (defun radio-f--generate-buffer-name ()
-  "Generate a buffer name for the current station.
-
-The same name is used for all views."
+  "Generate a buffer name for the current station.  The same name
+format is used for all views."
   (format "*Radio F: Now Playing on %s*"
           (or radio-f--current-station
               "Radio F")))
@@ -937,7 +937,7 @@ alist data from `radio-f--current-track-info', pass it to
       (kill-buffer buffer))))
 
 
-;; == Frame view ========
+;; == Frame view ================================
 
 (defvar radio-f--child-frame nil
   "Floating controller child frame.")
@@ -1041,7 +1041,7 @@ BUFFER name is generated dynamically by `radio-f--generate-buffer-name'."
     buffer)
 
 
-;; == Window view =======
+;; == Window view ===============================
 
 (defun radio-f--create-window-view (image)
   "Create Radio F's window view."
@@ -1094,7 +1094,7 @@ BUFFER name is generated dynamically by `radio-f--generate-buffer-name'."
     (radio-f--refresh-window-view-buffer)))
 
 
-;; == Inserts ===========
+;; == Inserts ===================================
 
 (defun radio-f--insert-track-info ()
   "Insert current station track metadata into the Radio F buffer."
@@ -1188,7 +1188,7 @@ BUFFER name is generated dynamically by `radio-f--generate-buffer-name'."
             'radio-f-track-timeline t)))))))
 
 
-;; == Track Timeline ======
+;; == Track Timeline ============================
 
 ;; Yes, the track timeline is disable by default.  this is by design.
 ;; See README.md for details.
@@ -1836,7 +1836,8 @@ in `radio-f--alist-buffer-name'."
                (list 'setq x value))
              vars)))
 
-;; == Public functions ==
+
+;; == Public functions ==========================
 
 ;;;###autoload
 (defun radio-f (&optional station)
@@ -1898,6 +1899,42 @@ the station played is governed by the custom variable
   (radio-f--clear-mpv-socket)
   (let ((message-log-max nil))
     (message "Radio F: Stopped.")))
+
+;;;###autoload
+(defun radio-f-select-station-by-carrier ()
+  "Select and play a station from a specific Radio F carrier."
+  (interactive)
+  (let* ((carriers
+          (mapcar
+           (lambda (carrier)
+             (cons
+              (plist-get
+               (radio-f--carrier-properties carrier)
+               :native)
+              carrier))
+           radio-f-carriers))
+         (carrier
+          (cdr
+           (assoc
+            (completing-read
+             "Select carrier: " carriers nil t)
+            carriers)))
+         (stations
+          (seq-filter
+           (lambda (station)
+             (eq (plist-get (cdr station) :carrier)
+                 carrier))
+           (radio-f--stations)))
+         (names
+          (mapcar
+           (lambda (station)
+             (plist-get (cdr station) :name))
+           stations))
+         (station
+          (completing-read
+           "Select station: "
+           names nil t)))
+    (radio-f-change-to-any-station station)))
 
 ;;;###autoload
 (defun radio-f-change-station ()
@@ -1985,7 +2022,7 @@ remain hidden until the command `radio-f-toggle-view' displays the view."
          (carrier
           (plist-get station :carrier))
          (template
-          (radio-f--get-station-page-template carrier)))
+          (radio-f--get-station-page-template station)))
     (browse-url
      (radio-f--expand-url template station))))
 

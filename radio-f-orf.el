@@ -32,7 +32,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--orf-carrier
-  '(:carrier orf
+  '(:native "Österreichischer Rundfunk"
+    :carrier orf
     :api radio-f--orf-api-url
     :l1-stream radio-f--orf-l1-stream
     :www radio-f--orf-www-url

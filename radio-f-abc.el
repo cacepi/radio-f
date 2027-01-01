@@ -44,7 +44,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--abc-carrier
-  '(:carrier abc
+  '(:native "Australian Broadcasting Corporation"
+    :carrier abc
     :api radio-f--abc-api-url
     :l1-stream radio-f--abc-l1-stream
     :l2-stream radio-f--abc-l2-stream

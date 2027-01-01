@@ -32,7 +32,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--cbc-carrier
-  '(:carrier cbc
+  '(:native "Canadian Broadcasting Corporation"
+    :carrier cbc
     :api radio-f--cbc-api-url
     :l1-stream radio-f--cbc-l1-stream
     :l2-stream radio-f--cbc-l2-stream

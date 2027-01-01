@@ -41,7 +41,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--rc-carrier
-  '(:carrier rc
+  '(:native "Radio Canada"
+    :carrier rc
     :api nil
     :l1-stream radio-f--rc-l1-stream
     :www radio-f--rc-www-url

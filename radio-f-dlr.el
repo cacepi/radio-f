@@ -40,34 +40,34 @@
 
 ;; == STATION PLIST =====
 
-;; (defconst radio-f--dlr-carrier
-;;   '((dlr
-;;      :carrier dlr
-;;      :processor radio-f--dlf-processor
-;;      :www radio-f--dlf-url
-;;      :timer 60))
-;;   "Main metadata plist for the DLR carrier.")
+(defconst radio-f--dlr-carrier
+  '(:native "Deutschlandradio"
+    :carrier dlr
+    :api radio-f--dlf-api-url
+    :processor radio-f--dlr-processor
+    :11-stream radio-f--dlr-l1-stream
+    :12-stream radio-f--dlr-l2-stream
+    :12-stream radio-f--dlr-l3-stream
+    :12-stream radio-f--dlr-l4-stream
+    :www radio-f--dlr-www-url
+    :timer 60)
+  "Main metadata plist for the DLR carrier.")
 
 (defconst radio-f--dlr-stations
   '((dlf
-     :name "Deutschlandfunk" :carrier dlr :metadata dlf :id "01"
+     :name "Deutschlandfunk" :metadata dlf :id "01"
      :tag "funk" :raw t
-     :api radio-f--dlf-api-url
-     :processor radio-f--dlf-processor
-     :www radio-f--dlf-www-url
      :visual "assets/dlr/dlf.png")
     (dlf-kultur
      :name "Deutschlandfunk Kultur" :carrier dlr :metadata dlf-kultur :id "02"
      :tag "funkkultur" :raw t
      :api radio-f--dlf-kultur-api-url
-     :processor radio-f--dlf-processor
-     :www radio-f--dlf-www-url
      :visual "assets/dlr/dlf-kultur.png")
     (dlf-nova
      :name "Deutschlandfunk Nova" :carrier dlr :metadata dlf-nova :id "03"
-     :tag "funknova" :api radio-f--dlf-nova-api-url
+     :tag "funknova"
+     :api radio-f--dlf-nova-api-url
      :processor radio-f--dlf-nova-processor
-     :www radio-f--dlf-www-url
      :visual "assets/dlr/dlf-nova.png"))
   "Station metadata plist for the DLR carrier.")
 
@@ -101,41 +101,24 @@ development purposes.")
 
 ;; == STREAM URLS =======
 
-(defconst radio-f--dlr-level-one ;; AAC, 192kbps
+(defconst radio-f--dlr-l1-stream ;; AAC, 192kbps
   "https://st<<id>>.sslstream.dlf.de/dlf/<<id>>/high/aac/stream.aac"
   "Template for DLR Level One stream playback.")
 
-(defconst radio-f--dlr-level-two ;; AAC, 96kbps
+(defconst radio-f--dlr-l2-stream ;; AAC, 96kbps
   "https://st<<id>>.sslstream.dlf.de/dlf/<<id>>/mid/aac/stream.aac"
   "Template for DLR Level Two stream playback.")
 
-(defconst radio-f--dlr-level-three ;; Opus, 64kbps
+(defconst radio-f--dlr-l3-streame ;; Opus, 64kbps
   "https://st<<id>>.sslstream.dlf.de/dlf/<<id>>/high/opus/stream.opus"
   "Template for DLR Level Three stream playback.")
 
-(defconst radio-f--dlr-level-four ;; Opus, 24kbps
+(defconst radio-f--dlr-l4-stream ;; Opus, 24kbps
   "https://st<<id>>.sslstream.dlf.de/dlf/<<id>>/low/opus/stream.opus"
   "Template for DLR Level Four stream playback.")
 
 
-;; == STREAM LEVELS =====
-
-(defconst radio-f--dlr-streams
-  `((One     . ,radio-f--dlr-level-one)
-    (Two     . ,radio-f--dlr-level-two)
-    (Three   . ,radio-f--dlr-level-three)
-    (Four    . ,radio-f--dlr-level-four)
-    (default . ,radio-f--dlr-level-one))
-  "Audio stream templates provided by Deutschland Radio.")
-
-
 ;; == HELPER FUNCTIONS ==========================
-
-(defun radio-f--set-dlr-api-url ()
-  (let* ((station (radio-f--get-current-station-data))
-         (api (plist-get station :api)))
-    (setq radio-f--dlr-api-url
-          (symbol-value api))))
 
 (defun radio-f--extract-dlr-json (data)
   "Extract Deutschlandfunk JSON from HTML DATA."
@@ -149,8 +132,8 @@ development purposes.")
 
 ;; == PROCESSORS ================================
 
-(defun radio-f--dlf-processor (data station)
-  "Process Deutschlandfunk DATA for STATION."
+(defun radio-f--dlr-processor (data station)
+  "Process Deutschlandradio DATA for STATION."
   (let* ((name (plist-get station :name))
          (json-string (radio-f--extract-dlr-json data))
          (json (json-read-from-string json-string))

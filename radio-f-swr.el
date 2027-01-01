@@ -34,7 +34,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--swr-carrier
-  '(:carrier swr
+  '(:native "Südwestrundfunk"
+    :carrier swr
     :api radio-f--swr-api-url
     :l1-stream radio-f--swr-web-stream-level-one
     :l2-stream radio-f--swr-web-stream-level-one

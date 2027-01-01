@@ -43,7 +43,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--bremen-carrier
-  '(:carrier bremen
+  '(:native "Radio Bremen"
+    :carrier bremen
     :api radio-f--ajax-bremen-api-url
     :l1-stream radio-f--bremen-l1-stream
     :l2-stream radio-f--bremen-l2-stream
@@ -56,28 +57,29 @@
   '((bremen-eins
      :name "Bremen Eins" :id "bremeneins" :api-tag "startseite-bremen-eins-"
      :publisher "6f3a681040e99d95" :livestream "f26c840eca9f7990"
-     :www "https://www.bremeneins.de"
+     :web "bremeneins"
      :visual "assets/bremen/bremen-eins.png")
     (bremen-zwei
      :name "Bremen Zwei" :id "bremenzwei" :api-tag "startseite-bremen-zwei-"
      :publisher "2dca89fbe903ab06" :livestream "f26c840eca9f7990"
-     :www "https://www.bremenzwei.de"
+     :web "brememzwei"
      :visual "assets/bremen/bremen-zwei.png")
     (bremen-vier
      :name "Bremen Vier" :id "bremenvier" :api-tag "bremenvier-startseite"
      :publisher "52598ef10fe29b22" :livestream "a081291373972e5a"
-     :www "https://www.bremenvier.de"
+     :web "bremenvier"
      :visual "assets/bremen/bremen-vier.png")
     (bremen-next
      :name "Bremen Next" :id "bremennext" :api-tag "bremennext-startseite"
      :publisher "fa5a5a1d13706f96" :livestream "31a01c8edf6870b0"
-     :www "https://www.bremennext.de"
+     :web "bremennext"
      :visual "assets/bremen/bremen-next.png")
     ;; These are web-only streams, so they use a different API template
     ;; and processor.
     (bremen-zwei-herz
      :name "Bremen Zwei Herzstücke *"
      :id "webchannel4" :livestream "5cd4b678f6c9b3ba"
+     :web "bremenvier"
      :l1-stream radio-f--bremen-web-l1-stream
      :api radio-f--ard-audiothek-api-url
      :processor radio-f--ard-bremen-processor
@@ -85,6 +87,7 @@
     (bremen-zwei-sounds
      :name "Bremen Zwei Sounds *"
      :id "webchannel7" :livestream "b4884322d2c878c0"
+     :web "bremenvier"
      :l1-stream radio-f--bremen-web-l1-stream
      :api radio-f--ard-audiothek-api-url
      :processor radio-f--ard-bremen-processor
@@ -92,6 +95,7 @@
     (bremen-vier-festival
      :name "Bremen Vier Festival-Channel *"
      :id "webchannel2" :livestream "b77402449ddba998"
+     :web "bremenvier"
      :l1-stream radio-f--bremen-web-l1-stream
      :api radio-f--ard-audiothek-api-url
      :processor radio-f--ard-bremen-processor
@@ -99,6 +103,7 @@
     (bremen-vier-dance
      :name "Bremen Vier Tanzt! *"
      :id "webchannel3" :livestream "ef0edf0b4532afca"
+     :web "bremenvier"
      :l1-stream radio-f--bremen-web-l1-stream
      :api radio-f--ard-audiothek-api-url
      :processor radio-f--ard-bremen-processor
@@ -106,6 +111,7 @@
     (bremen-vier-zebra
      :name "Bremen Vier Zebra *"
      :id "webchannel8" :livestream "917956f8917024f9"
+     :web "bremenvier"
      :l1-stream radio-f--bremen-web-l1-stream
      :api radio-f--ard-audiothek-api-url
      :processor radio-f--ard-bremen-processor
@@ -138,7 +144,7 @@ through the ARD Programm API.")
 ;; == WEB URL ==========
 
 (defconst radio-f--bremen-www-url
-  "https://<<id>>.de/"
+  "https://<<web>>.de/"
   "URL Template for Radio Bremen station home pages.")
 
 
@@ -168,7 +174,9 @@ through the ARD Programm API.")
          (tracking (cdr (assoc "trackingData" data)))
          (broadcast (cdr (assoc "currentBroadcast" data)))
          (image (cdr (assoc "image" broadcast)))
-         (www (plist-get station :www))
+         (www (radio-f--expand-url
+               (radio-f--get-station-page-template station)
+               station))
          (item-id (cdr (assoc "id" now)))
          (artist (cdr (assoc "artist" now)))
          (title (cdr (assoc "song" now)))
@@ -176,14 +184,15 @@ through the ARD Programm API.")
          (end (cdr (assoc "time" now)))
          ;; The "image" key value is a relative path, not
          ;; a fully-formed URL.
-         (visual-url (format "%s%s" www image)))
+         (visual-url (and image
+                          (url-expand-file-name image www))))
     `((name       . ,name)
       (item-id    . ,item-id)
       (artist     . ,artist)
       (title      . ,title)
       (start      . ,start)
       (end        . ,end)
-      (timer        . ,timer)
+      (timer      . ,timer)
       (visual-url . ,visual-url))))
 
 (defun radio-f--ard-bremen-processor (data station)

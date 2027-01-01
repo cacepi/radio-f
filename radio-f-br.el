@@ -38,7 +38,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--br-carrier
-  '(:carrier br
+  '(:native "Bayerischer Rundfunks"
+    :carrier br
     :api radio-f--br-api-url
     :l1-stream radio-f--br-l1-stream
     :l2-stream radio-f--br-l2-stream

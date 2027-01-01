@@ -32,7 +32,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--lrt-carrier
-  '(:carrier lrt
+  '(:native "Lietuvos nacionalinis radijas ir televizija"
+    :carrier lrt
     :api radio-f--lrt-api-url
     :l1-stream radio-f--lrt-l1-stream
     :www radio-f--lrt-www-url

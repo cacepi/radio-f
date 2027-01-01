@@ -46,7 +46,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--bbc-carrier
-  '(:carrier bbc
+  '(:native "British Broadcasting Corporation"
+    :carrier bbc
     :api radio-f--bbc-api-url
     :l1-stream radio-f--bbc-l1-stream
     :l2-stream radio-f--bbc-l2-stream

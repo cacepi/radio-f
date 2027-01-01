@@ -33,7 +33,8 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--pbs-carrier
-  '(:carrier pbs
+  '(:native "Radju Malta"
+    :carrier pbs
     :api nil
     :www radio-f--pbs-www-url
     :processor radio-f--pbs-processor

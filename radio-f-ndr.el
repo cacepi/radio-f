@@ -34,13 +34,14 @@
 ;; == STATION PLIST =====
 
 (defconst radio-f--ndr-carrier
-  '(:carrier ndr
-     :api radio-f--ndr-api-url
-     :processor radio-f--ard-ndr-processor
-     :l1-stream radio-f--ndr-l1-stream
-     :l1-stream radio-f--ndr-l2-stream
-     :www radio-f--ndr-www-url
-     :timer 30)
+  '(:native "Norddeutscher Rundfunk"
+    :carrier ndr
+    :api radio-f--ndr-api-url
+    :processor radio-f--ard-ndr-processor
+    :l1-stream radio-f--ndr-l1-stream
+    :l1-stream radio-f--ndr-l2-stream
+    :www radio-f--ndr-www-url
+    :timer 30)
   "Metadata for the NDR carrier.")
 
 (defconst radio-f--ndr-stations
