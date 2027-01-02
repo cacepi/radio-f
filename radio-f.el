@@ -2,7 +2,7 @@
 
 ;; Author: Jason Martens
 ;; URL: https://github.com/cacepi/radio-f
-;; Version: 4.0.1
+;; Version: 4.0.2
 ;; Package-Requires: ((emacs "30.1"))
 ;; Created: Thu 30 Jul 26
 ;; Keywords: hypermedia, network, streaming, radio
@@ -242,9 +242,9 @@ in both frame and window view."
   :doc "Global controls available while Radio F is running."
   "C-c f r"   #'radio-f
   "C-c f a"   #'radio-f-change-to-any-station
+  "C-c f b"   #'radio-f-play-station-by-carrier
   "C-c f c"   #'radio-f-change-station
   "C-c f h"   #'radio-f-play-default-station
-  "C-c f l"   #'radio-f-select-station-by-carrier
   "C-c f m"   #'radio-f-dark-mode
   "C-c f o"   #'radio-f-down
   "C-c f v"   #'radio-f-toggle-view
@@ -1900,7 +1900,7 @@ the station played is governed by the custom variable
     (message "Radio F: Stopped.")))
 
 ;;;###autoload
-(defun radio-f-select-station-by-carrier ()
+(defun radio-f-play-station-by-carrier ()
   "Select and play a station from a specific Radio F carrier."
   (interactive)
   (let* ((carriers

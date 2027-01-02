@@ -65,7 +65,7 @@ This function is bound to `C-c f a` by default.
 
 This function is bound to `C-c f h` and `F7` by default.
 
-<a id="play-station-by-carrier"></a> **`radio-f-play-station-by-carrier`**: Play a station through browsing available stations within a carrier.  Carriers are rendered in the carrier's official language to be easier for native speakers to locate their local carrier.
+<a id="play-station-by-carrier"></a> **`radio-f-play-station-by-carrier`**: Play a station by browsing available carriers.  Carriers are rendered in the carrier's official language to be easier for native speakers to locate their local carrier.
 
 This function is bound to `C-c f b` by default.
 
@@ -156,7 +156,7 @@ The default is `'frame`.
 
 <a id="radio-f-favorite-stations"></a>**`radio-f-favorite-stations`**: List favorite stations for completion.  A nil value shows all stations.
 
-Radio F currently supports 752 stations.  Scrolling through that list to change stations is... well, it's not fun. So, instead:
+Radio F currently supports 751 stations.  Scrolling through that list to change stations is... well, it's not fun. So, instead:
 
 `customize-option [RETURN] radio-f-favorite-stations [RETURN]` presents you with a checkbox list to select only those stations that you want to see. The list will be set in the user's Custom file.
 
@@ -172,7 +172,7 @@ Or if you really hate to use Custom - and who doesn't? - you can copy the statio
     "Deutschlandfunk Nova" "Bayern 3" "Bremen Vier Tanzt! Web")
 ```
 
-will only show those 22 stations when you run [`radio-f-change-station`](#change-station) instead of all 752.  Remember, you can always choose from every station with [`radio-f-change-to-any-station`](#change-to-any-station).
+will only show those 22 stations when you run [`radio-f-change-station`](#change-station) instead of all 751.  Remember, you can always choose from every station with [`radio-f-change-to-any-station`](#change-to-any-station).
 
 <a id="radio-f-artwork-size"></a>**`radio-f-artwork-size`**: The size, in pixels, of the artwork image's height and width.
 

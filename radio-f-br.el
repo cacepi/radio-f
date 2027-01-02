@@ -25,7 +25,9 @@
 
 ;;; Commentary:
 ;;
-;; Bayerischer Rundfunks plugin for Radio F: 11 Stations.
+;; Bayerischer Rundfunks plugin for Radio F: 10 Stations.
+;;
+;; Bayern Schlager closed on 9 November, 2026.
 ;;
 ;; Bayerischer Rundfunks was finished before I discovered the ARD Mediathek
 ;; API, so this carrier uses the home-grown BR API.  Witness the nightmare
@@ -86,10 +88,6 @@
      :name "Bayern Klassik" :metadata br :stream br
      :id "br-klassik" :br-l1-stream-id "brklassik"
      :br-l2-stream-id "brklassik" :br-l2-bitrate "256")
-    (br-schlager
-     :name "Bayern Schlager" :metadata br :stream br
-     :id "br-schlager" :br-l1-stream-id "brschlager"
-     :br-l2-stream-id "brschlager" :br-l2-bitrate "128")
     (br-heimat
      :name "Bayern Heimat" :metadata br :stream br
      :id "br-heimat" :br-l1-stream-id "brheimat"

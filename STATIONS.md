@@ -12,7 +12,7 @@ How to make a favorites list again:  copy the stations you want from the station
     "Shonan Beach FM 78.9" "Deutschlandfunk Nova" "Bayern 3" "Bremen Vier")
 ```
 
-will only show those 22 stations when you run `radio-f-change-station` instead of all 752.
+will only show those 22 stations when you run `radio-f-change-station` instead of all 751.
 
 The list:
 
@@ -254,7 +254,6 @@ The list:
 "Bayern 3"
 "BR 24"
 "BR Klassik"
-"BR Schlager"
 "BR Heimat"
 "Bremen Eins"
 "Bremen Zwei"
